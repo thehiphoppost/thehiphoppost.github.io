@@ -8,6 +8,8 @@ const hype = p => p.kicker ? `<span class="hype">${esc(p.kicker)}</span>` : "";
 const kick = p => `<span class="kick${p.cat==="Indie Spotlight"?" gold":""}">${esc(p.cat)}</span>${promo(p)}`;
 
 const NAV = [["index.html","Home"],["category.html?c=New%20Heat","New Heat"],["category.html?c=R%26B","R&B"],["category.html?c=NY","NY"],["category.html?c=West%20Coast","West Coast"],["category.html?c=Midwest","Midwest"],["category.html?c=South","South"],["category.html?c=H-Town","H-Town"],["category.html?c=Indie%20Spotlight","Indie Spotlight"],["category.html?c=Latino","Latino"],["category.html?c=Global","Global"],["category.html?c=Beef","Beef"],["category.html?c=Features","Features"],["category.html?c=Reviews","Reviews"],["category.html?c=Retro","Retro"],["show.html","The Paradigm Shift"],["shop.html","Shop"],["advertise.html","Advertise"]];
+const MAIN = ["Home","New Heat","R&B","Features","Reviews","Retro","The Paradigm Shift","Shop"];
+const SUB = ["NY","West Coast","Midwest","South","H-Town","Latino","Global","Indie Spotlight","Beef"];
 
 function renderChrome(active){
   const today = new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
@@ -20,9 +22,10 @@ function renderChrome(active){
     <div class="social"><a href="#" aria-label="YouTube">YT</a><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="X">X</a><a href="#" aria-label="TikTok">TT</a></div>
   </div></div>
   <div class="navbar"><div class="wrap">
-    <nav>${NAV.map(([h,t])=>`<a href="${h}" class="${t===active?"on":""}">${esc(t)}</a>`).join("")}</nav>
+    <nav>${NAV.filter(([h,t])=>MAIN.includes(t)).map(([h,t])=>`<a href="${h}" class="${t===active?"on":""}">${esc(t)}</a>`).join("")}</nav>
     <a class="btn gold" href="submit.html">Submit Music</a>
-  </div></div>`;
+  </div></div>
+  <div class="subnav"><div class="wrap"><span>Regions</span><nav>${NAV.filter(([h,t])=>SUB.includes(t)).map(([h,t])=>`<a href="${h}" class="${t===active?"on":""}">${esc(t)}</a>`).join("")}</nav><a class="adv" href="advertise.html">Advertise</a></div></div>`;
   document.getElementById("chrome-bottom").innerHTML = `
   <section class="news"><div class="wrap">
     <div><h3>The Post, in your inbox.</h3><p>The week's biggest drops and the artists to watch. Every Friday.</p></div>

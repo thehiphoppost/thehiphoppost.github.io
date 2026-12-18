@@ -100,4 +100,25 @@ footer .brand{font-size:34px}
 .vgrid .card h4{font-size:16.5px}
 @media(max-width:1020px){.top3{grid-template-columns:1fr}.ed{grid-template-columns:1fr}}
 .region .mini{grid-template-columns:96px 1fr}.region .mini h4{font-size:14px}.region .col-h a:hover{color:var(--red)}
-.navbar nav{flex-wrap:wrap;row-gap:0}
+/* header v6: one clean line, no wrapping */
+.mast .top{padding:22px 0 18px}
+.brand{letter-spacing:2px;line-height:1;white-space:nowrap}
+.navbar{box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.navbar .wrap{height:50px}
+.navbar nav{flex-wrap:nowrap;gap:30px;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.navbar nav a{font-size:13.5px;letter-spacing:1.8px;padding:16px 0 13px}
+.navbar .btn{flex:none;font-size:12px;letter-spacing:1.6px;padding:10px 16px}
+.subnav{background:#0a0a0a;border-bottom:1px solid #1e1e1e}
+.subnav .wrap{display:flex;align-items:center;gap:22px;height:40px}
+.subnav span{font-family:var(--cond);font-size:10.5px;letter-spacing:3px;text-transform:uppercase;color:var(--red);flex:none}
+.subnav nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;flex:1}
+.subnav nav::-webkit-scrollbar,.navbar nav::-webkit-scrollbar{display:none}
+.subnav a{font-family:var(--cond);font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#aaa;white-space:nowrap}
+.subnav a:hover,.subnav a.on{color:#fff}
+.subnav .adv{flex:none;color:var(--gold)}
+h1,h2,h3,h4{overflow-wrap:break-word;line-height:1.12}
+.card h3,.card h4,.lead-side h3{line-height:1.18}
+@media(max-width:640px){.brand{font-size:clamp(30px,9vw,44px);letter-spacing:1px}.mast .top{padding:16px 0 14px}.navbar nav{gap:22px}.navbar nav a{font-size:12.5px}.subnav .adv{display:none}.subnav span{display:none}}
+/* play button: top-right, never over text */
+.thumb .play{left:auto;right:14px;top:14px;bottom:auto;width:44px;height:44px;background:rgba(0,0,0,.55);border:1.5px solid rgba(255,255,255,.85);backdrop-filter:blur(4px);transition:background .2s,transform .2s}
+a:hover .thumb .play{background:var(--red);border-color:var(--red);transform:scale(1.06)}

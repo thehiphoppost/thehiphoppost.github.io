@@ -3,201 +3,58 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shop | The Hip Hop Post</title>
+<meta name="description" content="Shop SHIFT menswear and PARADIGM womenswear, from the team behind The Hip Hop Post and The Paradigm Shift.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;700;900&family=Roboto+Condensed:wght@600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Roboto:wght@300;400;500;700&family=Roboto+Condensed:wght@600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=6"><link rel="stylesheet" href="theme.css?v=6">
 <style>
-.lanes{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 0}
-.lanes a{font-family:var(--cond);text-transform:uppercase;letter-spacing:1.3px;font-size:14px;padding:10px 16px;border:1.5px solid #555;color:#fff}
-.lanes a:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
-.prod .art{position:relative;overflow:hidden}.prod .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}.prod .art .tagline{z-index:2}
-.prod .tagline{position:absolute;top:10px;left:10px;font-family:var(--cond);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;background:var(--ink);color:#fff;padding:3px 8px}
-.prod .info{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.prod .info small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
-.prod .price{font-weight:800;font-size:15px;color:var(--ink)}
-.prod button{width:100%;border:0;border-top:1px solid var(--line);background:#fff;padding:12px;font-family:var(--cond);text-transform:uppercase;letter-spacing:1.2px;cursor:pointer}
-.prod button:hover{background:var(--ink);color:#fff}
-.splat{background:radial-gradient(circle at 20% 30%,#fff 0 6%,transparent 7%),radial-gradient(circle at 70% 60%,#f0c341 0 5%,transparent 6%),radial-gradient(circle at 45% 80%,#fff 0 3%,transparent 4%),radial-gradient(circle at 80% 20%,#d7261e 0 4%,transparent 5%),#2c3e5a!important;color:#fff}
-.denim{background:radial-gradient(circle at 30% 40%,#fff 0 5%,transparent 6%),radial-gradient(circle at 65% 70%,#fff 0 3%,transparent 4%),radial-gradient(circle at 55% 25%,#f0c341 0 4%,transparent 5%),linear-gradient(135deg,#3b5b86,#1f3350)!important;color:#fff}
-.towel{background:repeating-linear-gradient(90deg,#f3e3c3 0 6px,#ead6ad 6px 12px)!important}
-.ice{background:radial-gradient(circle at 50% 45%,#fff 0 12%,#d9e6f2 13% 22%,#111 23%)!important;color:#fff}
-.gold-c{background:radial-gradient(circle at 50% 45%,#f6d66b 0 14%,#c9971a 15% 24%,#111 25%)!important;color:#fff}
-.custom{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;background:var(--ink);color:#fff;padding:40px;margin-top:10px}
-.custom h3{font-family:var(--serif);font-size:36px;margin:8px 0;line-height:1.05}
-.custom p{color:#c9c4bb}
-.custom .menu{display:grid;gap:10px}
-.custom .menu div{display:flex;justify-content:space-between;border-bottom:1px solid #2a2a2a;padding:10px 0}
-.notice{background:#fff7dc;border:1px solid #ecd58a;padding:14px 18px;font-size:14px;margin-top:20px}
-@media(max-width:1020px){.custom{grid-template-columns:1fr;padding:26px}}
+.gate-intro{text-align:center;padding:80px 20px 56px}
+.gate-intro .k{font-family:var(--cond);font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--red)}
+.gate-intro h1{font-family:"Cormorant Garamond",serif;font-weight:300;font-style:italic;font-size:clamp(40px,6vw,76px);line-height:1.02;margin:18px 0 18px;color:#fff;text-transform:none;letter-spacing:0}
+.gate-intro p{color:#9a9a9a;max-width:520px;margin:auto;font-size:14px;line-height:1.9;letter-spacing:.3px}
+.gate{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#000;margin-bottom:90px}
+.door{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#111;color:#fff}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .8s;filter:brightness(.78) saturate(.95)}
+.door:hover img{transform:scale(1.045);filter:brightness(.62) saturate(1.05)}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.82))}
+.door .txt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 40px 46px;text-align:center}
+.door .sea{font-family:var(--cond);font-size:10.5px;letter-spacing:5px;text-transform:uppercase;color:#d8d0c4}
+.door h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,4.2vw,64px);letter-spacing:.22em;padding-left:.22em;white-space:nowrap;margin:14px 0 6px;color:#fff;line-height:1}
+.door .line{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:#e9e3da}
+.door .go{display:inline-block;margin-top:24px;font-family:var(--cond);font-size:11.5px;letter-spacing:4px;text-transform:uppercase;border-bottom:1px solid #fff;padding-bottom:5px}
+.door.soon .go{border-color:#888;color:#bbb}
+@media(max-width:760px){.gate{grid-template-columns:1fr}.door{aspect-ratio:4/5}.door .txt{padding:0 24px 36px}.gate-intro{padding:56px 20px 40px}}
 </style>
 </head>
 <body>
 <div id="chrome-top"></div>
-<section class="page-hero"><div class="wrap"><span class="kick" style="color:var(--gold-2)">The Shop</span><h1>Get fly without getting robbed.</h1><p>Hand-picked streetwear, Hip Hop Post merch and real stones, built from the best materials we can find and priced fair.</p>
-<div class="lanes"><a href="#merch">Merch</a><a href="#streetwear">Streetwear</a><a href="#studio">Studio Gear</a><a href="#women">Ladies</a><a href="#jewelry">Jewelry</a></div></div></section>
-
 <main class="wrap">
-  <section class="sec" id="merch" style="border:0">
-    <div class="sec-h"><h2>Hip Hop Post <em>Merch</em></h2><span class="meta">Drop 001</span></div>
-    <div class="shop" data-lane="merch"></div>
+  <section class="gate-intro">
+    <div class="k">The Shop</div>
+    <h1>Two houses. One shift.</h1>
+    <p>Menswear and womenswear from the team behind The Hip Hop Post and The Paradigm Shift. Chosen for the street, finished for the gallery.</p>
   </section>
-  <section class="sec" id="streetwear">
-    <div class="sec-h"><h2>Street<em>wear</em></h2><span class="meta">Limited runs · Every piece sampled before it lists</span></div>
-    <div class="shop" data-lane="streetwear"></div>
-  </section>
-  <section class="sec" id="studio">
-    <div class="sec-h"><h2>Studio <em>Gear</em></h2><span class="meta">Beats, keys, mics</span></div>
-    <div class="shop" data-lane="studio"></div>
-  </section>
-  <section class="sec" id="women">
-    <div class="sec-h"><h2>For the <em>Ladies</em></h2><span class="meta">Flare sets · Baby tees · Shades</span></div>
-    <div class="shop" data-lane="women"></div>
-  </section>
-  <section class="sec" id="jewelry">
-    <div class="sec-h"><h2>Jewel<em>ry</em></h2><span class="meta">Lab-grown diamonds · Moissanite · Solid gold</span></div>
-    <div class="shop" data-lane="jewelry"></div>
-    <p class="notice"><strong>Straight up:</strong> every stone is labeled for exactly what it is: lab-grown diamond, moissanite or natural. Larger stones ship with an IGI or GIA certificate you can check yourself. Gold is stamped with its karat.</p>
+  <section class="gate">
+    <a class="door" id="d-shift" href="#">
+      <img src="img/shop-shift.webp" alt="SHIFT menswear: red croc strap high-top">
+      <div class="txt"><div class="sea">Menswear · Winter 2026</div><h2>SHIFT</h2><div class="line">Reptile grain. Sculpted brims. Stacked denim.</div><span class="go">Enter the Store</span></div>
+    </a>
+    <a class="door" id="d-paradigm" href="#">
+      <img src="img/shop-paradigm.webp" alt="PARADIGM womenswear: gold sequin train gown">
+      <div class="txt"><div class="sea">Womenswear · Winter 2026</div><h2>PARADIGM</h2><div class="line">Made to be seen.</div><span class="go">Enter the Store</span></div>
+    </a>
   </section>
 </main>
 <div id="chrome-bottom"></div>
 <script src="posts.js?v=6"></script><script src="articles.js?v=6"></script><script src="site.js?v=6"></script>
 <script>
 renderChrome("Shop");
-// SHOP: edit products here. art = CSS class for the placeholder art. Swap in real photos with img:"photo.jpg"
-const PRODUCTS = {
-  merch:[
-    {name:"Logo Tee",note:"Heavyweight cotton, black",price:35,art:"dark",label:"The Hip Hop<br><i>Post</i>"},
-    {name:"Stay Posted Hoodie",note:"Heavyweight fleece",price:65,art:"gold",label:"STAY<br><i>POSTED</i>"},
-    {name:"Paradigm Shift Tee",note:"Show tee, washed black",price:35,art:"dark",label:"THE PARADIGM<br><i>SHIFT</i>"},
-    {name:"H-Town Edition Tee",note:"Houston run",price:35,art:"",label:"H-TOWN<br><i>EDITION</i>"}],
-  streetwear:[
-    {name:"Gradient Baggy Denim",note:"Y2K wash, relaxed wide leg",price:55,img:"img/denim-gradient.webp",tag:"Drop 001"},
-    {name:"Splatter Jorts",note:"Paint-splash wash, long baggy cut",price:65,img:"img/denim-splash.webp",tag:"Drop 001"},
-    {name:"Washed Graphic Hoodie",note:"Heavyweight, vintage black wash",price:79,img:"img/hoodie-washed.webp",tag:"Drop 001"},
-    {name:"Vintage Wash Boxy Tee",note:"Heavy cotton, spray-dye mocha",price:39,img:"img/set-spray.webp",tag:"Drop 001"},
-    {name:"Ribbed Knit Polo",note:"Zip collar, tipped sleeves",price:59,img:"img/polo-knit.webp",tag:"Drop 001"},
-    {name:"Pleated Camp Set",note:"Cuban-collar shirt + shorts",price:45,img:"img/set-cuban.webp",tag:"Drop 001"},
-    {name:"\"It Is What It Is\" Flame Sweats",note:"Star + flame print, stacked flare leg",price:45,img:"img/pants-rich-soon.webp",tag:"Drop 002"},
-    {name:"\"Sudden Wealth\" Flare Sweats",note:"Red, star print, stacked flare",price:45,img:"img/flare-sudden-wealth.webp",tag:"Stacked Flares"},
-    {name:"Blue Star Gradient Flare Sweats",note:"Ombre purple-blue, star print",price:45,img:"img/flare-blue-star.webp",tag:"Stacked Flares"},
-    {name:"Dove Crest Flare Sweats",note:"Black + red, dove print",price:45,img:"img/flare-dove.webp",tag:"Stacked Flares"},
-    {name:"Black Starlight Flare Sweats",note:"Stars + contrast panel",price:45,img:"img/flare-black-star.webp",tag:"Stacked Flares"},
-    {name:"Red Split Flare Sweats",note:"Red, white and black panels",price:45,img:"img/flare-split.webp",tag:"Stacked Flares"},
-    {name:"Desert Camo Flare Sweats",note:"Chocolate-chip camo",price:45,img:"img/flare-desert-camo.webp",tag:"Stacked Flares"},
-    {name:"Red Camo Flare Sweats",note:"Red woodland camo",price:45,img:"img/flare-red-camo.webp",tag:"Stacked Flares"},
-    {name:"Distressed Flag Flare Sweats",note:"Faded stars and stripes",price:45,img:"img/flare-flag.webp",tag:"Stacked Flares"},
-    {name:"Graffiti Flare Sweats",note:"All-over spray art",price:45,img:"img/flare-graffiti.webp",tag:"Stacked Flares"},
-    {name:"Block Print Flare Sweats",note:"Cream + black shapes",price:45,img:"img/flare-block.webp",tag:"Stacked Flares"},
-    {name:"Phoenix Flare Sweats",note:"Orange, phoenix print",price:45,img:"img/flare-phoenix.webp",tag:"Stacked Flares"},
-    {name:"Orange Paisley Flare Sweats",note:"Bandana print",price:45,img:"img/flare-paisley-orange.webp",tag:"Stacked Flares"},
-    {name:"Stripe Stacked Flare Sweats",note:"Heavy fleece, white side stripes",price:49,img:"img/pants-stripe-flare.webp",tag:"Drop 002"},
-    {name:"Tribal Print Baggy Denim",note:"Sand wash, tattoo-style print",price:59,img:"img/denim-tribal.webp",tag:"Drop 002"},
-    {name:"Embroidered Baggy Denim",note:"Dark wash, wide leg, chain-ready",price:65,img:"img/denim-embroidered.webp",tag:"Drop 002"},
-    {name:"Retro Track Pants",note:"Wide leg, contrast stripes",price:39,img:"img/pants-track-stripe.webp",tag:"Drop 002"},
-    {name:"Piped Nylon Track Pants",note:"Black, white piping, baggy",price:39,img:"img/pants-track-piping.webp",tag:"Drop 002"},
-    {name:"\"Only God Can Judge Me\" Tee",note:"Praying hands back print",price:39,img:"img/x-only-god.webp",tag:"Faith"},
-    {name:"\"God Loves You\" Puff Tee",note:"Tonal black puff print",price:39,img:"img/x-god-loves-you.webp",tag:"Faith"},
-    {name:"Red Cross Zip Hoodie",note:"Black, red embroidered cross, full zip",price:59,img:"img/x-red-cross-hoodie.webp",tag:"Drop 003"},
-    {name:"\"Passion\" Race Car Tee",note:"Sleeveless, acid wash, car graphic",price:35,img:"img/x-passion-tee.webp",tag:"Drop 003"},
-    {name:"Blue Graffiti Graphic Tee",note:"Oversized, front print",price:35,img:"img/x-blue-graphic-tee.webp",tag:"Drop 003"},
-    {name:"Pink Star Grunge Tee",note:"Black, distressed pink print",price:35,img:"img/x-pink-star-tee.webp",tag:"Drop 003"},
-    {name:"Graphic Tee + Shorts Set",note:"White tee, grey sweat shorts",price:55,img:"img/x-tee-short-set.webp",tag:"Sets"},
-    {name:"Graffiti Print Set",note:"Black tee + shorts, all-over print",price:49,img:"img/x-graffiti-set.webp",tag:"Sets"},
-    {name:"Patchwork Denim Set",note:"Graphic tee + patch jorts",price:59,img:"img/x-patch-set.webp",tag:"Sets"},
-    {name:"Washed Patch Sweatsuit",note:"Zip hoodie + flare sweats, faded black",price:69,img:"img/x-hoodie-sweat-set.webp",tag:"Sets"},
-    {name:"Black Embroidered Tracksuit",note:"Hoodie + wide sweats",price:69,img:"img/x-black-tracksuit.webp",tag:"Sets"},
-    {name:"Cropped Fur Sleeve Hoodie",note:"Black, boxy crop",price:59,img:"img/x-crop-hoodie.webp",tag:"Drop 003"},
-    {name:"Flame Track Pants",note:"Side panels, multiple colors",price:45,img:"img/x-flame-track.webp",tag:"Stacked Flares"},
-    {name:"Washed Camo Flare Sweats",note:"Tan camo, stacked",price:45,img:"img/x-camo-flare.webp",tag:"Stacked Flares"},
-    {name:"White Embroidered Baggy Sweats",note:"Wide leg, chest-to-hip embroidery",price:45,img:"img/x-white-emb-sweats.webp",tag:"Drop 003"},
-    {name:"Black Graphic Baggy Sweats",note:"Gothic script print",price:45,img:"img/x-graphic-baggy-sweats.webp",tag:"Drop 003"},
-    {name:"Embroidered Baggy Pants",note:"Black, puddle hem",price:49,img:"img/x-emb-baggy-pants.webp",tag:"Drop 003"},
-    {name:"Graffiti Print Jeans",note:"Slim-straight, all-over art",price:59,img:"img/x-graffiti-jeans.webp",tag:"Denim"},
-    {name:"Olive Baggy Cargo Pants",note:"Stacked, utility pockets",price:55,img:"img/x-cargo-baggy.webp",tag:"Denim"},
-    {name:"Light Wash Baggy Jorts",note:"Long cut",price:39,img:"img/x-jorts-light.webp",tag:"Denim"},
-    {name:"Washed Cargo Jorts",note:"Grey wash, side pocket",price:39,img:"img/x-jorts-wash.webp",tag:"Denim"},
-    {name:"Brown Leather Trucker Jacket",note:"Vintage brown",price:149,img:"img/x-leather-brown.webp",tag:"Outerwear"},
-    {name:"Black Biker Jacket",note:"Asymmetric zip",price:129,img:"img/x-leather-biker.webp",tag:"Outerwear"},
-    {name:"Distressed Leather Moto",note:"Weathered black",price:149,img:"img/x-leather-distressed.webp",tag:"Outerwear"},
-    {name:"Fur Collar Leather Jacket",note:"Patch details",price:139,img:"img/x-leather-patch.webp",tag:"Outerwear"},
-    {name:"Skull Moto Jacket",note:"Black + white panels",price:99,img:"img/x-skull-moto.webp",tag:"Outerwear"},
-    {name:"Leather Flight Jacket",note:"Embroidered patches",price:149,img:"img/x-leather-flight.webp",tag:"Outerwear"},
-    {name:"Patch Bomber Jacket",note:"Brown leather, shearling collar",price:159,img:"img/x-patch-bomber.webp",tag:"Outerwear"},
-    {name:"Black Varsity Jacket",note:"Leather sleeves",price:89,img:"img/x-varsity-black.webp",tag:"Outerwear"},
-    {name:"\"Beautiful\" Varsity Jacket",note:"Black, puff letters",price:89,img:"img/x-beautiful-varsity.webp",tag:"Outerwear"},
-    {name:"Camo Work Jacket",note:"Woodland camo",price:69,img:"img/x-camo-jacket.webp",tag:"Outerwear"},
-    {name:"Thick Sole Slides",note:"Taupe, cloud cushion",price:25,img:"img/x-slide-tan.webp",tag:"Kicks"},
-    {name:"Black Thick Slides",note:"3.5cm sole",price:25,img:"img/x-slide-black.webp",tag:"Kicks"},
-    {name:"Two-Tone Panel Zip Hoodie",note:"Grey + cream",price:55,img:"img/x-hood-panel.webp",tag:"Hoodies"},
-    {name:"Real Tree Camo Hoodie",note:"Washed, boxy",price:55,img:"img/x-hood-camo.webp",tag:"Hoodies"},
-    {name:"Eagle Print Hoodie",note:"Black, tonal graphic",price:55,img:"img/x-hood-eagle.webp",tag:"Hoodies"},
-    {name:"Graffiti Full Zip Hoodie",note:"Black, puff print",price:55,img:"img/x-hood-graphic-zip.webp",tag:"Hoodies"},
-    {name:"Flag Cross Zip Hoodie",note:"White, patch details",price:59,img:"img/x-hood-flag.webp",tag:"Hoodies"},
-    {name:"Stripe Graphic Hoodie",note:"Green + yellow",price:55,img:"img/x-hood-stripe.webp",tag:"Hoodies"},
-    {name:"Fang Full Zip Hoodie",note:"Black, red teeth over hood",price:59,img:"img/x-hood-fang.webp",tag:"Hoodies"},
-    {name:"Rhinestone Skeleton Hoodie",note:"Black, crystal bones",price:69,img:"img/x-hood-skeleton.webp",tag:"Hoodies"},
-    {name:"Red Skull Sweatshirt",note:"Rhinestone skull",price:49,img:"img/x-sweat-skull.webp",tag:"Hoodies"},
-    {name:"Rhinestone Zip Hoodie",note:"Black, crystal trim",price:65,img:"img/x-hood-rhine-zip.webp",tag:"Hoodies"},
-    {name:"\"3\" Back Print Hoodie",note:"Black, big number",price:55,img:"img/x-hood-3.webp",tag:"Hoodies"},
-    {name:"Skeleton Zip Track Jacket",note:"Black + white bones",price:59,img:"img/x-zip-skeleton.webp",tag:"Hoodies"},
-    {name:"Wings Back Jacket",note:"Black, embroidered wings",price:89,img:"img/x-jacket-wings.webp",tag:"Outerwear"},
-    {name:"Corduroy Sherpa Trucker",note:"Brown, fleece collar",price:79,img:"img/x-sherpa-trucker.webp",tag:"Outerwear"},
-    {name:"Hooded Puffer Jacket",note:"Grey shine",price:69,img:"img/x-puffer-grey.webp",tag:"Outerwear"},
-    {name:"Black Puffer Jacket",note:"Boxy, matte",price:79,img:"img/x-puffer-black.webp",tag:"Outerwear"},
-    {name:"Brown Sherpa Jacket",note:"Classic ranch cut",price:79,img:"img/x-sherpa-brown.webp",tag:"Outerwear"},
-    {name:"Olive Work Jacket",note:"Corduroy collar",price:69,img:"img/x-jacket-olive.webp",tag:"Outerwear"},
-    {name:"Distressed Denim Vest",note:"Sleeveless, washed",price:45,img:"img/x-denim-vest.webp",tag:"Denim"},
-    {name:"Dark Wash Denim Jacket",note:"Boxy",price:69,img:"img/x-denim-navy.webp",tag:"Denim"},
-    {name:"Black Sherpa Bomber",note:"Washed leather look",price:89,img:"img/x-sherpa-black.webp",tag:"Outerwear"},
-    {name:"Hooded Denim Jacket",note:"Light wash, hood insert",price:65,img:"img/x-denim-hooded.webp",tag:"Denim"},
-    {name:"Grey Leather Moto",note:"Flag patch",price:129,img:"img/x-leather-grey.webp",tag:"Outerwear"},
-    {name:"Light Wash Denim Jacket",note:"Hood layer",price:65,img:"img/x-denim-light.webp",tag:"Denim"},
-    {name:"Layered Chain Set",note:"Stainless steel, 3 chains",price:29,img:"img/x-chain-layer.webp",tag:"Jewelry"},
-    {name:"Cuban Link Chain",note:"Stainless steel",price:35,img:"img/x-chain-cuban.webp",tag:"Jewelry"},
-    {name:"Rope Chain",note:"Gold-tone stainless steel",price:29,img:"img/x-chain-rope.webp",tag:"Jewelry"},
-    {name:"Cuban Link Bracelet",note:"Stainless steel",price:25,img:"img/x-bracelet-cuban.webp",tag:"Jewelry"},
-    {name:"Psalms Wash Tee",note:"Faith over fear, heavy acid wash",price:39,img:"img/tee-psalms.webp",tag:"Faith"},
-    {name:"Wings & Cross Tee",note:"Grey stone wash, back print",price:39,img:"img/tee-wings-cross.webp",tag:"Faith"},
-    {name:"Grunge Angel Tee",note:"Y2K all-over print, black",price:35,img:"img/tee-grunge-angel.webp",tag:"Grunge"},
-    {name:"Skeleton Print Tee",note:"Tonal spine print, faded black",price:35,img:"img/tee-skeleton.webp",tag:"Grunge"},
-    {name:"Retro Jesus Trucker",note:"70s stripe, mesh back",price:25,img:"img/hat-jesus-retro.webp",tag:"Hats"},
-    {name:"Crown of Thorns Cap",note:"Heavy embroidery",price:29,img:"img/hat-thorns.webp",tag:"Hats"},
-    {name:"Moonwalk Acid Wash Tee",note:"Oversized, heavy wash, back print",price:39,img:"img/tee-moon-wash.webp",tag:"Drop 002"},
-    {name:"\"What?\" Cat Wash Tee",note:"Front + back print, vintage black",price:39,img:"img/tee-cat-wash.webp",tag:"Drop 002"},
-    {name:"Washed Heavy Blank Tee",note:"Boxy fit, 8 faded colors",price:29,img:"img/tee-blank-wash.webp",tag:"Drop 002"},
-    {name:"Last Supper Mesh Shorts",note:"All-over art print, basketball cut",price:35,img:"img/shorts-supper.webp",tag:"Drop 002"},
-    {name:"Old English Mesh Shorts",note:"Chicago script, 4 colors",price:35,img:"img/shorts-chicago.webp",tag:"Drop 002"},
-    {name:"Pink Skull Mesh Shorts",note:"Black mesh, skull side panels",price:35,img:"img/shorts-pink-skull.webp",tag:"Drop 002"},
-    {name:"Station Trucker",note:"Foam front, mesh back, vintage patch",price:25,img:"img/hat-station.webp",tag:"Hats"},
-    {name:"Distressed Vintage Trucker",note:"Frayed brim, patch front",price:25,img:"img/hat-vintage-trucker.webp",tag:"Hats"},
-    {name:"Paisley Durag",note:"Silky, long tails",price:15,img:"img/durag-paisley.webp",tag:"Accessories"},
-    {name:"Letter Clog Charms",note:"Spell your name, set of 26",price:15,img:"img/charms-letters.webp",tag:"Accessories"},
-    {name:"Flag Clog Charms",note:"Rep your country",price:12,img:"img/charms-flags.webp",tag:"Accessories"},
-    {name:"Lifeguard Hat",note:"Paint splatter, rivet, bandana tabs",price:55,art:"splat",label:"LIFE<br>GUARD",tag:"Coming soon"},
-    {name:"Terry Towel Set",note:"Jacket + shorts, old-school Jersey style",price:110,art:"towel",label:"TERRY<br><i>SET</i>",tag:"Coming soon"}],
-  studio:[
-    {name:"M-VAVE FM-1 Groovebox",note:"Synth + sampler + sequencer, battery powered",price:119,img:"img/gear-groovebox.webp",tag:"Studio"},
-    {name:"MIDI Keyboard Controller",note:"Keys, pads and knobs, USB",price:49,img:"img/gear-midi-keys.webp",tag:"Studio"}],
-  women:[
-    {name:"Leopard Flare Set",note:"Crop top + flare pants",price:49,img:"img/w-leopard-flare.webp",tag:"Ladies"},
-    {name:"Grey Zip Flare Set",note:"Fitted zip hoodie + flares",price:45,img:"img/w-grey-zip-flare.webp",tag:"Ladies"},
-    {name:"Brasil Baby Tee",note:"Ringer crop, embroidered",price:29,img:"img/w-brasil-baby-tee.webp",tag:"Ladies"},
-    {name:"Rhinestone Flag Baby Tee",note:"Pink, crystal flag",price:25,img:"img/w-flag-rhinestone-tee.webp",tag:"Ladies"},
-    {name:"Anime Baby Tee",note:"Fitted crop, graphic print",price:22,img:"img/w-anime-baby-tee.webp",tag:"Ladies"}],
-  jewelry:[
-    {name:"Moissanite Tennis Chain",note:"4mm, 925 silver, labeled moissanite",price:189,art:"ice",label:"TENNIS",tag:"Moissanite"},
-    {name:"Lab Diamond Studs",note:"0.5 ctw, certified lab-grown",price:299,art:"ice",label:"STUDS",tag:"Lab-grown"},
-    {name:"10K Gold Cuban Link",note:"Solid 10K, stamped",price:449,art:"gold-c",label:"CUBAN",tag:"Solid gold"},
-    {name:"Custom Pendant",note:"Your design, moissanite or lab",price:"Quote",art:"gold-c",label:"CUSTOM",tag:"Made to order"}]
-};
-document.querySelectorAll("[data-lane]").forEach(el=>{
-  el.innerHTML = PRODUCTS[el.dataset.lane].map(p=>`
-  <div class="prod">
-    <div class="art ${p.art}">${p.tag?`<span class="tagline">${esc(p.tag)}</span>`:""}${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:p.label}</div>
-    <div class="info"><div><h4>${esc(p.name)}</h4><small>${esc(p.note)}</small></div><span class="price">${typeof p.price==="number"?"$"+p.price:esc(p.price)}</span></div>
-    <button onclick="this.textContent='We\\'ll let you know when it drops'">Notify Me</button>
-  </div>`).join("");
-});
+// Store addresses. Leave "" until a store is live; its door then reads "Opening Soon".
+const STORES = { shift: "", paradigm: "" };
+for (const [k, u] of Object.entries(STORES)) {
+  const d = document.getElementById("d-" + k);
+  if (u) { d.href = u; } else { d.classList.add("soon"); d.removeAttribute("href"); d.querySelector(".go").textContent = "Opening Soon"; }
+}
 </script>
 </body>
 </html>
