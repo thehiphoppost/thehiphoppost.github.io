@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Hip Hop Post | Hip-Hop & R&B Videos, Reviews and Culture</title>
-<meta name="twitter:title" content="The Hip Hop Post | Hip-Hop & R&B Videos, Reviews and Culture"><meta name="twitter:description" content="The newest hip-hop and R&B videos, album reviews with our Post Score, Houston and regional rap, retro classics and the independent artists to watch."><meta name="twitter:image" content="https://thehiphoppost.com/img/og-default.jpg">
-<meta name="description" content="The newest hip-hop and R&B videos, album reviews with our Post Score, Houston and regional rap, retro classics and the independent artists to watch.">
+<meta name="twitter:title" content="The Hip Hop Post | Hip-Hop & R&B Videos, Reviews and Culture"><meta name="twitter:description" content="The newest hip-hop and R&B videos, album reviews with our Post Score, rap from every region, retro classics and the independent artists to watch."><meta name="twitter:image" content="https://thehiphoppost.com/img/og-default.jpg">
+<meta name="description" content="The newest hip-hop and R&B videos, album reviews with our Post Score, rap from every region, retro classics and the independent artists to watch."><meta name="robots" content="max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="The Hip Hop Post" href="https://thehiphoppost.com/feed.xml">
 <link rel="canonical" href="https://thehiphoppost.com/">
-<meta property="og:site_name" content="The Hip Hop Post"><meta property="og:type" content="website"><meta property="og:title" content="The Hip Hop Post | Hip-Hop & R&B Videos, Reviews and Culture"><meta property="og:description" content="The newest hip-hop and R&B videos, album reviews, Houston and regional rap, retro classics and the artists to watch."><meta property="og:url" content="https://thehiphoppost.com/"><meta property="og:image" content="https://thehiphoppost.com/img/og-default.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="The Hip Hop Post"><meta property="og:type" content="website"><meta property="og:title" content="The Hip Hop Post | Hip-Hop & R&B Videos, Reviews and Culture"><meta property="og:description" content="The newest hip-hop and R&B videos, album reviews, rap from every region, retro classics and the artists to watch."><meta property="og:url" content="https://thehiphoppost.com/"><meta property="og:image" content="https://thehiphoppost.com/img/og-default.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://thehiphoppost.com/#org","name":"The Hip Hop Post","url":"https://thehiphoppost.com/","logo":{"@type":"ImageObject","url":"https://thehiphoppost.com/img/logo.png","width":600,"height":60},"description":"Rap, hip-hop and R&B videos, reviews, editorials and culture, plus the weekly show The Paradigm Shift.","sameAs":["https://www.youtube.com/@TheHipHopPost"]},{"@type":"WebSite","@id":"https://thehiphoppost.com/#website","name":"The Hip Hop Post","url":"https://thehiphoppost.com/","publisher":{"@id":"https://thehiphoppost.com/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://thehiphoppost.com/search.html?q={q}"},"query-input":"required name=q"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9"><link rel="stylesheet" href="theme.css?v=9"><link rel="stylesheet" href="brand.css?v=9"><link rel="stylesheet" href="edition.css?v=15">
+<link rel="stylesheet" href="style.css?v=9"><link rel="stylesheet" href="theme.css?v=9"><link rel="stylesheet" href="brand.css?v=9"><link rel="stylesheet" href="edition.css?v=18">
 </head>
 <body>
 <div id="chrome-top"></div>
@@ -18,7 +19,9 @@
 
 <main class="wrap">
   <div class="leadstrip" id="picks"></div>
-  <div id="trending-mini" hidden></div>
+  <div class="today-strip" id="today" aria-label="Today on The Post"></div>
+  <section class="sec trend5" aria-labelledby="t5h"><div class="sec-h"><h2 id="t5h">Trending <em>Now</em></h2><a href="chart/">The Post 25 →</a></div><ol class="t5" id="t5"></ol></section>
+  <section class="sec disc-row" id="discovery" aria-labelledby="dh"><div class="sec-h"><h2 id="dh">Dis<em>cover</em></h2><a href="discover/">See all →</a></div><p class="meta">Independent rap and R&amp;B moving on their own, before the industry catches on.</p><div class="grid4 vgrid" id="disc"></div></section>
   <a class="ad leader" style="margin:34px auto" href="advertise.html#ads"><div><strong>Reach hip-hop and R&amp;B fans here</strong><small>Book this spot →</small></div></a>
 
   <div class="with-rail sec">
@@ -52,7 +55,7 @@
     <div>
       <span class="kick">New episodes Saturdays · 1 PM Central</span>
       <h3>Hip-hop's week, in 10 minutes.</h3>
-      <p>The biggest drops, the culture headlines, H-Town updates and one independent artist to watch.</p>
+      <p>The biggest drops, the culture headlines, the regional reports and one independent artist to watch.</p>
       <div class="share"><a class="btn" href="show.html">Watch the Show</a><a class="btn line" href="https://www.youtube.com/@TheHipHopPost?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
     </div>
   </div>
@@ -60,11 +63,7 @@
 
 <main class="wrap">
   <section class="sec" style="border:0">
-    <div class="sec-h"><h2>H-<em>Town</em></h2><a href="category.html?c=H-Town">View all →</a></div>
-    <div class="grid3 vgrid" id="htown"></div>
-  </section>
-  <section class="sec">
-    <div class="sec-h"><h2>Around the <em>Map</em></h2><span class="meta">Houston, East, South, West and the Midwest</span></div>
+    <div class="sec-h"><h2>Around the <em>Map</em></h2><span class="meta">East, West, South, the Midwest and Houston</span></div>
     <div class="chips" id="region-chips" role="group" aria-label="Filter by region"></div>
     <div class="grid4 vgrid" id="regions"></div>
   </section>
@@ -97,31 +96,41 @@
   <section class="sec" id="shop">
     <div class="sec-h"><h2>The <em>Shop</em></h2><a href="shop.html">Shop all →</a></div>
     <div class="doors">
-      <a href="shop.html"><img src="img/shop-shift.webp" alt="SHIFT menswear" loading="lazy"><div class="t"><small>Menswear · Winter 2026</small><b>SHIFT</b></div></a>
-      <a href="shop.html"><img src="img/shop-paradigm.webp" alt="PARADIGM womenswear" loading="lazy"><div class="t"><small>Womenswear · Winter 2026</small><b>PARADIGM</b></div></a>
+      <a href="shop.html"><img src="img/shop-shift.webp" alt="SHIFT menswear" width="640" height="640" loading="lazy"><div class="t"><small>Menswear · Winter 2026</small><b>SHIFT</b></div></a>
+      <a href="shop.html"><img src="img/shop-paradigm.webp" alt="PARADIGM womenswear" width="434" height="640" loading="lazy"><div class="t"><small>Womenswear · Winter 2026</small><b>PARADIGM</b></div></a>
     </div>
   </section>
 </main>
 <div id="chrome-bottom"></div>
 
-<script src="posts.js?v=10"></script><script src="articles.js?v=10"></script><script src="gear.js?v=9"></script><script src="site.js?v=10"></script>
+<script src="posts.js?v=11"></script><script src="articles.js?v=11"></script><script src="gear.js?v=9"></script><script src="discover.js?v=1"></script><script src="site.js?v=13"></script>
 <script>
 renderChrome("Home");
-setMeta({desc:"The newest hip-hop and R&B videos, album reviews with our Post Score, Houston and regional rap, retro classics and the independent artists to watch.", path:"", image:SITE+"/img/shop-shift.webp"});
+setMeta({desc:"The newest hip-hop and R&B videos, album reviews with our Post Score, rap from every region, retro classics and the independent artists to watch.", path:"", image:SITE+"/img/shop-shift.webp"});
 const feat = POSTS.filter(p=>p.featured), [L,...S] = feat;
-document.getElementById("main").innerHTML = `<div class="bg"><img src="${thumb(L.yt,"maxresdefault")}" alt="${esc(L.artist)} – ${esc(L.title)}" fetchpriority="high"></div>
+document.getElementById("main").innerHTML = `<div class="bg"><img src="${thumb(L.yt,"maxresdefault")}" alt="${esc(L.artist)} – ${esc(L.title)}" width="1280" height="720" fetchpriority="high"></div>
   <div class="in"><div><div class="label"><span class="no">No. 01</span>${hype(L)}<span class="meta">${esc(L.cat)}</span></div>
   <h1><a href="${url(L)}">${esc(L.head)}</a></h1><p class="dek">${esc(L.dek)}</p></div>
-  <div class="side"><span class="meta">${esc(L.date)} · Official video</span><a class="play-cta" href="${url(L)}"><i>▶</i>Watch now</a></div></div>`;
+  <div class="side"><span class="meta">${when(L)} · Official video</span><a class="play-cta" href="${url(L)}"><i>▶</i>Watch now</a></div></div>`;
 document.getElementById("picks").innerHTML = S.slice(0,3).map((p,i)=>`<a href="${url(p)}">${thumbHTML(p,"hqdefault")}<span class="n">${String(i+2).padStart(2,"0")} / ${esc(p.cat)}</span><h3>${esc(p.head)}</h3><span class="meta">${esc(p.date)}</span></a>`).join("");
-document.getElementById("cp").innerHTML = ARTICLES.filter(isCP).slice(0,3).map((a,i)=>`<a href="story.html?id=${encodeURIComponent(a.id)}"><span class="num">${String(i+1).padStart(2,"0")}</span><span class="type cp">Editorial</span><h3>${esc(a.head)}</h3><p>${esc(a.dek)}</p><span class="meta">${esc(a.date)} · ${esc(a.read)} read</span></a>`).join("");
-const MW = ["New Heat","R&amp;B","H-Town","Reviews","Crime &amp; Politics","Indie","Retro"];
+document.getElementById("cp").innerHTML = ARTICLES.filter(isCP).slice(0,3).map((a,i)=>`<a href="${surl(a)}"><span class="num">${String(i+1).padStart(2,"0")}</span><span class="type cp">Editorial</span><h3>${esc(a.head)}</h3><p>${esc(a.dek)}</p><span class="meta">${esc(a.date)} · ${esc(a.read)} read</span></a>`).join("");
+// Today strip: everything dated today in Chicago; if nothing yet, the latest day's drops.
+{ const all = POSTS.map(p=>({x:p,u:url(p),t:p.artist+": “"+p.title+"”"})).concat(ARTICLES.map(a=>({x:a,u:surl(a),t:a.head})));
+  const day = x => x.published ? ctDay(x.published) : isoDate(x.date);
+  const today = ctDay(Date.now()); let items = all.filter(r=>day(r.x)===today), label = "Today";
+  if (!items.length) { const last = all.map(r=>day(r.x)).sort().pop(); items = all.filter(r=>day(r.x)===last); label = "Latest · " + items[0].x.date; }
+  document.getElementById("today").innerHTML = `<b>${label}</b><div>${items.slice(0,8).map(r=>`<a href="${r.u}">${esc(r.t)}${r.x.published?` <time datetime="${esc(r.x.published)}">${when(r.x).split(" · ").pop()}</time>`:""}</a>`).join("")}</div>`; }
+// Discover row: generated from discover.json by tools/build.py.
+if (typeof DISCOVER !== "undefined" && DISCOVER.length) document.getElementById("disc").innerHTML = DISCOVER.slice(0,8).map(d=>`<a class="card" href="v/${encodeURIComponent(d.id)}/">${d.platform==="youtube"?`<div class="thumb"><img src="${thumb(d.video_id)}" alt="${esc(d.artist)} – ${esc(d.clean)}" width="480" height="360" loading="lazy"><span class="play"></span></div>`:`<div class="thumb tcover" role="img" aria-label="${esc(d.artist)}"><span>${esc(d.artist)}</span><small>SoundCloud</small></div>`}<div class="dmeta"><span class="indie-tag">Indie</span>${d.vtxt?`<span class="vbadge">${esc(d.vtxt)}</span>`:""}</div><h4>${esc(d.artist)} <i>“${esc(d.clean)}”</i></h4><span class="meta">${esc(d.city_or_region)}</span></a>`).join("");
+else document.getElementById("discovery").remove();
+// Trending top 5: posts flagged trending:true in posts.js.
+document.getElementById("t5").innerHTML = POSTS.filter(p=>p.trending).slice(0,5).map((p,i)=>`<li><a href="${url(p)}"><span class="t5n">${i+1}</span>${thumbHTML(p)}<span class="t5t"><span class="meta">${esc(p.cat)}</span><b>${esc(p.artist)}</b><i>“${esc(p.title)}”</i></span></a></li>`).join("");
+const MW = ["New Heat","R&amp;B","Discover","Reviews","Crime &amp; Politics","Indie","Retro"];
 document.getElementById("marq").innerHTML = [...MW,...MW].map((w,i)=>`<span>${w}</span><b>✶</b>`).join("");
-const MW2 = ["Houston","East","South","West","Midwest","Global"];
+const MW2 = ["East","West","South","Midwest","Global","Houston"];
 document.getElementById("marq2").innerHTML = [...MW2,...MW2].map(w=>`<span>${w}</span><b>✶</b>`).join("");
 const card = (p,h="h4") => `<a class="card" href="${url(p)}">${thumbHTML(p)}<${h}>${hype(p)}${esc(p.head)}</${h}><span class="meta">${esc(p.cat)} · ${esc(p.date)}</span></a>`;
 document.getElementById("videos").innerHTML = POSTS.filter(p=>!p.featured && p.cat!=="Indie Spotlight").slice(0,5).map(p=>card(p)).join("");
-document.getElementById("htown").innerHTML = POSTS.filter(p=>p.cat==="H-Town").slice(0,3).map(p=>card(p)).join("");
 document.getElementById("rnb").innerHTML = POSTS.filter(p=>p.cat==="R&B"||p.cat==="Global").slice(0,3).map(p=>card(p)).join("");
 document.getElementById("indie").innerHTML = POSTS.filter(p=>p.cat==="Indie Spotlight").slice(0,4).map(p=>card(p)).join("");
 document.getElementById("trending").innerHTML = POSTS.slice(0,6).map(p=>`<li><a href="${url(p)}">${esc(p.artist)}: “${esc(p.title)}”</a></li>`).join("");
@@ -139,7 +148,7 @@ document.getElementById("region-chips").addEventListener("click", e=>{ const b=e
 showRegion(matchMedia("(max-width:640px)").matches ? Object.keys(REGIONS)[0] : "All");
 document.getElementById("latino").innerHTML = POSTS.filter(p=>p.cat==="Latino").slice(0,4).map(p=>card(p)).join("");
 document.getElementById("beef").innerHTML = POSTS.filter(p=>p.cat==="Beef").slice(0,4).map(p=>card(p)).join("");
-const aCard = a => `<a class="card" href="story.html?id=${encodeURIComponent(a.id)}">${coverHTML(a)}<div style="margin-top:12px"><span class="type ${typeClass(a)}">${esc(a.type)}</span></div><h3>${esc(a.head)}</h3>${scoreBadge(a)}<p>${esc(a.dek)}</p><span class="meta">${esc(a.date)} · ${esc(a.read)} read</span></a>`;
+const aCard = a => `<a class="card" href="${surl(a)}">${coverHTML(a)}<div style="margin-top:12px"><span class="type ${typeClass(a)}">${esc(a.type)}</span></div><h3>${esc(a.head)}</h3>${scoreBadge(a)}<p>${esc(a.dek)}</p><span class="meta">${esc(a.date)} · ${esc(a.read)} read</span></a>`;
 const ED = ARTICLES.filter(a=>!isCP(a)); const edPick = [ED[0], ...ED.filter(a=>a.type!=="Retro Review").slice(1,2), ...ED.filter(a=>a.type==="Retro Review").slice(0,2)];
 document.getElementById("editorial").innerHTML = [...new Set(edPick.concat(ED))].slice(0,4).map(aCard).join("");
 // Items of the Week: rotates to the next set each Monday.

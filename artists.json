@@ -1,0 +1,796 @@
+{
+ "how": "One entry per artist. bio: facts only, from the artist's own public pages, listed in bio_sources. links: official profiles only (youtube, soundcloud, instagram, tiktok, spotify, apple_music, website). city: only when confirmed. tools/build.py adds new artists with empty fields.",
+ "artists": [
+  {
+   "name": "Anuel AA",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@AnuelAA"
+   }
+  },
+  {
+   "name": "Asake",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@asakevevo372"
+   }
+  },
+  {
+   "name": "AZ Chike",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@AzChike"
+   }
+  },
+  {
+   "name": "Babyface Ray",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@babyfacerayvevo9050"
+   }
+  },
+  {
+   "name": "BabyTron",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@babytronDSM"
+   }
+  },
+  {
+   "name": "bby kell",
+   "city": "East Atlanta, Georgia",
+   "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "soundcloud": "https://soundcloud.com/rocky-p-637279559"
+   }
+  },
+  {
+   "name": "Benny The Butcher",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "BNYX",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@BNYXXX"
+   }
+  },
+  {
+   "name": "Busta Rhymes",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@bustarhymes"
+   }
+  },
+  {
+   "name": "Chlöe",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@chloebaileywashere"
+   }
+  },
+  {
+   "name": "Chuckyy",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@chuckywackem"
+   }
+  },
+  {
+   "name": "Coi Leray",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@coilerayvevo2706"
+   }
+  },
+  {
+   "name": "Dave East",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "De La Rose",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "Dei V",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@DeiVUWM"
+   }
+  },
+  {
+   "name": "DJ Premier",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@DJPremier"
+   }
+  },
+  {
+   "name": "Evidence",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "fakemink",
+   "city": "Essex / London, UK",
+   "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@Fakeminkk"
+   }
+  },
+  {
+   "name": "FattMack",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@FattMack"
+   }
+  },
+  {
+   "name": "Feid",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@FeidVEVO"
+   }
+  },
+  {
+   "name": "Fergie Baby",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@FergieBaby"
+   }
+  },
+  {
+   "name": "Fuerza Regida",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@FUERZAREGIDA"
+   }
+  },
+  {
+   "name": "FullyChop",
+   "city": "",
+   "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "HADES66",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "IsoKeys",
+   "city": "New York City",
+   "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "J Dilla",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "Jack Harlow",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "Jacquees",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@jacqueesmusic"
+   }
+  },
+  {
+   "name": "Jake One",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "JayBay",
+   "city": "",
+   "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@JayBayAnimal"
+   }
+  },
+  {
+   "name": "Johnny Slime",
+   "city": "",
+   "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@slimeoftheslimes"
+   }
+  },
+  {
+   "name": "Judah Weston",
+   "city": "New York City",
+   "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@JudahWeston1"
+   }
+  },
+  {
+   "name": "Juice WRLD",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@JuiceWRLD"
+   }
+  },
+  {
+   "name": "Kerina Alex",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@KerinaAlex"
+   }
+  },
+  {
+   "name": "Kodak Black",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@KodakBlack"
+   }
+  },
+  {
+   "name": "Kyle Richh",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@Realkylerichh"
+   }
+  },
+  {
+   "name": "Larry June",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@FreemindedLifestyle"
+   }
+  },
+  {
+   "name": "Lil Dell",
+   "city": "",
+   "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@LilDell070"
+   }
+  },
+  {
+   "name": "Lil Noonie",
+   "city": "Chicago, Illinois",
+   "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@LilNoonie-5154"
+   }
+  },
+  {
+   "name": "Lil Tjay",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@liltjay"
+   }
+  },
+  {
+   "name": "Lil' Keke",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@LilKekeTv"
+   }
+  },
+  {
+   "name": "Loe Shimmy",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@loeshimmy"
+   }
+  },
+  {
+   "name": "Lucy Bedroque",
+   "city": "Los Angeles, California",
+   "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@lucybedroque"
+   }
+  },
+  {
+   "name": "lucybedroque",
+   "city": "Los Angeles, California",
+   "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "soundcloud": "https://soundcloud.com/lucybedroque"
+   }
+  },
+  {
+   "name": "Luhh Dyl",
+   "city": "Detroit, Michigan",
+   "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@luhhdyl"
+   }
+  },
+  {
+   "name": "Mozzy",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@MozzyVEVO"
+   }
+  },
+  {
+   "name": "MVCHOO23",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@Mvchoo23"
+   }
+  },
+  {
+   "name": "Myke Towers",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@MykeTowers"
+   }
+  },
+  {
+   "name": "Natanael Cano",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@natanaelcano777"
+   }
+  },
+  {
+   "name": "Natanya",
+   "city": "",
+   "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@n4t4nya"
+   }
+  },
+  {
+   "name": "Nemzzz",
+   "city": "Manchester, UK",
+   "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@Nemzzz"
+   }
+  },
+  {
+   "name": "OT The Real",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@OTTheReal"
+   }
+  },
+  {
+   "name": "Ovi",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "Ozuna",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@Ozuna"
+   }
+  },
+  {
+   "name": "Paul Wall",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@getmoneytv"
+   }
+  },
+  {
+   "name": "Quando Rondo",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@QuandoRondo"
+   }
+  },
+  {
+   "name": "Quiet Money Dot",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@Dot_Quietmoney"
+   }
+  },
+  {
+   "name": "Rauw Alejandro",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "Rema",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "Rey Quinto",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@ReyQuintoOficial"
+   }
+  },
+  {
+   "name": "Rich The Kid",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@richthekid"
+   }
+  },
+  {
+   "name": "Rio Da Yung Og",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "Roc Marciano",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@RocMarcianoOfficial"
+   }
+  },
+  {
+   "name": "Sada Baby",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@SadaBabyOfficial"
+   }
+  },
+  {
+   "name": "Shy Glizzy",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "Snoop Dogg",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "sosocamo",
+   "city": "",
+   "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@sosocamo",
+    "soundcloud": "https://soundcloud.com/sosocamo"
+   }
+  },
+  {
+   "name": "Step4Mine",
+   "city": "",
+   "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@Step4Minee"
+   }
+  },
+  {
+   "name": "Superstar Pride",
+   "city": "",
+   "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@SuperstarPrideTV"
+   }
+  },
+  {
+   "name": "TAJI",
+   "city": "",
+   "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@TAJI-001"
+   }
+  },
+  {
+   "name": "The Alchemist",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "Tito Double P",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "Tsu Surf",
+   "city": "Newark, New Jersey",
+   "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@TsuSurf"
+   }
+  },
+  {
+   "name": "Tyga",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@TygaTygaTV"
+   }
+  },
+  {
+   "name": "USHER",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@Usher"
+   }
+  },
+  {
+   "name": "Victor Mendivil",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "VonOff1700",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@VonOff1700TG"
+   }
+  },
+  {
+   "name": "YK Niece",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@YKDaTrillest"
+   }
+  },
+  {
+   "name": "Young M.A",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@youngmamusic"
+   }
+  },
+  {
+   "name": "YoungBoy Never Broke Again",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@NbaYoungBoy"
+   }
+  },
+  {
+   "name": "YOVNGCHIMI",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@yovngchimi_"
+   }
+  },
+  {
+   "name": "Yung Bleu",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {
+    "youtube": "https://www.youtube.com/@bleuvandross"
+   }
+  },
+  {
+   "name": "Ñengo Flow",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  }
+ ]
+}

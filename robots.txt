@@ -3,3 +3,4 @@ Allow: /
 Disallow: /search.html
 
 Sitemap: https://thehiphoppost.com/sitemap.xml
+Sitemap: https://thehiphoppost.com/sitemap-video.xml

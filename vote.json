@@ -1,0 +1,6 @@
+{
+ "how": "Paste the share link of your free Google Form or Tally form into form_url (for Google Forms use the embed link ending in ?embedded=true). In the form settings turn on one response per person. Nominees come from the top 10 of chart.json unless you list post ids in nominees.",
+ "form_url": "",
+ "nominees": [],
+ "results": []
+}

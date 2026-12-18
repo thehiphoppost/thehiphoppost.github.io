@@ -5,22 +5,23 @@
 <title>Search | The Hip Hop Post</title>
 <meta property="og:image" content="https://thehiphoppost.com/img/og-default.jpg"><meta name="twitter:title" content="Search | The Hip Hop Post"><meta name="twitter:description" content="Search The Hip Hop Post for artists, videos, album reviews, retro classics and features."><meta name="twitter:image" content="https://thehiphoppost.com/img/og-default.jpg">
 <meta name="description" content="Search The Hip Hop Post for artists, videos, album reviews, retro classics and features.">
+<link rel="alternate" type="application/rss+xml" title="The Hip Hop Post" href="https://thehiphoppost.com/feed.xml">
 <link rel="canonical" href="https://thehiphoppost.com/search.html">
 <meta property="og:site_name" content="The Hip Hop Post"><meta property="og:type" content="website"><meta property="og:title" content="Search | The Hip Hop Post"><meta property="og:description" content="Search The Hip Hop Post for artists, videos, album reviews, retro classics and features."><meta property="og:url" content="https://thehiphoppost.com/search.html"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9"><link rel="stylesheet" href="theme.css?v=9"><link rel="stylesheet" href="brand.css?v=9"><link rel="stylesheet" href="edition.css?v=15">
+<link rel="stylesheet" href="style.css?v=9"><link rel="stylesheet" href="theme.css?v=9"><link rel="stylesheet" href="brand.css?v=9"><link rel="stylesheet" href="edition.css?v=18">
 </head>
 <body>
 <div id="chrome-top"></div>
 <section class="page-hero"><div class="wrap"><span class="kick" style="color:var(--gold-2)">Search</span><h1>Find it on The Post.</h1><p>Artists, songs, reviews and stories.</p></div></section>
 <main class="wrap"><div class="sec" style="border:0;padding-top:30px">
-  <form class="search-big" action="search.html" role="search"><input type="search" name="q" id="q" placeholder="Try Houston, Usher or Illmatic" aria-label="Search"><button class="btn">Search</button></form>
+  <form class="search-big" action="search.html" role="search"><input type="search" name="q" id="q" placeholder="Try Detroit, Usher or Illmatic" aria-label="Search"><button class="btn">Search</button></form>
   <p class="meta" id="count" aria-live="polite"></p>
   <div class="grid3 results" id="results"></div>
 </div></main>
 <div id="chrome-bottom"></div>
-<script src="posts.js?v=10"></script><script src="articles.js?v=10"></script><script src="site.js?v=10"></script>
+<script src="posts.js?v=11"></script><script src="articles.js?v=11"></script><script src="site.js?v=13"></script>
 <script>
 renderChrome("");
 const q = new URLSearchParams(location.search).get("q") || "";
@@ -31,7 +32,7 @@ const res = searchAll(q);
 document.getElementById("count").textContent = !q ? "" : res.length ? `${res.length} result${res.length>1?"s":""} for “${q}”` : `Nothing yet for “${q}”. Try an artist name, a city or a section like R&B.`;
 document.getElementById("results").innerHTML = res.slice(0,60).map(({k,x}) => k==="post"
   ? `<a class="card" href="${url(x)}">${thumbHTML(x)}<h4>${hype(x)}${esc(x.head)}</h4><span class="meta">${esc(x.cat)} · ${esc(x.date)}</span></a>`
-  : `<a class="card" href="story.html?id=${encodeURIComponent(x.id)}">${coverHTML(x)}<h4>${esc(x.head)}</h4>${scoreBadge(x)}<span class="meta">${esc(x.type)} · ${esc(x.date)}</span></a>`).join("");
+  : `<a class="card" href="${surl(x)}">${coverHTML(x)}<h4>${esc(x.head)}</h4>${scoreBadge(x)}<span class="meta">${esc(x.type)} · ${esc(x.date)}</span></a>`).join("");
 document.getElementById("q").focus();
 </script>
 <script src="motion.js?v=6"></script>

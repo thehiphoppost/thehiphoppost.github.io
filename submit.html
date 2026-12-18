@@ -6,10 +6,11 @@
 <meta property="og:image" content="https://thehiphoppost.com/img/og-default.jpg"><meta name="twitter:title" content="Submit Music | The Hip Hop Post"><meta name="twitter:description" content="Independent artist? Submit your official music video to The Hip Hop Post for free consideration."><meta name="twitter:image" content="https://thehiphoppost.com/img/og-default.jpg">
 <link rel="canonical" href="https://thehiphoppost.com/submit.html">
 <meta property="og:site_name" content="The Hip Hop Post"><meta property="og:type" content="website"><meta property="og:title" content="Submit Music | The Hip Hop Post"><meta property="og:description" content="Independent artist? Submit your official music video to The Hip Hop Post for free consideration."><meta property="og:url" content="https://thehiphoppost.com/submit.html"><meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Independent artist? Submit your official music video to The Hip Hop Post for free consideration.">
+<meta name="description" content="Independent artist? Submit your official music video to The Hip Hop Post for free consideration."><meta name="robots" content="max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="The Hip Hop Post" href="https://thehiphoppost.com/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9"><link rel="stylesheet" href="theme.css?v=9"><link rel="stylesheet" href="brand.css?v=9"><link rel="stylesheet" href="edition.css?v=15">
+<link rel="stylesheet" href="style.css?v=9"><link rel="stylesheet" href="theme.css?v=9"><link rel="stylesheet" href="brand.css?v=9"><link rel="stylesheet" href="edition.css?v=18">
 </head>
 <body>
 <div id="chrome-top"></div>
@@ -21,16 +22,18 @@
     <label>Email<input type="email" name="email" required></label>
     <label>Song title<input name="title" required></label>
     <label>City / Region<input name="city"></label>
-    <label class="full">Official YouTube link<input type="url" name="youtube" placeholder="https://www.youtube.com/watch?v=..." required></label>
+    <label class="full">Official YouTube link<input type="url" name="youtube" id="yt-link" placeholder="https://www.youtube.com/watch?v=..." required></label>
     <label>Instagram / X<input name="socials" placeholder="@yourhandle"></label>
-    <label>Submission type<select name="tier" id="tier"><option value="free">Free review</option><option value="spotlight">Spotlight: $30</option><option value="homepage">Homepage: $60</option><option value="rollout">Rollout: $150</option></select></label>
+    <label>Submission type<select name="tier" id="tier"><option value="free">Free review</option><option value="claim">Claim / update my artist profile (free)</option><option value="spotlight">Spotlight: $30</option><option value="homepage">Homepage: $60</option><option value="rollout">Rollout: $150</option></select></label>
     <label class="full">Tell us about the record<textarea name="about" rows="5"></textarea></label>
     <div class="full"><button class="btn gold" type="submit">Send Submission</button></div>
+    <p class="fine full" id="claim-note" hidden>Profile claims: tell us which links, city and bio facts to add or change, and send one link we can check is yours (your official channel or site).</p>
     <p class="fine full">Paid features are invoiced only after we approve your record. You'll never be charged before that.</p>
   </form>
+  <script>(()=>{const q=new URLSearchParams(location.search),t=document.getElementById("tier"),y=document.getElementById("yt-link"),n=document.getElementById("claim-note");const sync=()=>{const c=t.value==="claim";y.required=!c;n.hidden=!c;};t.addEventListener("change",sync);if(q.get("claim")){t.value="claim";const a=document.querySelector("[name=artist]");if(a&&!a.value)a.value=q.get("claim").replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase());const s=document.querySelector("[name=title]");if(s){s.required=false;s.placeholder="(not needed for a profile claim)";}}sync();})();</script>
 </div></main>
 <div id="chrome-bottom"></div>
-<script src="posts.js?v=10"></script><script src="articles.js?v=10"></script><script src="site.js?v=10"></script>
+<script src="posts.js?v=11"></script><script src="articles.js?v=11"></script><script src="site.js?v=13"></script>
 <script>renderChrome("");const t=new URLSearchParams(location.search).get("tier");if(t)document.getElementById("tier").value=t;</script>
 <script src="motion.js?v=6"></script>
 </body>

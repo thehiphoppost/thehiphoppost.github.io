@@ -14,7 +14,7 @@ const scoreTier = s => (SCORE_TIERS.find(([min])=>+s>=min)||SCORE_TIERS[4])[1];
 const scoreBadge = (a, big) => a && a.score != null && a.score !== "" ? `<span class="pscore${big?" big":""}" title="Post Score: ${esc(a.score)} out of 10"><b>${esc(a.score)}</b><small>/10</small><i>${esc(scoreTier(a.score))}</i></span>` : "";
 
 // Regions, built from the section each post is filed under.
-const REGIONS = {"Houston":["H-Town"],"East":["NY"],"South":["South","H-Town"],"West":["West Coast"],"Midwest":["Midwest"]};
+const REGIONS = {"East":["NY"],"West":["West Coast"],"South":["South","H-Town"],"Midwest":["Midwest"],"Houston":["H-Town"]};
 const inRegion = (p, r) => (REGIONS[r]||[]).includes(p.cat);
 
 // Per-page SEO: title, description, canonical, Open Graph, Twitter and JSON-LD.
@@ -37,7 +37,7 @@ function setMeta({title, desc, path, image, type="website", jsonld}){
   set('meta[name="twitter:title"]',"name","twitter:title",full);
   set('meta[name="twitter:description"]',"name","twitter:description",desc);
   set('meta[name="twitter:image"]',"name","twitter:image",image);
-  if (jsonld){ let s = document.getElementById("ld"); if(!s){ s = document.createElement("script"); s.type="application/ld+json"; s.id="ld"; document.head.appendChild(s); } s.textContent = JSON.stringify(jsonld); }
+  if (jsonld && !document.querySelector("#ld[data-static]")){ let s = document.getElementById("ld"); if(!s){ s = document.createElement("script"); s.type="application/ld+json"; s.id="ld"; document.head.appendChild(s); } s.textContent = JSON.stringify(jsonld); }
 }
 const isoDate = d => { const n = _ts(d); return n ? new Date(n).toISOString().slice(0,10) : undefined; };
 const PUBLISHER = {"@type":"NewsMediaOrganization","name":SITE_NAME,"url":SITE+"/","logo":{"@type":"ImageObject","url":SITE+"/img/logo.png","width":600,"height":60},"sameAs":[YT_CHANNEL]};
@@ -56,20 +56,38 @@ function searchAll(q){
 }
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const thumb = (yt, q="hqdefault") => `https://i.ytimg.com/vi/${esc(yt)}/${q}.jpg`;
-const url = p => `article.html?id=${encodeURIComponent(p.id)}`;
+const url = p => `v/${encodeURIComponent(p.id)}/`;
+const surl = url;
+// Bylines: a real byline field when an item has one, otherwise the staff desk.
+const STAFF = "The Hip Hop Post Staff";
+const slugify = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const byName = x => (x && x.byline) || STAFF;
+const byLink = x => `<a href="writer/${slugify(byName(x))}/">${esc(byName(x))}</a>`;
+const artistLinks = p => (p.artists||[]).map(a=>`<a href="artist/${slugify(a)}/">${esc(a)}</a>`).join(", ");
+// Times: published is ISO 8601 with the Chicago offset; shown as "Dec 14, 2026 · 3:59 PM CT".
+const TZ = "America/Chicago";
+const ctDay = d => new Date(d).toLocaleDateString("en-CA",{timeZone:TZ});
+const when = x => x.published ? `${esc(x.date)} · ${new Date(x.published).toLocaleTimeString("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit"})} CT` : esc(x.date);
+// Click-to-load YouTube player: a poster until pressed, then the privacy-enhanced embed.
+// Discovery embeds: Instagram and TikTok load their official embed only when pressed.
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".embed-load"); if(!b) return; const u = b.dataset.url, box = b.parentElement;
+  if (b.dataset.platform === "instagram") { box.innerHTML = `<blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}" data-instgrm-version="14"><a href="${esc(u)}">View on Instagram</a></blockquote>`; if (window.instgrm) instgrm.Embeds.process(); else { const s = document.createElement("script"); s.src = "https://www.instagram.com/embed.js"; s.async = true; document.body.appendChild(s); } }
+  else { box.innerHTML = `<blockquote class="tiktok-embed" cite="${esc(u)}" data-video-id="${esc(b.dataset.id||"")}"><section><a href="${esc(u)}">View on TikTok</a></section></blockquote>`; const s = document.createElement("script"); s.src = "https://www.tiktok.com/embed.js"; s.async = true; document.body.appendChild(s); } });
+const playerHTML = (yt, title) => `<div class="player yt-lite"><button type="button" class="yt-poster" data-yt="${esc(yt)}" data-title="${esc(title)}" aria-label="Play video: ${esc(title)}"><img src="${thumb(yt,"hqdefault")}" alt="" width="480" height="360"><span class="yt-play" aria-hidden="true"></span></button></div>`;
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".yt-poster"); if(!b) return; const f = document.createElement("iframe"); f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&rel=0`; f.title = b.dataset.title; f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"; f.allowFullscreen = true; b.replaceWith(f); f.focus(); });
 const promo = p => p.sponsored ? '<span class="promo">Promoted</span>' : "";
 const xbadge = p => p && p.explicit ? '<span class="xbadge" title="Explicit content">E · Explicit</span>' : "";
-const thumbHTML = (p, q) => `<div class="thumb">${xbadge(p)}<img src="${thumb(p.yt,q)}" alt="${esc(p.artist)} – ${esc(p.title)}" loading="lazy"><span class="play"></span></div>`;
+const thumbHTML = (p, q) => `<div class="thumb">${xbadge(p)}<img src="${thumb(p.yt,q)}" alt="${esc(p.artist)} – ${esc(p.title)}" width="480" height="360" loading="lazy"><span class="play"></span></div>`;
 // Article cover: the YouTube still, or type-led art (Crime & Politics never uses photos).
 const isCP = a => a && a.type === "Crime & Politics";
-const coverHTML = a => a.yt && !isCP(a) ? `<div class="thumb">${xbadge(a)}<img src="${thumb(a.yt)}" alt="${esc(a.head)}" loading="lazy"></div>` : `<div class="thumb tcover" role="img" aria-label="${esc(a.head)}">${xbadge(a)}<span>${esc(a.art || a.kicker || a.type)}</span><small>${esc(a.type)}</small></div>`;
+const coverHTML = a => a.yt && !isCP(a) ? `<div class="thumb">${xbadge(a)}<img src="${thumb(a.yt)}" alt="${esc(a.head)}" width="480" height="360" loading="lazy"></div>` : `<div class="thumb tcover" role="img" aria-label="${esc(a.head)}">${xbadge(a)}<span>${esc(a.art || a.kicker || a.type)}</span><small>${esc(a.type)}</small></div>`;
 const typeClass = a => isCP(a) ? "cp" : a.type.startsWith("Retro") ? "retro" : "";
 const hype = p => p.kicker ? `<span class="hype">${esc(p.kicker)}</span>` : "";
 const kick = p => `<span class="kick${p.cat==="Indie Spotlight"?" gold":""}">${esc(p.cat)}</span>${promo(p)}`;
 
-const NAV = [["index.html","Home"],["category.html?c=New%20Heat","New Heat"],["category.html?c=R%26B","R&B"],["category.html?c=NY","NY"],["category.html?c=West%20Coast","West Coast"],["category.html?c=Midwest","Midwest"],["category.html?c=South","South"],["category.html?c=H-Town","H-Town"],["category.html?c=Indie%20Spotlight","Indie Spotlight"],["category.html?c=Latino","Latino"],["category.html?c=Global","Global"],["category.html?c=Beef","Beef"],["category.html?c=Uncensored","Uncensored"],["category.html?c=Features","Features"],["category.html?c=Reviews","Reviews"],["category.html?c=Retro","Retro"],["category.html?c=Crime%20%26%20Politics","Crime & Politics"],["show.html","The Paradigm Shift"],["shop.html","Shop"],["advertise.html","Advertise"]];
-const MAIN = ["Home","New Heat","R&B","Reviews","Crime & Politics","Features","Retro","The Paradigm Shift","Shop"];
-const SUB = ["NY","West Coast","Midwest","South","H-Town","Latino","Global","Indie Spotlight","Beef","Uncensored"];
+const NAV = [["index.html","Home"],["category.html?c=New%20Heat","New Heat"],["category.html?c=R%26B","R&B"],["discover/","Discover"],["category.html?c=NY","NY"],["category.html?c=West%20Coast","West Coast"],["category.html?c=Midwest","Midwest"],["category.html?c=South","South"],["category.html?c=H-Town","H-Town"],["category.html?c=Indie%20Spotlight","Indie Spotlight"],["category.html?c=Latino","Latino"],["category.html?c=Global","Global"],["category.html?c=Beef","Beef"],["category.html?c=Uncensored","Uncensored"],["category.html?c=Features","Features"],["category.html?c=Reviews","Reviews"],["category.html?c=Retro","Retro"],["category.html?c=Crime%20%26%20Politics","Crime & Politics"],["show.html","The Paradigm Shift"],["shop.html","Shop"],["advertise.html","Advertise"]];
+const MAIN = ["Home","New Heat","R&B","Discover","Reviews","Crime & Politics","Features","Retro","The Paradigm Shift","Shop"];
+const SUB = ["NY","West Coast","South","Midwest","H-Town","Latino","Global","Indie Spotlight","Beef","Uncensored"];
 
 const HAS_EXPLICIT = (typeof POSTS!=="undefined" && POSTS.some(p=>p.explicit)) || (typeof ARTICLES!=="undefined" && ARTICLES.some(a=>a.explicit));
 function renderChrome(active){
@@ -109,8 +127,8 @@ function renderChrome(active){
     <div class="cols">
       <div><a class="brand" href="index.html">The Hip Hop <i>Post</i></a><p style="max-width:340px;margin-top:14px">New hip-hop and R&B, the biggest drops, and the independent artists who deserve the same spotlight. Official videos only.</p></div>
       <div><h5>Sections</h5>${NAV.slice(1,12).map(([h,t])=>`<a href="${h}">${esc(t)}</a>`).join("")}</div>
-      <div><h5>Artists</h5><a href="submit.html">Submit Music</a><a href="advertise.html">Get Featured</a><a href="advertise.html#ads">Advertise</a></div>
-      <div><h5>The Post</h5><a href="about.html">About</a><a href="show.html">The Paradigm Shift</a><a href="shop.html">Shop</a><a href="about.html#contact">Contact</a><a href="search.html">Search</a><a href="${YT_CHANNEL}" target="_blank" rel="noopener">YouTube</a></div>
+      <div><h5>Artists</h5><a href="submit.html">Submit Music</a><a href="free-promo/">Get Featured Free</a><a href="artists/">Artist Directory</a><a href="vote/">Vote: THP Top 10</a><a href="discover/">Discover</a><a href="advertise.html">Get Featured</a><a href="advertise.html#ads">Advertise</a></div>
+      <div><h5>The Post</h5><a href="about.html">About</a><a href="show.html">The Paradigm Shift</a><a href="shop.html">Shop</a><a href="about.html#contact">Contact</a><a href="search.html">Search</a><a href="chart/">The Post 25</a><a href="releases/">Release Friday</a><a href="feed.xml">RSS</a><a href="${YT_CHANNEL}" target="_blank" rel="noopener">YouTube</a></div>
     </div>
     <div class="legal"><span>© ${new Date().getFullYear()} The Hip Hop Post. All rights reserved.</span><span>All videos are embedded from their official sources. Paid features are labeled "Promoted."</span><span class="legal-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></span></div>
   </div></footer>

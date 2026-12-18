@@ -6,9 +6,10 @@
 <meta property="og:image" content="https://thehiphoppost.com/img/og-default.jpg"><meta name="twitter:title" content="The Hip Hop Post"><meta name="twitter:description" content="Hip-hop and R&B by section and region on The Hip Hop Post."><meta name="twitter:image" content="https://thehiphoppost.com/img/og-default.jpg">
 <meta property="og:site_name" content="The Hip Hop Post"><meta property="og:type" content="website"><meta property="og:title" content="The Hip Hop Post"><meta property="og:description" content="Hip-hop and R&B by section and region on The Hip Hop Post."><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Hip-hop and R&B by section and region on The Hip Hop Post.">
+<link rel="alternate" type="application/rss+xml" title="The Hip Hop Post" href="https://thehiphoppost.com/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9"><link rel="stylesheet" href="theme.css?v=9"><link rel="stylesheet" href="brand.css?v=9"><link rel="stylesheet" href="edition.css?v=15">
+<link rel="stylesheet" href="style.css?v=9"><link rel="stylesheet" href="theme.css?v=9"><link rel="stylesheet" href="brand.css?v=9"><link rel="stylesheet" href="edition.css?v=18">
 </head>
 <body>
 <div id="chrome-top"></div>
@@ -19,8 +20,8 @@
   <div class="trend"><h3>Trending Now</h3><ol id="trending"></ol></div></aside>
 </div></main>
 <div id="chrome-bottom"></div>
-<script src="posts.js?v=10"></script><script src="articles.js?v=10"></script>
-<script src="site.js?v=10"></script>
+<script src="posts.js?v=11"></script><script src="articles.js?v=11"></script>
+<script src="site.js?v=13"></script>
 <script>
 const qs = new URLSearchParams(location.search), region = REGIONS[qs.get("region")] ? qs.get("region") : "";
 const c = region || qs.get("c") || "New Heat";
@@ -36,7 +37,7 @@ const rc = document.getElementById("region-chips");
 if (region || ["NY","West Coast","South","H-Town","Midwest"].includes(c)) rc.innerHTML = Object.keys(REGIONS).map(r=>`<a class="btn line${r===region?" on":""}" href="category.html?region=${encodeURIComponent(r)}">${r}</a>`).join("");
 if (isUnc) document.getElementById("cat-dek").insertAdjacentHTML("afterend",'<p class="xnotice"><span class="xbadge">E · Explicit</span> This section contains explicit language and content.</p>');
 document.getElementById("list").innerHTML = !items.length ? (document.head.insertAdjacentHTML("beforeend",'<meta name="robots" content="noindex">'), '<p>Nothing in this section yet. <a href="category.html?c=New%20Heat">See the newest videos →</a></p>') : items.map(p=> (isEd || (isUnc && p.body))
-  ? `<a class="card" href="story.html?id=${encodeURIComponent(p.id)}">${coverHTML(p)}<div style="margin-top:12px"><span class="type ${typeClass(p)}">${esc(p.type)}</span></div><h3>${esc(p.head)}</h3>${scoreBadge(p)}<p>${esc(p.dek)}</p><span class="meta">${esc(p.date)} · ${esc(p.read)} read</span></a>`
+  ? `<a class="card" href="${surl(p)}">${coverHTML(p)}<div style="margin-top:12px"><span class="type ${typeClass(p)}">${esc(p.type)}</span></div><h3>${esc(p.head)}</h3>${scoreBadge(p)}<p>${esc(p.dek)}</p><span class="meta">${esc(p.date)} · ${esc(p.read)} read</span></a>`
   : `<a class="card" href="${url(p)}">${thumbHTML(p)}<h3>${hype(p)}${esc(p.head)}</h3><p>${esc(p.dek)}</p><span class="meta">${esc(p.date)}</span></a>`).join("");
 document.getElementById("trending").innerHTML = POSTS.slice(0,6).map(p=>`<li><a href="${url(p)}">${esc(p.artist)}: “${esc(p.title)}”</a></li>`).join("");
 </script>

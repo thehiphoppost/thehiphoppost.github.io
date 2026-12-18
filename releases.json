@@ -1,0 +1,5 @@
+{
+ "updated": "2026-12-18",
+ "how": "Add only releases confirmed by the artist, the label or reputable press. Each entry: {\"date\":\"YYYY-MM-DD\",\"artist\":\"...\",\"title\":\"...\",\"type\":\"Album|Mixtape|EP\",\"source\":\"https://...\"}",
+ "releases": []
+}
