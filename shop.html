@@ -5,7 +5,7 @@
 <title>Shop | The Hip Hop Post</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;700;900&family=Roboto+Condensed:wght@600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="theme.css?v=5">
+<link rel="stylesheet" href="style.css?v=6"><link rel="stylesheet" href="theme.css?v=6">
 <style>
 .lanes{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 0}
 .lanes a{font-family:var(--cond);text-transform:uppercase;letter-spacing:1.3px;font-size:14px;padding:10px 16px;border:1.5px solid #555;color:#fff}
@@ -34,7 +34,7 @@
 <body>
 <div id="chrome-top"></div>
 <section class="page-hero"><div class="wrap"><span class="kick" style="color:var(--gold-2)">The Shop</span><h1>Get fly without getting robbed.</h1><p>Hand-picked streetwear, Hip Hop Post merch and real stones, built from the best materials we can find and priced fair.</p>
-<div class="lanes"><a href="#merch">Merch</a><a href="#streetwear">Streetwear</a><a href="#women">Ladies</a><a href="#jewelry">Jewelry</a></div></div></section>
+<div class="lanes"><a href="#merch">Merch</a><a href="#streetwear">Streetwear</a><a href="#studio">Studio Gear</a><a href="#women">Ladies</a><a href="#jewelry">Jewelry</a></div></div></section>
 
 <main class="wrap">
   <section class="sec" id="merch" style="border:0">
@@ -44,6 +44,10 @@
   <section class="sec" id="streetwear">
     <div class="sec-h"><h2>Street<em>wear</em></h2><span class="meta">Limited runs · Every piece sampled before it lists</span></div>
     <div class="shop" data-lane="streetwear"></div>
+  </section>
+  <section class="sec" id="studio">
+    <div class="sec-h"><h2>Studio <em>Gear</em></h2><span class="meta">Beats, keys, mics</span></div>
+    <div class="shop" data-lane="studio"></div>
   </section>
   <section class="sec" id="women">
     <div class="sec-h"><h2>For the <em>Ladies</em></h2><span class="meta">Flare sets · Baby tees · Shades</span></div>
@@ -56,7 +60,7 @@
   </section>
 </main>
 <div id="chrome-bottom"></div>
-<script src="posts.js?v=5"></script><script src="articles.js?v=5"></script><script src="site.js?v=5"></script>
+<script src="posts.js?v=6"></script><script src="articles.js?v=6"></script><script src="site.js?v=6"></script>
 <script>
 renderChrome("Shop");
 // SHOP: edit products here. art = CSS class for the placeholder art. Swap in real photos with img:"photo.jpg"
@@ -73,20 +77,46 @@ const PRODUCTS = {
     {name:"Vintage Wash Boxy Tee",note:"Heavy cotton, spray-dye mocha",price:39,img:"img/set-spray.webp",tag:"Drop 001"},
     {name:"Ribbed Knit Polo",note:"Zip collar, tipped sleeves",price:59,img:"img/polo-knit.webp",tag:"Drop 001"},
     {name:"Pleated Camp Set",note:"Cuban-collar shirt + shorts",price:45,img:"img/set-cuban.webp",tag:"Drop 001"},
-    {name:"Black Flare Sweatsuit",note:"Zip jacket + stacked flare pants",price:69,img:"img/set-black-flare.webp",tag:"Drop 002"},
-    {name:"Navy Lounge Sweatsuit",note:"Heavy fleece, wide leg",price:59,img:"img/set-navy-sweat.webp",tag:"Drop 002"},
-    {name:"Baggy Hoodie Set",note:"Oversized hoodie + puddle pants, sky blue",price:49,img:"img/set-baggy-blue.webp",tag:"Drop 002"},
-    {name:"Distressed Flare Denim",note:"Black wash, bell bottom, raw hem",price:89,img:"img/flare-distressed.webp",tag:"Drop 002"},
-    {name:"Black Flare Jeans",note:"Stacked bell bottom",price:55,img:"img/flare-black.webp",tag:"Drop 002"},
-    {name:"Acid Wash Graphic Tee",note:"Heavy cotton, faded print",price:29,img:"img/tee-cat-wash.webp",tag:"Drop 002"},
-    {name:"USA Two-Tone Cap",note:"Embroidered flag",price:25,img:"img/hat-usa.webp",tag:"Flag Hats"},
-    {name:"Mexico Flag Trucker",note:"Mesh back, side flag",price:22,img:"img/hat-mexico.webp",tag:"Flag Hats"},
-    {name:"Chrome Wrap Shades",note:"Silver mirror, Y2K wrap",price:25,img:"img/shades-chrome-wrap.webp",tag:"Shades"},
-    {name:"Silver Oval Shades",note:"Mirror lens, slim wrap",price:25,img:"img/shades-silver-oval.webp",tag:"Shades"},
-    {name:"Star Shield Shades",note:"Rimless, star detail",price:22,img:"img/shades-star.webp",tag:"Shades"},
-    {name:"Boss Square Shades",note:"Thick black frame",price:22,img:"img/shades-square.webp",tag:"Shades"},
+    {name:"\"It Is What It Is\" Flame Sweats",note:"Star + flame print, stacked flare leg",price:45,img:"img/pants-rich-soon.webp",tag:"Drop 002"},
+    {name:"\"Sudden Wealth\" Flare Sweats",note:"Red, star print, stacked flare",price:45,img:"img/flare-sudden-wealth.webp",tag:"Stacked Flares"},
+    {name:"Blue Star Gradient Flare Sweats",note:"Ombre purple-blue, star print",price:45,img:"img/flare-blue-star.webp",tag:"Stacked Flares"},
+    {name:"Dove Crest Flare Sweats",note:"Black + red, dove print",price:45,img:"img/flare-dove.webp",tag:"Stacked Flares"},
+    {name:"Black Starlight Flare Sweats",note:"Stars + contrast panel",price:45,img:"img/flare-black-star.webp",tag:"Stacked Flares"},
+    {name:"Red Split Flare Sweats",note:"Red, white and black panels",price:45,img:"img/flare-split.webp",tag:"Stacked Flares"},
+    {name:"Desert Camo Flare Sweats",note:"Chocolate-chip camo",price:45,img:"img/flare-desert-camo.webp",tag:"Stacked Flares"},
+    {name:"Red Camo Flare Sweats",note:"Red woodland camo",price:45,img:"img/flare-red-camo.webp",tag:"Stacked Flares"},
+    {name:"Distressed Flag Flare Sweats",note:"Faded stars and stripes",price:45,img:"img/flare-flag.webp",tag:"Stacked Flares"},
+    {name:"Graffiti Flare Sweats",note:"All-over spray art",price:45,img:"img/flare-graffiti.webp",tag:"Stacked Flares"},
+    {name:"Block Print Flare Sweats",note:"Cream + black shapes",price:45,img:"img/flare-block.webp",tag:"Stacked Flares"},
+    {name:"Phoenix Flare Sweats",note:"Orange, phoenix print",price:45,img:"img/flare-phoenix.webp",tag:"Stacked Flares"},
+    {name:"Orange Paisley Flare Sweats",note:"Bandana print",price:45,img:"img/flare-paisley-orange.webp",tag:"Stacked Flares"},
+    {name:"Stripe Stacked Flare Sweats",note:"Heavy fleece, white side stripes",price:49,img:"img/pants-stripe-flare.webp",tag:"Drop 002"},
+    {name:"Tribal Print Baggy Denim",note:"Sand wash, tattoo-style print",price:59,img:"img/denim-tribal.webp",tag:"Drop 002"},
+    {name:"Embroidered Baggy Denim",note:"Dark wash, wide leg, chain-ready",price:65,img:"img/denim-embroidered.webp",tag:"Drop 002"},
+    {name:"Retro Track Pants",note:"Wide leg, contrast stripes",price:39,img:"img/pants-track-stripe.webp",tag:"Drop 002"},
+    {name:"Piped Nylon Track Pants",note:"Black, white piping, baggy",price:39,img:"img/pants-track-piping.webp",tag:"Drop 002"},
+    {name:"Psalms Wash Tee",note:"Faith over fear, heavy acid wash",price:39,img:"img/tee-psalms.webp",tag:"Faith"},
+    {name:"Wings & Cross Tee",note:"Grey stone wash, back print",price:39,img:"img/tee-wings-cross.webp",tag:"Faith"},
+    {name:"Grunge Angel Tee",note:"Y2K all-over print, black",price:35,img:"img/tee-grunge-angel.webp",tag:"Grunge"},
+    {name:"Skeleton Print Tee",note:"Tonal spine print, faded black",price:35,img:"img/tee-skeleton.webp",tag:"Grunge"},
+    {name:"Retro Jesus Trucker",note:"70s stripe, mesh back",price:25,img:"img/hat-jesus-retro.webp",tag:"Hats"},
+    {name:"Crown of Thorns Cap",note:"Heavy embroidery",price:29,img:"img/hat-thorns.webp",tag:"Hats"},
+    {name:"Moonwalk Acid Wash Tee",note:"Oversized, heavy wash, back print",price:39,img:"img/tee-moon-wash.webp",tag:"Drop 002"},
+    {name:"\"What?\" Cat Wash Tee",note:"Front + back print, vintage black",price:39,img:"img/tee-cat-wash.webp",tag:"Drop 002"},
+    {name:"Washed Heavy Blank Tee",note:"Boxy fit, 8 faded colors",price:29,img:"img/tee-blank-wash.webp",tag:"Drop 002"},
+    {name:"Last Supper Mesh Shorts",note:"All-over art print, basketball cut",price:35,img:"img/shorts-supper.webp",tag:"Drop 002"},
+    {name:"Old English Mesh Shorts",note:"Chicago script, 4 colors",price:35,img:"img/shorts-chicago.webp",tag:"Drop 002"},
+    {name:"Pink Skull Mesh Shorts",note:"Black mesh, skull side panels",price:35,img:"img/shorts-pink-skull.webp",tag:"Drop 002"},
+    {name:"Station Trucker",note:"Foam front, mesh back, vintage patch",price:25,img:"img/hat-station.webp",tag:"Hats"},
+    {name:"Distressed Vintage Trucker",note:"Frayed brim, patch front",price:25,img:"img/hat-vintage-trucker.webp",tag:"Hats"},
+    {name:"Paisley Durag",note:"Silky, long tails",price:15,img:"img/durag-paisley.webp",tag:"Accessories"},
+    {name:"Letter Clog Charms",note:"Spell your name, set of 26",price:15,img:"img/charms-letters.webp",tag:"Accessories"},
+    {name:"Flag Clog Charms",note:"Rep your country",price:12,img:"img/charms-flags.webp",tag:"Accessories"},
     {name:"Lifeguard Hat",note:"Paint splatter, rivet, bandana tabs",price:55,art:"splat",label:"LIFE<br>GUARD",tag:"Coming soon"},
     {name:"Terry Towel Set",note:"Jacket + shorts, old-school Jersey style",price:110,art:"towel",label:"TERRY<br><i>SET</i>",tag:"Coming soon"}],
+  studio:[
+    {name:"M-VAVE FM-1 Groovebox",note:"Synth + sampler + sequencer, battery powered",price:119,img:"img/gear-groovebox.webp",tag:"Studio"},
+    {name:"MIDI Keyboard Controller",note:"Keys, pads and knobs, USB",price:49,img:"img/gear-midi-keys.webp",tag:"Studio"}],
   women:[
     {name:"Leopard Flare Set",note:"Crop top + flare pants",price:49,img:"img/w-leopard-flare.webp",tag:"Ladies"},
     {name:"Grey Zip Flare Set",note:"Fitted zip hoodie + flares",price:45,img:"img/w-grey-zip-flare.webp",tag:"Ladies"},
