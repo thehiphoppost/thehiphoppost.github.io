@@ -2,6 +2,7 @@
 // To add a post, copy one block to the TOP of POSTS and change the fields.
 //   id: unique slug | yt: ID after watch?v= (OFFICIAL uploads only)
 //   cat: "New Heat" | "R&B" | "H-Town" | "NY" | "West Coast" | "Midwest" | "South" | "Indie Spotlight" | "Global" | "Latino" | "Beef"
+//   explicit: true = the artist's own explicit/uncensored upload. Shows an "Explicit" label and lists it under Uncensored.
 //   featured: true puts it in the homepage lead | sponsored: true = paid feature ("Promoted")
 
 const POSTS = [

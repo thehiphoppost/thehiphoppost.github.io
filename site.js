@@ -1,15 +1,69 @@
 // Shared header, footer and helpers for every page.
+const SITE = "https://thehiphoppost.com";
+const SITE_NAME = "The Hip Hop Post";
+// Newest first everywhere. Same-day items keep their order in the data file.
+const _ts = d => { const n = Date.parse(d); return isNaN(n) ? 0 : n; };
+const newestFirst = arr => { const s = arr.map((x,i)=>[x,i]).sort((a,b)=>_ts(b[0].date)-_ts(a[0].date)||a[1]-b[1]).map(p=>p[0]); arr.splice(0,arr.length,...s); return arr; };
+if (typeof POSTS !== "undefined") newestFirst(POSTS);
+if (typeof ARTICLES !== "undefined") newestFirst(ARTICLES);
+
+// The Post Score: our own 0-10 scale, in half points.
+const SCORE_TIERS = [[10,"Certified Classic"],[8,"Essential"],[6,"Solid"],[4,"Mixed"],[0,"Skip"]];
+const scoreTier = s => (SCORE_TIERS.find(([min])=>+s>=min)||SCORE_TIERS[4])[1];
+const scoreBadge = (a, big) => a && a.score != null && a.score !== "" ? `<span class="pscore${big?" big":""}" title="Post Score: ${esc(a.score)} out of 10"><b>${esc(a.score)}</b><small>/10</small><i>${esc(scoreTier(a.score))}</i></span>` : "";
+
+// Regions, built from the section each post is filed under.
+const REGIONS = {"Houston":["H-Town"],"East":["NY"],"South":["South","H-Town"],"West":["West Coast"],"Midwest":["Midwest"]};
+const inRegion = (p, r) => (REGIONS[r]||[]).includes(p.cat);
+
+// Per-page SEO: title, description, canonical, Open Graph, Twitter and JSON-LD.
+function setMeta({title, desc, path, image, type="website", jsonld}){
+  const full = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | Hip-Hop & R&B Videos, Reviews and Culture`;
+  const href = SITE + "/" + (path||"");
+  document.title = full;
+  const set = (sel, attr, key, val) => { if(val==null) return; let m = document.head.querySelector(sel); if(!m){ m = document.createElement(sel.startsWith("link")?"link":"meta"); m.setAttribute(attr,key); document.head.appendChild(m); } m.setAttribute(sel.startsWith("link")?"href":"content", val); };
+  set('meta[name="description"]',"name","description",desc);
+  set('link[rel="canonical"]',"rel","canonical",href);
+  set('meta[property="og:site_name"]',"property","og:site_name",SITE_NAME);
+  set('meta[property="og:type"]',"property","og:type",type);
+  set('meta[property="og:title"]',"property","og:title",full);
+  set('meta[property="og:description"]',"property","og:description",desc);
+  set('meta[property="og:url"]',"property","og:url",href);
+  set('meta[property="og:image"]',"property","og:image",image);
+  set('meta[name="twitter:card"]',"name","twitter:card",image?"summary_large_image":"summary");
+  set('meta[name="twitter:title"]',"name","twitter:title",full);
+  set('meta[name="twitter:description"]',"name","twitter:description",desc);
+  set('meta[name="twitter:image"]',"name","twitter:image",image);
+  if (jsonld){ let s = document.getElementById("ld"); if(!s){ s = document.createElement("script"); s.type="application/ld+json"; s.id="ld"; document.head.appendChild(s); } s.textContent = JSON.stringify(jsonld); }
+}
+const isoDate = d => { const n = _ts(d); return n ? new Date(n).toISOString().slice(0,10) : undefined; };
+const PUBLISHER = {"@type":"Organization","name":SITE_NAME,"url":SITE};
+
+// Client-side search over posts.js and articles.js.
+function searchAll(q){
+  const words = String(q||"").toLowerCase().split(/\s+/).filter(Boolean);
+  if(!words.length) return [];
+  const hay = x => [x.artist,x.title,x.head,x.dek,x.cat,x.type,x.kicker,(x.body||[]).join(" ")].join(" ").toLowerCase();
+  const all = (typeof POSTS!=="undefined"?POSTS.map(p=>({k:"post",x:p})):[]).concat(typeof ARTICLES!=="undefined"?ARTICLES.map(a=>({k:"story",x:a})):[]);
+  return all.map(r=>{ const h = hay(r.x), head = String(r.x.head||"").toLowerCase(); let s = 0; for(const w of words){ if(!h.includes(w)) return null; s += head.includes(w)?3:1; } return {...r, s}; })
+    .filter(Boolean).sort((a,b)=>b.s-a.s||_ts(b.x.date)-_ts(a.x.date));
+}
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const thumb = (yt, q="hqdefault") => `https://i.ytimg.com/vi/${esc(yt)}/${q}.jpg`;
 const url = p => `article.html?id=${encodeURIComponent(p.id)}`;
 const promo = p => p.sponsored ? '<span class="promo">Promoted</span>' : "";
-const thumbHTML = (p, q) => `<div class="thumb"><img src="${thumb(p.yt,q)}" alt="${esc(p.artist)} – ${esc(p.title)}" loading="lazy"><span class="play"></span></div>`;
+const xbadge = p => p && p.explicit ? '<span class="xbadge" title="Explicit content">E · Explicit</span>' : "";
+const thumbHTML = (p, q) => `<div class="thumb">${xbadge(p)}<img src="${thumb(p.yt,q)}" alt="${esc(p.artist)} – ${esc(p.title)}" loading="lazy"><span class="play"></span></div>`;
+// Article cover: the YouTube still, or type-led art (Crime & Politics never uses photos).
+const isCP = a => a && a.type === "Crime & Politics";
+const coverHTML = a => a.yt && !isCP(a) ? `<div class="thumb">${xbadge(a)}<img src="${thumb(a.yt)}" alt="${esc(a.head)}" loading="lazy"></div>` : `<div class="thumb tcover" role="img" aria-label="${esc(a.head)}">${xbadge(a)}<span>${esc(a.art || a.kicker || a.type)}</span><small>${esc(a.type)}</small></div>`;
+const typeClass = a => isCP(a) ? "cp" : a.type.startsWith("Retro") ? "retro" : "";
 const hype = p => p.kicker ? `<span class="hype">${esc(p.kicker)}</span>` : "";
 const kick = p => `<span class="kick${p.cat==="Indie Spotlight"?" gold":""}">${esc(p.cat)}</span>${promo(p)}`;
 
-const NAV = [["index.html","Home"],["category.html?c=New%20Heat","New Heat"],["category.html?c=R%26B","R&B"],["category.html?c=NY","NY"],["category.html?c=West%20Coast","West Coast"],["category.html?c=Midwest","Midwest"],["category.html?c=South","South"],["category.html?c=H-Town","H-Town"],["category.html?c=Indie%20Spotlight","Indie Spotlight"],["category.html?c=Latino","Latino"],["category.html?c=Global","Global"],["category.html?c=Beef","Beef"],["category.html?c=Features","Features"],["category.html?c=Reviews","Reviews"],["category.html?c=Retro","Retro"],["show.html","The Paradigm Shift"],["shop.html","Shop"],["advertise.html","Advertise"]];
-const MAIN = ["Home","New Heat","R&B","Features","Reviews","Retro","The Paradigm Shift","Shop"];
-const SUB = ["NY","West Coast","Midwest","South","H-Town","Latino","Global","Indie Spotlight","Beef"];
+const NAV = [["index.html","Home"],["category.html?c=New%20Heat","New Heat"],["category.html?c=R%26B","R&B"],["category.html?c=NY","NY"],["category.html?c=West%20Coast","West Coast"],["category.html?c=Midwest","Midwest"],["category.html?c=South","South"],["category.html?c=H-Town","H-Town"],["category.html?c=Indie%20Spotlight","Indie Spotlight"],["category.html?c=Latino","Latino"],["category.html?c=Global","Global"],["category.html?c=Beef","Beef"],["category.html?c=Uncensored","Uncensored"],["category.html?c=Features","Features"],["category.html?c=Reviews","Reviews"],["category.html?c=Retro","Retro"],["category.html?c=Crime%20%26%20Politics","Crime & Politics"],["show.html","The Paradigm Shift"],["shop.html","Shop"],["advertise.html","Advertise"]];
+const MAIN = ["Home","New Heat","R&B","Reviews","Crime & Politics","Features","Retro","The Paradigm Shift","Shop"];
+const SUB = ["NY","West Coast","Midwest","South","H-Town","Latino","Global","Indie Spotlight","Beef","Uncensored"];
 
 function renderChrome(active){
   const today = new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
@@ -23,21 +77,21 @@ function renderChrome(active){
   </div></div>
   <div class="navbar"><div class="wrap">
     <nav>${NAV.filter(([h,t])=>MAIN.includes(t)).map(([h,t])=>`<a href="${h}" class="${t===active?"on":""}">${esc(t)}</a>`).join("")}</nav>
-    <a class="btn gold" href="submit.html">Submit Music</a>
+    <div class="nav-end"><form class="nav-search" action="search.html" role="search"><input type="search" name="q" placeholder="Search" aria-label="Search The Hip Hop Post"></form><a class="btn gold" href="submit.html">Submit Music</a></div>
   </div></div>
-  <div class="subnav"><div class="wrap"><span>Regions</span><nav>${NAV.filter(([h,t])=>SUB.includes(t)).map(([h,t])=>`<a href="${h}" class="${t===active?"on":""}">${esc(t)}</a>`).join("")}</nav><a class="adv" href="advertise.html">Advertise</a></div></div>`;
+  <div class="subnav"><div class="wrap"><span>Regions</span><nav>${NAV.filter(([h,t])=>SUB.includes(t)).map(([h,t])=>`<a href="${h}" class="${t===active?"on":""}">${esc(t)}</a>`).join("")}</nav><a class="srch" href="search.html">Search</a><a class="adv" href="advertise.html">Advertise</a></div></div>`;
   document.getElementById("chrome-bottom").innerHTML = `
   <section class="news"><div class="wrap">
     <div><h3>The Post, in your inbox.</h3><p>The week's biggest drops and the artists to watch. Every Friday.</p></div>
-    <form onsubmit="event.preventDefault();this.innerHTML='<b>You\\'re in. See you Friday.</b>'"><input type="email" placeholder="Your email" required><button class="btn">Subscribe</button></form>
+    <form onsubmit="event.preventDefault();this.innerHTML='<b>You\\'re in. See you Friday.</b>'"><input type="email" placeholder="Your email" aria-label="Your email" required><button class="btn">Subscribe</button></form>
   </div></section>
   <footer><div class="wrap">
     <div class="cols">
       <div><a class="brand" href="index.html">The Hip Hop <i>Post</i></a><p style="max-width:340px;margin-top:14px">New hip-hop and R&B, the biggest drops, and the independent artists who deserve the same spotlight. Official videos only.</p></div>
       <div><h5>Sections</h5>${NAV.slice(1,12).map(([h,t])=>`<a href="${h}">${esc(t)}</a>`).join("")}</div>
       <div><h5>Artists</h5><a href="submit.html">Submit Music</a><a href="advertise.html">Get Featured</a><a href="advertise.html#ads">Advertise</a></div>
-      <div><h5>The Post</h5><a href="about.html">About</a><a href="show.html">The Paradigm Shift</a><a href="shop.html">Shop</a><a href="about.html#contact">Contact</a></div>
+      <div><h5>The Post</h5><a href="about.html">About</a><a href="show.html">The Paradigm Shift</a><a href="shop.html">Shop</a><a href="about.html#contact">Contact</a><a href="search.html">Search</a></div>
     </div>
-    <div class="legal"><span>© ${new Date().getFullYear()} The Hip Hop Post. All rights reserved.</span><span>All videos are embedded from their official sources. Paid features are labeled "Promoted."</span></div>
+    <div class="legal"><span>© ${new Date().getFullYear()} The Hip Hop Post. All rights reserved.</span><span>All videos are embedded from their official sources. Paid features are labeled "Promoted."</span><span class="legal-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></span></div>
   </div></footer>`;
 }
