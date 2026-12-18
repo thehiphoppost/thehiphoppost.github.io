@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop | The Hip Hop Post</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;700;900&family=Roboto+Condensed:wght@600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css">
+<style>
+.lanes{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 0}
+.lanes a{font-family:var(--cond);text-transform:uppercase;letter-spacing:1.3px;font-size:14px;padding:10px 16px;border:1.5px solid #555;color:#fff}
+.lanes a:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.prod .art{position:relative;overflow:hidden}
+.prod .tagline{position:absolute;top:10px;left:10px;font-family:var(--cond);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;background:var(--ink);color:#fff;padding:3px 8px}
+.prod .info{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.prod .info small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.prod .price{font-weight:800;font-size:15px;color:var(--ink)}
+.prod button{width:100%;border:0;border-top:1px solid var(--line);background:#fff;padding:12px;font-family:var(--cond);text-transform:uppercase;letter-spacing:1.2px;cursor:pointer}
+.prod button:hover{background:var(--ink);color:#fff}
+.splat{background:radial-gradient(circle at 20% 30%,#fff 0 6%,transparent 7%),radial-gradient(circle at 70% 60%,#f0c341 0 5%,transparent 6%),radial-gradient(circle at 45% 80%,#fff 0 3%,transparent 4%),radial-gradient(circle at 80% 20%,#d7261e 0 4%,transparent 5%),#2c3e5a!important;color:#fff}
+.denim{background:radial-gradient(circle at 30% 40%,#fff 0 5%,transparent 6%),radial-gradient(circle at 65% 70%,#fff 0 3%,transparent 4%),radial-gradient(circle at 55% 25%,#f0c341 0 4%,transparent 5%),linear-gradient(135deg,#3b5b86,#1f3350)!important;color:#fff}
+.towel{background:repeating-linear-gradient(90deg,#f3e3c3 0 6px,#ead6ad 6px 12px)!important}
+.ice{background:radial-gradient(circle at 50% 45%,#fff 0 12%,#d9e6f2 13% 22%,#111 23%)!important;color:#fff}
+.gold-c{background:radial-gradient(circle at 50% 45%,#f6d66b 0 14%,#c9971a 15% 24%,#111 25%)!important;color:#fff}
+.custom{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;background:var(--ink);color:#fff;padding:40px;margin-top:10px}
+.custom h3{font-family:var(--serif);font-size:36px;margin:8px 0;line-height:1.05}
+.custom p{color:#c9c4bb}
+.custom .menu{display:grid;gap:10px}
+.custom .menu div{display:flex;justify-content:space-between;border-bottom:1px solid #2a2a2a;padding:10px 0}
+.notice{background:#fff7dc;border:1px solid #ecd58a;padding:14px 18px;font-size:14px;margin-top:20px}
+@media(max-width:1020px){.custom{grid-template-columns:1fr;padding:26px}}
+</style>
+</head>
+<body>
+<div id="chrome-top"></div>
+<section class="page-hero"><div class="wrap"><span class="kick" style="color:var(--gold-2)">The Shop</span><h1>Get fly without getting robbed.</h1><p>Hand-picked streetwear, Hip Hop Post merch and real stones, built from the best materials we can find and priced fair.</p>
+<div class="lanes"><a href="#merch">Merch</a><a href="#streetwear">Streetwear</a><a href="#jewelry">Jewelry</a></div></div></section>
+
+<main class="wrap">
+  <section class="sec" id="merch" style="border:0">
+    <div class="sec-h"><h2>Hip Hop Post <em>Merch</em></h2><span class="meta">Drop 001</span></div>
+    <div class="shop" data-lane="merch"></div>
+  </section>
+  <section class="sec" id="streetwear">
+    <div class="sec-h"><h2>Street<em>wear</em></h2><span class="meta">Limited runs · Every piece sampled before it lists</span></div>
+    <div class="shop" data-lane="streetwear"></div>
+  </section>
+  <section class="sec" id="jewelry">
+    <div class="sec-h"><h2>Jewel<em>ry</em></h2><span class="meta">Lab-grown diamonds · Moissanite · Solid gold</span></div>
+    <div class="shop" data-lane="jewelry"></div>
+    <p class="notice"><strong>Straight up:</strong> every stone is labeled for exactly what it is: lab-grown diamond, moissanite or natural. Larger stones ship with an IGI or GIA certificate you can check yourself. Gold is stamped with its karat.</p>
+  </section>
+</main>
+<div id="chrome-bottom"></div>
+<script src="posts.js"></script><script src="articles.js"></script><script src="site.js"></script>
+<script>
+renderChrome("Shop");
+// SHOP: edit products here. art = CSS class for the placeholder art. Swap in real photos with img:"photo.jpg"
+const PRODUCTS = {
+  merch:[
+    {name:"Logo Tee",note:"Heavyweight cotton, black",price:35,art:"dark",label:"The Hip Hop<br><i>Post</i>"},
+    {name:"Stay Posted Hoodie",note:"Heavyweight fleece",price:65,art:"gold",label:"STAY<br><i>POSTED</i>"},
+    {name:"Paradigm Shift Tee",note:"Show tee, washed black",price:35,art:"dark",label:"THE PARADIGM<br><i>SHIFT</i>"},
+    {name:"H-Town Edition Tee",note:"Houston run",price:35,art:"",label:"H-TOWN<br><i>EDITION</i>"}],
+  streetwear:[
+    {name:"Lifeguard Hat",note:"Paint splatter, rivet, bandana tabs",price:55,art:"splat",label:"LIFE<br>GUARD",tag:"Drop 001"},
+    {name:"Splatter Flare Denim",note:"Stacked fit, hand-splattered",price:95,art:"denim",label:"SPLATTER<br>DENIM",tag:"Drop 001"},
+    {name:"Terry Towel Set",note:"Jacket + shorts, old-school Jersey style",price:110,art:"towel",label:"TERRY<br><i>SET</i>",tag:"Coming soon"},
+    {name:"Slashed Art Tee",note:"Classic painting, cut & filtered",price:45,art:"dark",label:"SLASHED<br><i>ART</i>",tag:"Coming soon"}],
+  jewelry:[
+    {name:"Moissanite Tennis Chain",note:"4mm, 925 silver, labeled moissanite",price:189,art:"ice",label:"TENNIS",tag:"Moissanite"},
+    {name:"Lab Diamond Studs",note:"0.5 ctw, certified lab-grown",price:299,art:"ice",label:"STUDS",tag:"Lab-grown"},
+    {name:"10K Gold Cuban Link",note:"Solid 10K, stamped",price:449,art:"gold-c",label:"CUBAN",tag:"Solid gold"},
+    {name:"Custom Pendant",note:"Your design, moissanite or lab",price:"Quote",art:"gold-c",label:"CUSTOM",tag:"Made to order"}]
+};
+document.querySelectorAll("[data-lane]").forEach(el=>{
+  el.innerHTML = PRODUCTS[el.dataset.lane].map(p=>`
+  <div class="prod">
+    <div class="art ${p.art}">${p.tag?`<span class="tagline">${esc(p.tag)}</span>`:""}${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:p.label}</div>
+    <div class="info"><div><h4>${esc(p.name)}</h4><small>${esc(p.note)}</small></div><span class="price">${typeof p.price==="number"?"$"+p.price:esc(p.price)}</span></div>
+    <button onclick="this.textContent='We\\'ll let you know when it drops'">Notify Me</button>
+  </div>`).join("");
+});
+</script>
+</body>
+</html>

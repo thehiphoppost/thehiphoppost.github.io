@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Hip Hop Post</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;700;900&family=Roboto+Condensed:wght@600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div id="chrome-top"></div>
+<section class="page-hero"><div class="wrap"><span class="kick" style="color:var(--gold-2)">Section</span><h1 id="cat-title"></h1><p id="cat-dek"></p></div></section>
+<main class="wrap"><div class="with-rail sec" style="border:0">
+  <div class="grid3" id="list" style="grid-template-columns:repeat(2,1fr)"></div>
+  <aside class="rail"><a class="ad mpu" href="advertise.html#ads"><div><strong>Advertise Here</strong><small>300×250</small></div></a>
+  <div class="trend"><h3>Trending Now</h3><ol id="trending"></ol></div></aside>
+</div></main>
+<div id="chrome-bottom"></div>
+<script src="posts.js"></script><script src="articles.js"></script>
+<script src="site.js"></script>
+<script>
+const c = new URLSearchParams(location.search).get("c") || "New Heat";
+const DEK = {"New Heat":"The newest official videos in hip-hop, as they drop.","R&B":"New R&B videos, from the legends to the next wave.","H-Town":"Houston and the South: slabs, legends and the new class.","Indie Spotlight":"Independent artists who deserve the same spotlight.","Global":"Hip-hop, R&B and Afrobeats from around the world.","Features":"Reviews, retro classics, history and the artists to watch.","Retro":"Classic albums, revisited."};
+renderChrome(c);
+document.title = `${c} | The Hip Hop Post`;
+document.getElementById("cat-title").textContent = c;
+document.getElementById("cat-dek").textContent = DEK[c] || "";
+const isEd = c==="Features"||c==="Retro";
+const items = isEd ? ARTICLES.filter(a=>c==="Features"||a.type.startsWith("Retro")) : POSTS.filter(p=>p.cat===c);
+document.getElementById("list").innerHTML = !items.length ? '<p>New posts dropping soon.</p>' : items.map(p=> isEd
+  ? `<a class="card" href="story.html?id=${encodeURIComponent(p.id)}"><div class="thumb"><img src="${thumb(p.yt)}" alt="" loading="lazy"></div><div style="margin-top:12px"><span class="type ${p.type.startsWith("Retro")?"retro":""}">${esc(p.type)}</span></div><h3>${esc(p.head)}</h3><p>${esc(p.dek)}</p><span class="meta">${esc(p.date)} · ${esc(p.read)} read</span></a>`
+  : `<a class="card" href="${url(p)}">${thumbHTML(p)}<h3>${hype(p)}${esc(p.head)}</h3><p>${esc(p.dek)}</p><span class="meta">${esc(p.date)}</span></a>`).join("");
+document.getElementById("trending").innerHTML = POSTS.slice(0,6).map(p=>`<li><a href="${url(p)}">${esc(p.artist)}: “${esc(p.title)}”</a></li>`).join("");
+</script>
+</body>
+</html>

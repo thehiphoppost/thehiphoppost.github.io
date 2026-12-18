@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Hip Hop Post</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;700;900&family=Roboto+Condensed:wght@600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div id="chrome-top"></div>
+<div class="wrap"><a class="ad leader" href="advertise.html#ads"><div><strong>Your Brand Here</strong><small>Leaderboard 970×90</small></div></a></div>
+<main class="wrap article" id="article"></main>
+<div id="chrome-bottom"></div>
+<script src="posts.js"></script><script src="articles.js"></script>
+<script src="site.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("id");
+const p = POSTS.find(x=>x.id===id) || POSTS[0];
+renderChrome(p.cat);
+document.title = `${p.head} | The Hip Hop Post`;
+const share = encodeURIComponent(location.href), txt = encodeURIComponent(p.head);
+const related = POSTS.filter(x=>x.id!==p.id && x.cat===p.cat).concat(POSTS.filter(x=>x.id!==p.id && x.cat!==p.cat)).slice(0,4);
+document.getElementById("article").innerHTML = `
+  <article>
+    <span class="type">${esc(p.cat)}</span>
+    <h1>${hype(p)}${esc(p.head)}</h1>
+    <p class="dek">${esc(p.dek)}</p>
+    <div class="byline"><span class="meta">By The Hip Hop Post Staff · ${esc(p.date)}</span>
+      <div class="share"><a class="btn line" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${txt}&url=${share}">Share on X</a><a class="btn line" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${share}">Facebook</a></div></div>
+    <div class="player"><iframe src="https://www.youtube.com/embed/${esc(p.yt)}" title="${esc(p.artist)}: ${esc(p.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="body-copy">
+      <p><strong>${esc(p.artist)}</strong> is back with the official video for <em>“${esc(p.title)}.”</em> ${esc(p.dek)}</p>
+      <p>Press play above, and if it hits, go show love on the official YouTube upload, where every view counts for the artist.</p>
+      <p><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${esc(p.yt)}">Watch on YouTube</a></p>
+    </div>
+  </article>
+  <aside class="rail">
+    <a class="ad mpu" href="advertise.html#ads"><div><strong>Advertise Here</strong><small>300×250</small></div></a>
+    <div class="trend"><h3>Read Next</h3><ol>${related.map(r=>`<li><a href="${url(r)}">${esc(r.head)}</a></li>`).join("")}</ol></div>
+    <div class="spot-cta" style="margin:0;flex-direction:column;align-items:flex-start"><div><h3>Get featured.</h3><p>Independent artists: put your video on The Post.</p></div><a class="btn gold" href="submit.html">Submit Music</a></div>
+  </aside>`;
+</script>
+</body>
+</html>

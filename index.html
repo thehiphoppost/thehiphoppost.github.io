@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Hip Hop Post | Hip-Hop Videos, Culture & Stories</title>
+<meta name="description" content="The newest hip-hop and R&B videos, culture, reviews, retro classics and the independent artists to watch.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;700;900&family=Roboto+Condensed:wght@600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div id="chrome-top"></div>
+<div class="wrap"><a class="ad leader" href="advertise.html#ads"><div><strong>Your Brand Here</strong><small>Leaderboard 970×90 · Reach hip-hop fans every day</small></div></a></div>
+
+<main class="wrap">
+  <div class="top3">
+    <div><h3 class="col-h">Main Story</h3><div id="main"></div></div>
+    <div><h3 class="col-h">Editor's Pick</h3><div class="stack" id="picks"></div></div>
+    <div><h3 class="col-h">Trending</h3><div id="trending-mini"></div></div>
+  </div>
+
+  <div class="with-rail sec">
+    <div>
+      <div class="sec-h"><h2>Today's <em>Videos</em></h2><a href="category.html?c=New%20Heat">View all →</a></div>
+      <div class="grid3 vgrid" id="videos"></div>
+    </div>
+    <aside class="rail">
+      <a class="ad mpu" href="advertise.html#ads"><div><strong>Advertise Here</strong><small>300×250 · Sidebar</small></div></a>
+      <div class="trend"><h3>Most Watched</h3><ol id="trending"></ol></div>
+    </aside>
+  </div>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Features <em>&amp;</em> Reviews</h2><a href="category.html?c=Features">All stories →</a></div>
+    <div class="ed" id="editorial"></div>
+  </section>
+</main>
+
+<section class="band" id="show"><div class="wrap">
+  <div class="sec-h"><h2>The Paradigm <em>Shift</em></h2><span class="meta">A Hip Hop Post show · New episodes Fridays</span></div>
+  <div class="show">
+    <div class="screen"><span class="on-air">● On Air</span><div class="logo-big">The Paradigm<br><i>Shift</i><small>A HIP HOP POST SHOW</small></div></div>
+    <div>
+      <span class="kick">Coming soon to YouTube</span>
+      <h3>Hip-hop's week, in 10 minutes.</h3>
+      <p>The biggest drops, the culture headlines, H-Town updates and one independent artist to watch. Every Friday.</p>
+      <a class="btn" href="show.html">Watch the Show</a>
+    </div>
+  </div>
+</div></section>
+
+<main class="wrap">
+  <section class="sec" style="border:0">
+    <div class="sec-h"><h2>H-<em>Town</em></h2><a href="category.html?c=H-Town">View all →</a></div>
+    <div class="grid3 vgrid" id="htown"></div>
+  </section>
+  <section class="sec">
+    <div class="sec-h"><h2>R&amp;B <em>&amp;</em> Global</h2><a href="category.html?c=R%26B">View all →</a></div>
+    <div class="grid3 vgrid" id="rnb"></div>
+  </section>
+  <a class="ad leader" style="margin:0 auto 34px" href="advertise.html#ads"><div><strong>Your Brand Here</strong><small>Billboard · Mid-page</small></div></a>
+  <section class="spot" id="spotlight">
+    <div class="sec-h"><h2>Indie <em>Spotlight</em></h2><a href="category.html?c=Indie%20Spotlight">View all →</a></div>
+    <div class="grid4 vgrid" id="indie"></div>
+    <div class="spot-cta"><div><h3>Independent artist? Get on The Post.</h3><p>Submit for free, or lock in a guaranteed feature.</p></div><div class="share"><a class="btn gold" href="submit.html">Submit Music</a><a class="btn line" href="advertise.html">Feature Options</a></div></div>
+  </section>
+  <section class="sec" id="shop" style="margin-top:34px">
+    <div class="sec-h"><h2>The <em>Shop</em></h2><a href="shop.html">Shop all →</a></div>
+    <div class="shop">
+      <a class="prod" href="shop.html#merch"><div class="art dark">The Hip Hop<br><i>Post</i></div><div class="info"><h4>Logo Tee</h4><span>$35</span></div></a>
+      <a class="prod" href="shop.html#streetwear"><div class="art" style="background:radial-gradient(circle at 20% 30%,#fff 0 6%,transparent 7%),radial-gradient(circle at 70% 60%,#f2b705 0 5%,transparent 6%),radial-gradient(circle at 80% 20%,#e2231a 0 4%,transparent 5%),#2c3e5a">LIFE<br>GUARD</div><div class="info"><h4>Lifeguard Hat</h4><span>$55</span></div></a>
+      <a class="prod" href="shop.html#streetwear"><div class="art" style="background:linear-gradient(135deg,#3b5b86,#1f3350)">SPLATTER<br><i>DENIM</i></div><div class="info"><h4>Splatter Flare Denim</h4><span>$95</span></div></a>
+      <a class="prod" href="shop.html#jewelry"><div class="art gold">TENNIS<br>CHAIN</div><div class="info"><h4>Moissanite Tennis Chain</h4><span>$189</span></div></a>
+    </div>
+  </section>
+</main>
+<div id="chrome-bottom"></div>
+
+<script src="posts.js"></script><script src="articles.js"></script><script src="site.js"></script>
+<script>
+renderChrome("Home");
+const feat = POSTS.filter(p=>p.featured), [L,...S] = feat;
+const ov = (p,big) => `<a class="overlay ${big?"big":""}" href="${url(p)}">${thumbHTML(p, big?"maxresdefault":"hqdefault")}<div class="cap">${hype(p)}<h3>${esc(p.head)}</h3><span class="meta">${esc(p.date)}</span></div></a>`;
+document.getElementById("main").innerHTML = ov(L,true);
+document.getElementById("picks").innerHTML = S.slice(0,2).map(p=>ov(p)).join("");
+document.getElementById("trending-mini").innerHTML = S.slice(2,4).concat(POSTS.filter(p=>!p.featured).slice(0,3)).map(p=>`<a class="mini" href="${url(p)}">${thumbHTML(p)}<div>${hype(p)}<h4>${esc(p.head)}</h4></div></a>`).join("");
+const card = (p,h="h4") => `<a class="card" href="${url(p)}">${thumbHTML(p)}<${h}>${hype(p)}${esc(p.head)}</${h}><span class="meta">${esc(p.cat)} · ${esc(p.date)}</span></a>`;
+document.getElementById("videos").innerHTML = POSTS.filter(p=>!p.featured && p.cat!=="Indie Spotlight").slice(0,6).map(p=>card(p)).join("");
+document.getElementById("htown").innerHTML = POSTS.filter(p=>p.cat==="H-Town").slice(0,3).map(p=>card(p)).join("");
+document.getElementById("rnb").innerHTML = POSTS.filter(p=>p.cat==="R&B"||p.cat==="Global").slice(0,3).map(p=>card(p)).join("");
+document.getElementById("indie").innerHTML = POSTS.filter(p=>p.cat==="Indie Spotlight").slice(0,4).map(p=>card(p)).join("");
+document.getElementById("trending").innerHTML = POSTS.slice(0,6).map(p=>`<li><a href="${url(p)}">${esc(p.artist)}: “${esc(p.title)}”</a></li>`).join("");
+const aCard = a => `<a class="card" href="story.html?id=${encodeURIComponent(a.id)}"><div class="thumb"><img src="${thumb(a.yt)}" alt="" loading="lazy"></div><div style="margin-top:12px"><span class="type ${a.type.startsWith("Retro")?"retro":""}">${esc(a.type)}</span></div><h3>${esc(a.head)}</h3><p>${esc(a.dek)}</p><span class="meta">${esc(a.date)} · ${esc(a.read)} read</span></a>`;
+document.getElementById("editorial").innerHTML = ARTICLES.slice(0,4).map(aCard).join("");
+</script>
+</body>
+</html>

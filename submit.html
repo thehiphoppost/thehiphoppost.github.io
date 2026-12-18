@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Submit Music | The Hip Hop Post</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;700;900&family=Roboto+Condensed:wght@600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div id="chrome-top"></div>
+<section class="page-hero"><div class="wrap"><span class="kick" style="color:var(--gold-2)">Hip-hop & R&B only</span><h1>Submit your music.</h1><p>Send us your official YouTube video. Free submissions are reviewed every week.</p></div></section>
+<main class="wrap"><div class="formcard">
+  <!-- SETUP: replace FORM_ID with a free Formspree form ID (formspree.io) tied to the site's email. -->
+  <form action="https://formspree.io/f/FORM_ID" method="POST">
+    <label>Artist name<input name="artist" required></label>
+    <label>Email<input type="email" name="email" required></label>
+    <label>Song title<input name="title" required></label>
+    <label>City / Region<input name="city"></label>
+    <label class="full">Official YouTube link<input type="url" name="youtube" placeholder="https://www.youtube.com/watch?v=..." required></label>
+    <label>Instagram / X<input name="socials" placeholder="@yourhandle"></label>
+    <label>Submission type<select name="tier" id="tier"><option value="free">Free review</option><option value="spotlight">Spotlight: $30</option><option value="homepage">Homepage: $60</option><option value="rollout">Rollout: $150</option></select></label>
+    <label class="full">Tell us about the record<textarea name="about" rows="5"></textarea></label>
+    <div class="full"><button class="btn gold" type="submit">Send Submission</button></div>
+    <p class="fine full">Paid features are invoiced only after we approve your record. You'll never be charged before that.</p>
+  </form>
+</div></main>
+<div id="chrome-bottom"></div>
+<script src="posts.js"></script><script src="articles.js"></script><script src="site.js"></script>
+<script>renderChrome("");const t=new URLSearchParams(location.search).get("tier");if(t)document.getElementById("tier").value=t;</script>
+</body>
+</html>
