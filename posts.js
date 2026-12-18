@@ -1,7 +1,7 @@
 // THE HIP HOP POST: content file
 // To add a post, copy one block to the TOP of POSTS and change the fields.
 //   id: unique slug | yt: ID after watch?v= (OFFICIAL uploads only)
-//   cat: "New Heat" | "R&B" | "H-Town" | "NY" | "West Coast" | "Midwest" | "South" | "Indie Spotlight" | "Global" | "Beef"
+//   cat: "New Heat" | "R&B" | "H-Town" | "NY" | "West Coast" | "Midwest" | "South" | "Indie Spotlight" | "Global" | "Latino" | "Beef"
 //   featured: true puts it in the homepage lead | sponsored: true = paid feature ("Promoted")
 
 const POSTS = [
@@ -95,4 +95,24 @@ const POSTS = [
     head:"Offset Says The Breakfast Club Had Him Wrong", dek:"Offset sounds off on The Breakfast Club on the show's own channel." },
   { id:"vlad-breaks-silence-2008", kicker:"HISTORY", yt:"TXqb07rJvoI", cat:"Beef", date:"Nov 20, 2026", artist:"djvlad", title:"On the 2008 Incident",
     head:"DJ Vlad Breaks His Silence on the 2008 Rick Ross Incident", dek:"Over 1.3 million views: Vlad tells his side of the 2008 incident with Rick Ross' entourage for the first time in years." },
+  { id:"feid-snoop-gracias", kicker:"MEDELLÍN MEETS LONG BEACH", yt:"LE_ga8K_4p8", cat:"Latino", date:"Nov 27, 2026", artist:"Feid & Snoop Dogg", title:"GRACIAS",
+    head:"Feid and Snoop Dogg Link Up on “GRACIAS”", dek:"Reggaeton meets West Coast royalty: 2.4 million views and counting." },
+  { id:"myke-towers-rauw-tremendo-desastre", kicker:"PUERTO RICO SMASH", yt:"N6AzI_oU6LE", cat:"Latino", date:"Nov 27, 2026", artist:"Myke Towers & Rauw Alejandro", title:"TREMENDO DESASTRE",
+    head:"Myke Towers and Rauw Alejandro's “Tremendo Desastre” Tops 21 Million", dek:"Two of Puerto Rico's biggest stars, one of the biggest videos of the month." },
+  { id:"anuel-bichote", kicker:"REAL HASTA LA MUERTE", yt:"jaH9yYArVy0", cat:"Latino", date:"Nov 27, 2026", artist:"Anuel AA", title:"BICHOTE",
+    head:"Anuel AA Drops “BICHOTE”", dek:"Over 19 million views for the Latin trap king's new video." },
+  { id:"ozuna-de-la-rose-malas-ideas", kicker:"REGGAETON HEAT", yt:"Upwv_9hJbAs", cat:"Latino", date:"Dec 4, 2026", artist:"Ozuna x De La Rose", title:"Malas Ideas",
+    head:"Ozuna and De La Rose Team Up on “Malas Ideas”", dek:"18 million views in two weeks." },
+  { id:"yovngchimi-rauw-candela", kicker:"NEW WAVE", yt:"qBc2JImoCfI", cat:"Latino", date:"Dec 4, 2026", artist:"YOVNGCHIMI x Rauw Alejandro", title:"Candela",
+    head:"YOVNGCHIMI and Rauw Alejandro Bring the “Candela”", dek:"The rising star and the superstar connect: nearly 4 million views." },
+  { id:"nengo-flow-bndcd", kicker:"CALLE", yt:"tRMGDGKq224", cat:"Latino", date:"Nov 27, 2026", artist:"MVCHOO23 x HADES66 x Ñengo Flow", title:"BNDCD",
+    head:"Ñengo Flow Joins MVCHOO23 and HADES66 on “BNDCD”", dek:"A Latin trap veteran and two young guns: 3 million views." },
+  { id:"rey-quinto-tito-double-p-increible", kicker:"CORRIDOS", yt:"IaVqp_udJeY", cat:"Latino", date:"Dec 4, 2026", artist:"Rey Quinto & Tito Double P", title:"Increíble",
+    head:"Rey Quinto and Tito Double P's “Increíble” Passes 5 Million", dek:"Corridos keep crossing over, and this one is moving fast." },
+  { id:"natanael-cano-dmx", kicker:"JUST DROPPED", yt:"YtQfjSscRZA", cat:"Latino", date:"Dec 18, 2026", artist:"Natanael Cano x Tito Double P x Victor Mendivil x Ovi", title:"DMX (Olivia La Flaka 2)",
+    head:"Natanael Cano and Crew Drop “DMX”", dek:"1.6 million views in its first hours." },
+  { id:"fuerza-regida-suzuki", kicker:"GTA VI", yt:"eHeZ354hKsE", cat:"Latino", date:"Dec 17, 2026", artist:"Fuerza Regida", title:"SUZUKI",
+    head:"Fuerza Regida Drops “SUZUKI” From the GTA VI Album", dek:"1.4 million views in a day." },
+  { id:"dei-v-ozuna-once-y-once", kicker:"LATIN TRAP", yt:"l4VvhF1ZKgw", cat:"Latino", date:"Nov 20, 2026", artist:"Dei V & Ozuna", title:"Once y Once",
+    head:"Dei V and Ozuna Connect on “Once y Once”", dek:"Over a million views for the new collab." },
 ];

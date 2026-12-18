@@ -5,7 +5,7 @@
 <title>Shop | The Hip Hop Post</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;700;900&family=Roboto+Condensed:wght@600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="theme.css?v=3">
+<link rel="stylesheet" href="style.css?v=4"><link rel="stylesheet" href="theme.css?v=4">
 <style>
 .lanes{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 0}
 .lanes a{font-family:var(--cond);text-transform:uppercase;letter-spacing:1.3px;font-size:14px;padding:10px 16px;border:1.5px solid #555;color:#fff}
@@ -34,7 +34,7 @@
 <body>
 <div id="chrome-top"></div>
 <section class="page-hero"><div class="wrap"><span class="kick" style="color:var(--gold-2)">The Shop</span><h1>Get fly without getting robbed.</h1><p>Hand-picked streetwear, Hip Hop Post merch and real stones, built from the best materials we can find and priced fair.</p>
-<div class="lanes"><a href="#merch">Merch</a><a href="#streetwear">Streetwear</a><a href="#jewelry">Jewelry</a></div></div></section>
+<div class="lanes"><a href="#merch">Merch</a><a href="#streetwear">Streetwear</a><a href="#women">Ladies</a><a href="#jewelry">Jewelry</a></div></div></section>
 
 <main class="wrap">
   <section class="sec" id="merch" style="border:0">
@@ -45,6 +45,10 @@
     <div class="sec-h"><h2>Street<em>wear</em></h2><span class="meta">Limited runs · Every piece sampled before it lists</span></div>
     <div class="shop" data-lane="streetwear"></div>
   </section>
+  <section class="sec" id="women">
+    <div class="sec-h"><h2>For the <em>Ladies</em></h2><span class="meta">Flare sets · Baby tees · Shades</span></div>
+    <div class="shop" data-lane="women"></div>
+  </section>
   <section class="sec" id="jewelry">
     <div class="sec-h"><h2>Jewel<em>ry</em></h2><span class="meta">Lab-grown diamonds · Moissanite · Solid gold</span></div>
     <div class="shop" data-lane="jewelry"></div>
@@ -52,7 +56,7 @@
   </section>
 </main>
 <div id="chrome-bottom"></div>
-<script src="posts.js?v=3"></script><script src="articles.js?v=3"></script><script src="site.js?v=3"></script>
+<script src="posts.js?v=4"></script><script src="articles.js?v=4"></script><script src="site.js?v=4"></script>
 <script>
 renderChrome("Shop");
 // SHOP: edit products here. art = CSS class for the placeholder art. Swap in real photos with img:"photo.jpg"
@@ -69,8 +73,26 @@ const PRODUCTS = {
     {name:"Vintage Wash Boxy Tee",note:"Heavy cotton, spray-dye mocha",price:39,img:"img/set-spray.webp",tag:"Drop 001"},
     {name:"Ribbed Knit Polo",note:"Zip collar, tipped sleeves",price:59,img:"img/polo-knit.webp",tag:"Drop 001"},
     {name:"Pleated Camp Set",note:"Cuban-collar shirt + shorts",price:45,img:"img/set-cuban.webp",tag:"Drop 001"},
+    {name:"Black Flare Sweatsuit",note:"Zip jacket + stacked flare pants",price:69,img:"img/set-black-flare.webp",tag:"Drop 002"},
+    {name:"Navy Lounge Sweatsuit",note:"Heavy fleece, wide leg",price:59,img:"img/set-navy-sweat.webp",tag:"Drop 002"},
+    {name:"Baggy Hoodie Set",note:"Oversized hoodie + puddle pants, sky blue",price:49,img:"img/set-baggy-blue.webp",tag:"Drop 002"},
+    {name:"Distressed Flare Denim",note:"Black wash, bell bottom, raw hem",price:89,img:"img/flare-distressed.webp",tag:"Drop 002"},
+    {name:"Black Flare Jeans",note:"Stacked bell bottom",price:55,img:"img/flare-black.webp",tag:"Drop 002"},
+    {name:"Acid Wash Graphic Tee",note:"Heavy cotton, faded print",price:29,img:"img/tee-cat-wash.webp",tag:"Drop 002"},
+    {name:"USA Two-Tone Cap",note:"Embroidered flag",price:25,img:"img/hat-usa.webp",tag:"Flag Hats"},
+    {name:"Mexico Flag Trucker",note:"Mesh back, side flag",price:22,img:"img/hat-mexico.webp",tag:"Flag Hats"},
+    {name:"Chrome Wrap Shades",note:"Silver mirror, Y2K wrap",price:25,img:"img/shades-chrome-wrap.webp",tag:"Shades"},
+    {name:"Silver Oval Shades",note:"Mirror lens, slim wrap",price:25,img:"img/shades-silver-oval.webp",tag:"Shades"},
+    {name:"Star Shield Shades",note:"Rimless, star detail",price:22,img:"img/shades-star.webp",tag:"Shades"},
+    {name:"Boss Square Shades",note:"Thick black frame",price:22,img:"img/shades-square.webp",tag:"Shades"},
     {name:"Lifeguard Hat",note:"Paint splatter, rivet, bandana tabs",price:55,art:"splat",label:"LIFE<br>GUARD",tag:"Coming soon"},
     {name:"Terry Towel Set",note:"Jacket + shorts, old-school Jersey style",price:110,art:"towel",label:"TERRY<br><i>SET</i>",tag:"Coming soon"}],
+  women:[
+    {name:"Leopard Flare Set",note:"Crop top + flare pants",price:49,img:"img/w-leopard-flare.webp",tag:"Ladies"},
+    {name:"Grey Zip Flare Set",note:"Fitted zip hoodie + flares",price:45,img:"img/w-grey-zip-flare.webp",tag:"Ladies"},
+    {name:"Brasil Baby Tee",note:"Ringer crop, embroidered",price:29,img:"img/w-brasil-baby-tee.webp",tag:"Ladies"},
+    {name:"Rhinestone Flag Baby Tee",note:"Pink, crystal flag",price:25,img:"img/w-flag-rhinestone-tee.webp",tag:"Ladies"},
+    {name:"Anime Baby Tee",note:"Fitted crop, graphic print",price:22,img:"img/w-anime-baby-tee.webp",tag:"Ladies"}],
   jewelry:[
     {name:"Moissanite Tennis Chain",note:"4mm, 925 silver, labeled moissanite",price:189,art:"ice",label:"TENNIS",tag:"Moissanite"},
     {name:"Lab Diamond Studs",note:"0.5 ctw, certified lab-grown",price:299,art:"ice",label:"STUDS",tag:"Lab-grown"},

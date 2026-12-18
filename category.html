@@ -5,7 +5,7 @@
 <title>The Hip Hop Post</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;700;900&family=Roboto+Condensed:wght@600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="theme.css?v=3">
+<link rel="stylesheet" href="style.css?v=4"><link rel="stylesheet" href="theme.css?v=4">
 </head>
 <body>
 <div id="chrome-top"></div>
@@ -16,11 +16,11 @@
   <div class="trend"><h3>Trending Now</h3><ol id="trending"></ol></div></aside>
 </div></main>
 <div id="chrome-bottom"></div>
-<script src="posts.js?v=3"></script><script src="articles.js?v=3"></script>
-<script src="site.js?v=3"></script>
+<script src="posts.js?v=4"></script><script src="articles.js?v=4"></script>
+<script src="site.js?v=4"></script>
 <script>
 const c = new URLSearchParams(location.search).get("c") || "New Heat";
-const DEK = {"New Heat":"The newest official videos in hip-hop, as they drop.","R&B":"New R&B videos, from the legends to the next wave.","H-Town":"Houston and the South: slabs, legends and the new class.","Indie Spotlight":"Independent artists who deserve the same spotlight.","NY":"New York: Brooklyn drill, Bronx melodies, Harlem flash and the East Coast purists.","West Coast":"LA, the Bay, Sacramento and beyond.","Midwest":"Chicago, Detroit, Michigan and the rest of the middle.","South":"Atlanta, Memphis, Miami, New Orleans, Savannah and the whole South.","Beef":"The beefs, the responses and the back-and-forth, straight from the source. We embed the original videos and report what was said; we don't take sides.","Global":"Hip-hop, R&B and Afrobeats from around the world.","Features":"Reviews, retro classics, history and the artists to watch.","Retro":"Classic albums, revisited."};
+const DEK = {"New Heat":"The newest official videos in hip-hop, as they drop.","R&B":"New R&B videos, from the legends to the next wave.","H-Town":"Houston and the South: slabs, legends and the new class.","Indie Spotlight":"Independent artists who deserve the same spotlight.","NY":"New York: Brooklyn drill, Bronx melodies, Harlem flash and the East Coast purists.","West Coast":"LA, the Bay, Sacramento and beyond.","Midwest":"Chicago, Detroit, Michigan and the rest of the middle.","South":"Atlanta, Memphis, Miami, New Orleans, Savannah and the whole South.","Latino":"Reggaeton, Latin trap, corridos and música urbana: the biggest videos en español.","Beef":"The beefs, the responses and the back-and-forth, straight from the source. We embed the original videos and report what was said; we don't take sides.","Global":"Hip-hop, R&B and Afrobeats from around the world.","Features":"Reviews, retro classics, history and the artists to watch.","Retro":"Classic albums, revisited."};
 renderChrome(c);
 document.title = `${c} | The Hip Hop Post`;
 document.getElementById("cat-title").textContent = c;
