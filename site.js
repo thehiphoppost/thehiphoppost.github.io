@@ -7,7 +7,7 @@ const thumbHTML = (p, q) => `<div class="thumb"><img src="${thumb(p.yt,q)}" alt=
 const hype = p => p.kicker ? `<span class="hype">${esc(p.kicker)}</span>` : "";
 const kick = p => `<span class="kick${p.cat==="Indie Spotlight"?" gold":""}">${esc(p.cat)}</span>${promo(p)}`;
 
-const NAV = [["index.html","Home"],["category.html?c=New%20Heat","New Heat"],["category.html?c=R%26B","R&B"],["category.html?c=NY","NY"],["category.html?c=West%20Coast","West Coast"],["category.html?c=Midwest","Midwest"],["category.html?c=South","South"],["category.html?c=H-Town","H-Town"],["category.html?c=Indie%20Spotlight","Indie Spotlight"],["category.html?c=Global","Global"],["category.html?c=Features","Features"],["category.html?c=Retro","Retro"],["show.html","The Paradigm Shift"],["shop.html","Shop"],["advertise.html","Advertise"]];
+const NAV = [["index.html","Home"],["category.html?c=New%20Heat","New Heat"],["category.html?c=R%26B","R&B"],["category.html?c=NY","NY"],["category.html?c=West%20Coast","West Coast"],["category.html?c=Midwest","Midwest"],["category.html?c=South","South"],["category.html?c=H-Town","H-Town"],["category.html?c=Indie%20Spotlight","Indie Spotlight"],["category.html?c=Global","Global"],["category.html?c=Beef","Beef"],["category.html?c=Features","Features"],["category.html?c=Retro","Retro"],["show.html","The Paradigm Shift"],["shop.html","Shop"],["advertise.html","Advertise"]];
 
 function renderChrome(active){
   const today = new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});

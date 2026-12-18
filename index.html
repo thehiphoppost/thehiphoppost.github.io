@@ -30,6 +30,11 @@
     </aside>
   </div>
 
+  <section class="sec beef">
+    <div class="sec-h"><h2>Beef <em>Report</em></h2><a href="category.html?c=Beef">All the smoke →</a></div>
+    <div class="grid4 vgrid" id="beef"></div>
+    <p class="meta" style="margin-top:14px">We embed the original videos from the creators' own channels and report what was said. Views expressed belong to the people in the videos.</p>
+  </section>
   <section class="sec">
     <div class="sec-h"><h2>Features <em>&amp;</em> Reviews</h2><a href="category.html?c=Features">All stories →</a></div>
     <div class="ed" id="editorial"></div>
@@ -97,6 +102,7 @@ document.getElementById("indie").innerHTML = POSTS.filter(p=>p.cat==="Indie Spot
 document.getElementById("trending").innerHTML = POSTS.slice(0,6).map(p=>`<li><a href="${url(p)}">${esc(p.artist)}: “${esc(p.title)}”</a></li>`).join("");
 const REG=[["NY","NY"],["West Coast","West Coast"],["Midwest","Midwest"],["South","South"]];
 document.getElementById("regions").innerHTML = REG.map(([c,label])=>{const ps=POSTS.filter(p=>p.cat===c);return `<div class="region"><h3 class="col-h"><a href="category.html?c=${encodeURIComponent(c)}">${label}</a></h3>${ps.slice(0,1).map(p=>card(p)).join("")}${ps.slice(1,4).map(p=>`<a class="mini" href="${url(p)}">${thumbHTML(p)}<div>${hype(p)}<h4>${esc(p.head)}</h4></div></a>`).join("")}</div>`}).join("");
+document.getElementById("beef").innerHTML = POSTS.filter(p=>p.cat==="Beef").slice(0,4).map(p=>card(p)).join("");
 const aCard = a => `<a class="card" href="story.html?id=${encodeURIComponent(a.id)}"><div class="thumb"><img src="${thumb(a.yt)}" alt="" loading="lazy"></div><div style="margin-top:12px"><span class="type ${a.type.startsWith("Retro")?"retro":""}">${esc(a.type)}</span></div><h3>${esc(a.head)}</h3><p>${esc(a.dek)}</p><span class="meta">${esc(a.date)} · ${esc(a.read)} read</span></a>`;
 document.getElementById("editorial").innerHTML = ARTICLES.slice(0,4).map(aCard).join("");
 </script>

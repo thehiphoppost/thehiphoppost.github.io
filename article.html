@@ -30,8 +30,9 @@ document.getElementById("article").innerHTML = `
       <div class="share"><a class="btn line" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${txt}&url=${share}">Share on X</a><a class="btn line" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${share}">Facebook</a></div></div>
     <div class="player"><iframe src="https://www.youtube.com/embed/${esc(p.yt)}" title="${esc(p.artist)}: ${esc(p.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
     <div class="body-copy">
-      <p><strong>${esc(p.artist)}</strong> is back with the official video for <em>“${esc(p.title)}.”</em> ${esc(p.dek)}</p>
-      <p>Press play above, and if it hits, go show love on the official YouTube upload, where every view counts for the artist.</p>
+      ${p.cat==="Beef" ? `<p>${esc(p.dek)}</p>
+      <p>Watch the full video above, straight from the original channel. The Hip Hop Post reports what was said; the views in the video belong to the people in it.</p>` : `<p><strong>${esc(p.artist)}</strong> is back with the official video for <em>“${esc(p.title)}.”</em> ${esc(p.dek)}</p>
+      <p>Press play above, and if it hits, go show love on the official YouTube upload, where every view counts for the artist.</p>`}
       <p><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${esc(p.yt)}">Watch on YouTube</a></p>
     </div>
   </article>

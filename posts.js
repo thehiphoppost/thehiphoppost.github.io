@@ -1,7 +1,7 @@
 // THE HIP HOP POST: content file
 // To add a post, copy one block to the TOP of POSTS and change the fields.
 //   id: unique slug | yt: ID after watch?v= (OFFICIAL uploads only)
-//   cat: "New Heat" | "R&B" | "H-Town" | "NY" | "West Coast" | "Midwest" | "South" | "Indie Spotlight" | "Global"
+//   cat: "New Heat" | "R&B" | "H-Town" | "NY" | "West Coast" | "Midwest" | "South" | "Indie Spotlight" | "Global" | "Beef"
 //   featured: true puts it in the homepage lead | sponsored: true = paid feature ("Promoted")
 
 const POSTS = [
@@ -75,4 +75,24 @@ const POSTS = [
     head:"JayBay's “DEADY” Clears a Million Views, Independently", dek:"No major machine behind it, just a record people keep running back." },
   { id:"lil-dell-tap-the-switch", kicker:"UNDERGROUND HEAT", yt:"3EVYaECf0cE", cat:"Indie Spotlight", date:"Dec 9, 2026", artist:"Lil Dell ft. FullyChop", title:"Tap The Switch",
     head:"Lil Dell and FullyChop's “Tap The Switch” Is Spreading", dek:"Almost 350K views in nine days on an independent release." },
+  { id:"vlad-responds-boosie-black-community", kicker:"BOOSIE VS VLAD", yt:"vcFKZVzgXv4", cat:"Beef", date:"Dec 15, 2026", artist:"djvlad", title:"Vlad Responds to Boosie",
+    head:"Vlad Fires Back at Boosie's Latest Comments", dek:"The beef keeps going: Vlad answers Boosie's claim that he doesn't care about the Black community. Watch his side in full." },
+  { id:"fredo-bang-boosie-vlad", kicker:"PICKING SIDES", yt:"P1jVRunwo5E", cat:"Beef", date:"Dec 11, 2026", artist:"Fredo Bang", title:"On the Boosie & Vlad Beef",
+    head:"Fredo Bang Weighs In on Boosie vs. Vlad", dek:"The Baton Rouge rapper gives his take on the beef in a new VladTV sit-down." },
+  { id:"vlad-responds-meek-mill", kicker:"MEEK JOINS IN", yt:"QrJYPTnRvrU", cat:"Beef", date:"Dec 4, 2026", artist:"djvlad", title:"Vlad Responds to Meek Mill",
+    head:"Vlad Responds to Meek Mill's Spit Threat", dek:"After Meek Mill said he'd spit in Vlad's face, Vlad answers on his own channel." },
+  { id:"charleston-white-meek-vlad", kicker:"CHARLESTON SPEAKS", yt:"nJEvj5lXRzw", cat:"Beef", date:"Dec 4, 2026", artist:"Charleston White", title:"On Meek Mill vs. Vlad",
+    head:"Charleston White Gives His Take on Meek Mill vs. Vlad", dek:"Never one to hold back, Charleston White breaks down the Meek and Vlad back-and-forth." },
+  { id:"vlad-responds-kevonstage", kicker:"NEW FRONT", yt:"DPvkFjGY1nw", cat:"Beef", date:"Dec 8, 2026", artist:"djvlad", title:"Vlad Responds to KevOnStage",
+    head:"Vlad Goes at KevOnStage After Three Years of Shots", dek:"A new front opens: Vlad responds to comedian KevOnStage after years of public criticism." },
+  { id:"toure-kevonstage-vs-vlad", kicker:"THE BREAKDOWN", yt:"zH5FwgZz0ag", cat:"Beef", date:"Dec 12, 2026", artist:"Touré", title:"KevOnStage vs. DJ Vlad",
+    head:"KevOnStage vs. DJ Vlad: How Deep Does It Go?", dek:"Journalist Touré lays out the history behind the KevOnStage and Vlad beef." },
+  { id:"vlad-responds-boosie-marlo-mike", kicker:"BOOSIE VS VLAD", yt:"92p5jj7wLnc", cat:"Beef", date:"Dec 5, 2026", artist:"djvlad", title:"Vlad Responds to Boosie",
+    head:"Vlad Answers Boosie Over the Marlo Mike Interview", dek:"Vlad tells his side after Boosie said he was desperate for an interview with Marlo Mike." },
+  { id:"akademiks-reacts-vlad-boosie", kicker:"SQUABBLE TALK", yt:"JFViUPm9rAs", cat:"Beef", date:"Nov 27, 2026", artist:"Akademiks", title:"Reacts to Vlad vs. Boosie",
+    head:"Akademiks Reacts to Vlad Calling Out Boosie for a Fight", dek:"DJ Akademiks breaks down Vlad's call for Boosie to settle it in the ring." },
+  { id:"offset-breakfast-club", kicker:"RADIO SMOKE", yt:"6n3G3IC6ddY", cat:"Beef", date:"Nov 18, 2026", artist:"Offset", title:"On The Breakfast Club",
+    head:"Offset Says The Breakfast Club Had Him Wrong", dek:"Offset sounds off on The Breakfast Club on the show's own channel." },
+  { id:"vlad-breaks-silence-2008", kicker:"HISTORY", yt:"TXqb07rJvoI", cat:"Beef", date:"Nov 20, 2026", artist:"djvlad", title:"On the 2008 Incident",
+    head:"DJ Vlad Breaks His Silence on the 2008 Rick Ross Incident", dek:"Over 1.3 million views: Vlad tells his side of the 2008 incident with Rick Ross' entourage for the first time in years." },
 ];
