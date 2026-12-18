@@ -252,3 +252,61 @@ a:hover .thumb img{transform:scale(1.05) rotate(-.4deg)}
   .sec-h h2,.hero .bg img{animation:none!important}
 }
 @media(max-width:640px){.sec-h::before{top:-18px}.xbadge{top:8px;left:8px}}
+
+.xbadge{white-space:nowrap;flex-shrink:0}
+
+.show h1.logo-big{margin:0;color:var(--tx)}
+
+.body-copy .credits{font-size:14px;color:var(--tx-2,#bbb)}
+.body-copy .credits .meta{display:block;margin-bottom:4px}
+.verdict{font-size:17px;line-height:1.5;margin:14px 0 6px;max-width:640px}
+.verdict b{color:var(--hot,#ff3b1f);font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
+
+/* ===== Masthead YouTube link ===== */
+.mast .social .yt-link{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--tx);text-decoration:none;padding:8px 12px;border:1px solid rgba(255,255,255,.18)}
+.mast .social .yt-link:hover{border-color:var(--hot);color:var(--hot)}
+
+/* ===== Hamburger menu (phones and small tablets) ===== */
+.menu-btn{display:none}
+.mnav[hidden]{display:none}
+@media(max-width:900px){
+  .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;background:none;border:1px solid rgba(255,255,255,.2);cursor:pointer;flex:0 0 auto}
+  .menu-btn span{display:block;height:2px;background:var(--tx);transition:transform .2s,opacity .2s}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .navbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .navbar nav,.subnav{display:none!important}
+  .nav-end{margin-left:auto}
+  .mnav{display:block;background:#0b0b0b;border-bottom:2px solid var(--hot);padding:18px 16px 22px;position:relative;z-index:50}
+  .mnav .m-search input{width:100%;padding:14px;font-size:16px;background:#151515;color:var(--tx);border:1px solid rgba(255,255,255,.18)}
+  .mnav .m-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+  .mnav h5{font:600 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--tx-3,#888);margin:0 0 8px}
+  .mnav .m-cols a{display:block;padding:9px 0;font-weight:700;font-size:17px;color:var(--tx);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.07)}
+  .mnav .m-cols a.on{color:var(--hot)}
+  .mnav .m-foot{display:flex;flex-wrap:wrap;gap:10px}
+  .mast .social{display:none}
+}
+
+/* ===== Back to top ===== */
+.totop{position:fixed;right:16px;bottom:16px;z-index:60;width:46px;height:46px;display:grid;place-items:center;background:var(--hot);color:#000;font-weight:900;font-size:20px;text-decoration:none;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+
+/* ===== Phones: swipe rows, 3 stories per section, shorter page ===== */
+@media(max-width:640px){
+  main .vgrid,#picks,.gear,#regions{display:flex!important;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-left:-16px;margin-right:-16px;padding:0 16px 8px;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  main .vgrid::-webkit-scrollbar,#picks::-webkit-scrollbar,.gear::-webkit-scrollbar,#regions::-webkit-scrollbar{display:none}
+  main .vgrid > *,#picks > *,.gear > *,#regions > *{flex:0 0 78%;max-width:78%;scroll-snap-align:start;grid-row:auto!important;grid-column:auto!important;margin:0!important}
+  main .vgrid > :nth-child(n+9){display:none}
+  .catlist.vgrid,.catlist{display:grid!important;overflow:visible;margin:0;padding:0}
+  .catlist > *{max-width:none;flex:none}
+  .ed > :nth-child(n+4),.cp-list > :nth-child(n+4){display:none}
+  .with-rail .rail,.ad.mpu,.ad.leader{display:none}
+  #regions .region .mini:nth-of-type(n+3){display:none}
+  .sec{padding-top:34px;padding-bottom:34px}
+  .sec-h a{white-space:nowrap}
+}
+@media(max-width:1020px){.with-rail > *,.sec > *,main.wrap > *{min-width:0}}
+.mast .social a.yt-link{width:auto;height:auto;border-radius:0;display:inline-flex;place-items:normal;font-size:12px}
+.mast .social a.yt-link:hover{background:transparent}
+@media(max-width:1240px){.mast .date,.mast .social{min-width:0;flex:1 1 0}.mast .social{justify-content:flex-end}.mast .brand{flex:0 1 auto}}

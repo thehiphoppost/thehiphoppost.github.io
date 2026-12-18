@@ -1,6 +1,7 @@
 // Shared header, footer and helpers for every page.
 const SITE = "https://thehiphoppost.com";
 const SITE_NAME = "The Hip Hop Post";
+const YT_CHANNEL = "https://www.youtube.com/@TheHipHopPost";
 // Newest first everywhere. Same-day items keep their order in the data file.
 const _ts = d => { const n = Date.parse(d); return isNaN(n) ? 0 : n; };
 const newestFirst = arr => { const s = arr.map((x,i)=>[x,i]).sort((a,b)=>_ts(b[0].date)-_ts(a[0].date)||a[1]-b[1]).map(p=>p[0]); arr.splice(0,arr.length,...s); return arr; };
@@ -17,7 +18,9 @@ const REGIONS = {"Houston":["H-Town"],"East":["NY"],"South":["South","H-Town"],"
 const inRegion = (p, r) => (REGIONS[r]||[]).includes(p.cat);
 
 // Per-page SEO: title, description, canonical, Open Graph, Twitter and JSON-LD.
+const OG_DEFAULT = "https://thehiphoppost.com/img/og-default.jpg";
 function setMeta({title, desc, path, image, type="website", jsonld}){
+  image = image || OG_DEFAULT;
   const full = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | Hip-Hop & R&B Videos, Reviews and Culture`;
   const href = SITE + "/" + (path||"");
   document.title = full;
@@ -37,7 +40,10 @@ function setMeta({title, desc, path, image, type="website", jsonld}){
   if (jsonld){ let s = document.getElementById("ld"); if(!s){ s = document.createElement("script"); s.type="application/ld+json"; s.id="ld"; document.head.appendChild(s); } s.textContent = JSON.stringify(jsonld); }
 }
 const isoDate = d => { const n = _ts(d); return n ? new Date(n).toISOString().slice(0,10) : undefined; };
-const PUBLISHER = {"@type":"Organization","name":SITE_NAME,"url":SITE};
+const PUBLISHER = {"@type":"NewsMediaOrganization","name":SITE_NAME,"url":SITE+"/","logo":{"@type":"ImageObject","url":SITE+"/img/logo.png","width":600,"height":60},"sameAs":[YT_CHANNEL]};
+// Accessibility: where a card heading skips a level (h2 -> h4), expose the correct level to assistive tech without changing the visual style.
+function fixHeadings(){ let last=0; document.querySelectorAll("h1,h2,h3,h4,h5,[role=heading]").forEach(h=>{ if(h.closest("[hidden]")) return; const own=+(h.tagName[1]||h.getAttribute("aria-level")); let l=own; if(h.dataset.lv) l=own; if(last && own>last+1){ l=last+1; h.setAttribute("role","heading"); h.setAttribute("aria-level",l); } else if(h.getAttribute("role")==="heading" && /^H\d$/.test(h.tagName)){ h.removeAttribute("role"); h.removeAttribute("aria-level"); } last = l; }); }
+window.addEventListener("load",()=>{ fixHeadings(); setTimeout(fixHeadings,800); });
 
 // Client-side search over posts.js and articles.js.
 function searchAll(q){
@@ -65,21 +71,35 @@ const NAV = [["index.html","Home"],["category.html?c=New%20Heat","New Heat"],["c
 const MAIN = ["Home","New Heat","R&B","Reviews","Crime & Politics","Features","Retro","The Paradigm Shift","Shop"];
 const SUB = ["NY","West Coast","Midwest","South","H-Town","Latino","Global","Indie Spotlight","Beef","Uncensored"];
 
+const HAS_EXPLICIT = (typeof POSTS!=="undefined" && POSTS.some(p=>p.explicit)) || (typeof ARTICLES!=="undefined" && ARTICLES.some(a=>a.explicit));
 function renderChrome(active){
   const today = new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
-  const tick = POSTS.slice(0,10).map(p=>`<a href="${url(p)}"><span>●</span>${esc(p.artist)}: ${esc(p.title)}</a>`).join("");
+  const tick = newestFirst(POSTS.slice()).slice(0,10).map(p=>`<a href="${url(p)}"><span>●</span>${esc(p.artist)}: ${esc(p.title)}</a>`).join("");
   document.getElementById("chrome-top").innerHTML = `
   <div class="ticker"><b>Just Dropped</b><div class="track">${tick}${tick}</div></div>
   <div class="mast"><div class="wrap top">
     <div class="date">${today}</div>
     <a class="brand" href="index.html">The Hip Hop <i>Post</i></a>
-    <div class="social"></div>
+    <div class="social"><a class="yt-link" href="${YT_CHANNEL}" target="_blank" rel="noopener" aria-label="The Hip Hop Post on YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg><span>YouTube</span></a></div>
   </div></div>
   <div class="navbar"><div class="wrap">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
     <nav>${NAV.filter(([h,t])=>MAIN.includes(t)).map(([h,t])=>`<a href="${h}" class="${t===active?"on":""}">${esc(t)}</a>`).join("")}</nav>
     <div class="nav-end"><form class="nav-search" action="search.html" role="search"><input type="search" name="q" placeholder="Search" aria-label="Search The Hip Hop Post"></form><a class="btn gold" href="submit.html">Submit Music</a></div>
   </div></div>
-  <div class="subnav"><div class="wrap"><span>Regions</span><nav>${NAV.filter(([h,t])=>SUB.includes(t)).map(([h,t])=>`<a href="${h}" class="${t===active?"on":""}">${esc(t)}</a>`).join("")}</nav><a class="srch" href="search.html">Search</a><a class="adv" href="advertise.html">Advertise</a></div></div>`;
+  <div class="subnav"><div class="wrap"><span>Regions</span><nav>${NAV.filter(([h,t])=>SUB.includes(t) && (t!=="Uncensored" || HAS_EXPLICIT)).map(([h,t])=>`<a href="${h}" class="${t===active?"on":""}">${esc(t)}</a>`).join("")}</nav><a class="srch" href="search.html">Search</a><a class="adv" href="advertise.html">Advertise</a></div></div>
+  <div class="mnav" id="mnav" hidden>
+    <form class="m-search" action="search.html" role="search"><input type="search" name="q" placeholder="Search artists, songs, reviews" aria-label="Search The Hip Hop Post"></form>
+    <div class="m-cols">
+      <div><h5>Sections</h5>${NAV.filter(([h,t])=>MAIN.includes(t)).map(([h,t])=>`<a href="${h}" class="${t===active?"on":""}">${esc(t)}</a>`).join("")}</div>
+      <div><h5>Regions</h5>${NAV.filter(([h,t])=>SUB.includes(t) && (t!=="Uncensored" || HAS_EXPLICIT)).map(([h,t])=>`<a href="${h}" class="${t===active?"on":""}">${esc(t)}</a>`).join("")}</div>
+    </div>
+    <div class="m-foot"><a class="btn gold" href="submit.html">Submit Music</a><a class="btn line" href="advertise.html">Advertise</a><a class="btn line" href="${YT_CHANNEL}" target="_blank" rel="noopener">YouTube</a></div>
+  </div>`;
+  const mb = document.querySelector(".menu-btn"), mn = document.getElementById("mnav");
+  const setMenu = open => { mn.hidden = !open; mb.setAttribute("aria-expanded", String(open)); mb.setAttribute("aria-label", open ? "Close menu" : "Open menu"); document.documentElement.classList.toggle("menu-open", open); };
+  mb.addEventListener("click", () => setMenu(mn.hidden));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !mn.hidden) { setMenu(false); mb.focus(); } });
   document.getElementById("chrome-bottom").innerHTML = `
   <section class="news"><div class="wrap">
     <div><h3>The Post, in your inbox.</h3><p>The week's biggest drops and the artists to watch. Every Friday.</p></div>
@@ -90,8 +110,14 @@ function renderChrome(active){
       <div><a class="brand" href="index.html">The Hip Hop <i>Post</i></a><p style="max-width:340px;margin-top:14px">New hip-hop and R&B, the biggest drops, and the independent artists who deserve the same spotlight. Official videos only.</p></div>
       <div><h5>Sections</h5>${NAV.slice(1,12).map(([h,t])=>`<a href="${h}">${esc(t)}</a>`).join("")}</div>
       <div><h5>Artists</h5><a href="submit.html">Submit Music</a><a href="advertise.html">Get Featured</a><a href="advertise.html#ads">Advertise</a></div>
-      <div><h5>The Post</h5><a href="about.html">About</a><a href="show.html">The Paradigm Shift</a><a href="shop.html">Shop</a><a href="about.html#contact">Contact</a><a href="search.html">Search</a></div>
+      <div><h5>The Post</h5><a href="about.html">About</a><a href="show.html">The Paradigm Shift</a><a href="shop.html">Shop</a><a href="about.html#contact">Contact</a><a href="search.html">Search</a><a href="${YT_CHANNEL}" target="_blank" rel="noopener">YouTube</a></div>
     </div>
     <div class="legal"><span>© ${new Date().getFullYear()} The Hip Hop Post. All rights reserved.</span><span>All videos are embedded from their official sources. Paid features are labeled "Promoted."</span><span class="legal-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></span></div>
-  </div></footer>`;
+  </div></footer>
+  <a class="totop" href="#top" aria-label="Back to top">↑</a>`;
+  if (!document.getElementById("top")) document.body.id = document.body.id || "top";
+  const tt = document.querySelector(".totop");
+  tt.addEventListener("click", e => { e.preventDefault(); window.scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
+  const onScroll = () => tt.classList.toggle("show", scrollY > 1200);
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
 }

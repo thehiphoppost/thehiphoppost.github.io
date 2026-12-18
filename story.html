@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Hip Hop Post</title>
-<meta property="og:site_name" content="The Hip Hop Post"><meta property="og:type" content="website"><meta property="og:title" content="The Hip Hop Post"><meta property="og:description" content="Reviews, retro classics and features from The Hip Hop Post."><meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://thehiphoppost.com/img/og-default.jpg"><meta name="twitter:title" content="The Hip Hop Post"><meta name="twitter:description" content="Reviews, retro classics and features from The Hip Hop Post."><meta name="twitter:image" content="https://thehiphoppost.com/img/og-default.jpg">
+<meta property="og:site_name" content="The Hip Hop Post"><meta property="og:type" content="website"><meta property="og:title" content="The Hip Hop Post"><meta property="og:description" content="Reviews, retro classics and features from The Hip Hop Post."><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Reviews, retro classics and features from The Hip Hop Post.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8"><link rel="stylesheet" href="theme.css?v=8"><link rel="stylesheet" href="brand.css?v=8"><link rel="stylesheet" href="edition.css?v=7">
+<link rel="stylesheet" href="style.css?v=9"><link rel="stylesheet" href="theme.css?v=9"><link rel="stylesheet" href="brand.css?v=9"><link rel="stylesheet" href="edition.css?v=15">
 </head>
 <body>
 <div id="chrome-top"></div>
-<div class="wrap"><a class="ad leader" href="advertise.html#ads"><div><strong>Your Brand Here</strong><small>Leaderboard 970×90</small></div></a></div>
+<div class="wrap"><a class="ad leader" href="advertise.html#ads"><div><strong>Reach hip-hop and R&amp;B fans here</strong><small>Book this spot →</small></div></a></div>
 <main class="wrap article" id="story"></main>
 <div id="chrome-bottom"></div>
-<script src="posts.js?v=8"></script><script src="articles.js?v=8"></script><script src="site.js?v=8"></script>
+<script src="posts.js?v=10"></script><script src="articles.js?v=10"></script><script src="site.js?v=10"></script>
 <script>
 const id = new URLSearchParams(location.search).get("id");
 const ALIAS = {"retro-ridin-dirty-ugk":"retro-ugk-ridin-dirty"};
@@ -31,19 +32,19 @@ document.getElementById("story").innerHTML = `
 <article>
   <span class="type ${typeClass(a)}">${esc(a.type)}</span>${isCP(a)?'<span class="type op">Editorial · Opinion</span>':""}
   <h1>${esc(a.head)}</h1>
-  <p class="dek">${esc(a.dek)}</p>${a.score?`<div>${scoreBadge(a,true)}</div><p class="score-key">The Post Score runs 0 to 10. 10 Certified Classic · 8+ Essential · 6+ Solid · 4+ Mixed · under 4 Skip.</p>`:""}
+  <p class="dek">${esc(a.dek)}</p>${a.score?`<div>${scoreBadge(a,true)}</div>${a.verdict?`<p class="verdict"><b>Why ${esc(a.score)}:</b> ${esc(a.verdict)}</p>`:""}<p class="score-key">The Post Score runs 0 to 10. 10 Certified Classic · 8+ Essential · 6+ Solid · 4+ Mixed · under 4 Skip.</p>`:""}
   <div class="byline"><span class="meta">By The Hip Hop Post Staff · ${esc(a.date)} · ${esc(a.read)} read</span>
     <div class="share"><a class="btn line" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${txt}&url=${share}">Share on X</a><a class="btn line" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${share}">Facebook</a></div></div>
   ${img ? `<div class="player"><iframe src="https://www.youtube.com/embed/${esc(a.yt)}" title="${esc(a.head)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>` : `<div class="tcover big" role="img" aria-label="${esc(a.head)}"><span>${esc(a.art||a.type)}</span><small>${esc(a.type)}</small></div>`}
   <div class="body-copy">${a.body.map(para).join("")}${a.sources?`<div class="sources"><h2>Sources</h2><p class="meta">Every factual claim above is numbered to the reporting it comes from. Sections marked Opinion are the view of The Hip Hop Post.</p><ol>${a.sources.map(([t,u],i)=>`<li id="src-${i+1}"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ol></div>`:""}</div>
 </article>
 <aside class="rail">
-  <a class="ad mpu" href="advertise.html#ads"><div><strong>Advertise Here</strong><small>300×250</small></div></a>
+  <a class="ad mpu" href="advertise.html#ads"><div><strong>Advertise on The Post</strong><small>Book this spot →</small></div></a>
   <div class="trend"><h3>More Stories</h3><ol>${more.map(r=>`<li><a href="story.html?id=${encodeURIComponent(r.id)}">${esc(r.head)}</a></li>`).join("")}</ol></div>
   <div class="spot-cta" style="margin:0;flex-direction:column;align-items:flex-start"><div><h3>Get featured.</h3><p>Independent artists: put your video on The Post.</p></div><a class="btn gold" href="submit.html">Submit Music</a></div>
 </aside>`;
 </script>
 <script src="listen.js?v=1"></script>
-<script src="motion.js?v=5"></script>
+<script src="motion.js?v=6"></script>
 </body>
 </html>
