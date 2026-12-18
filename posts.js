@@ -1,7 +1,7 @@
 // THE HIP HOP POST: content file
 // To add a post, copy one block to the TOP of POSTS and change the fields.
 //   id: unique slug | yt: ID after watch?v= (OFFICIAL uploads only)
-//   cat: "New Heat" | "R&B" | "H-Town" | "Indie Spotlight" | "Global"
+//   cat: "New Heat" | "R&B" | "H-Town" | "NY" | "West Coast" | "Midwest" | "South" | "Indie Spotlight" | "Global"
 //   featured: true puts it in the homepage lead | sponsored: true = paid feature ("Promoted")
 
 const POSTS = [
@@ -25,7 +25,7 @@ const POSTS = [
     head:"Paul Wall Pulls Up to Lil' Keke's Video Shoot", dek:"Go behind the scenes as Houston legends link up on set." },
   { id:"quiet-money-dot-sermons", kicker:"ONE TO WATCH", yt:"gXQh7ZxmbEM", cat:"H-Town", date:"Dec 17, 2026", artist:"Quiet Money Dot", title:"Sermons and Parades",
     head:"Quiet Money Dot Drops “Sermons and Parades”", dek:"The Houston rapper follows his Keke feature with a new solo visual." },
-  { id:"sada-baby-z26", kicker:"DETROIT IN THE BUILDING", yt:"L7aX2ovV40A", cat:"New Heat", date:"Dec 12, 2026", artist:"Sada Baby", title:"Z26",
+  { id:"sada-baby-z26", kicker:"DETROIT IN THE BUILDING", yt:"L7aX2ovV40A", cat:"Midwest", date:"Dec 12, 2026", artist:"Sada Baby", title:"Z26",
     head:"Sada Baby Is Back With “Z26”", dek:"Detroit's Sada Baby returns with high-energy bars and a new video." },
   { id:"chuckyy-gang-unit", kicker:"NEW VISUAL", yt:"JuuWiHwUi8Q", cat:"New Heat", date:"Dec 16, 2026", artist:"Chuckyy", title:"Gang Unit",
     head:"Chuckyy Shares “Gang Unit” Visual", dek:"Chuckyy's new official video is picking up fast." },
@@ -41,4 +41,38 @@ const POSTS = [
     head:"Step4Mine Drops “Runnin Man”", dek:"The new independent release comes with an official video." },
   { id:"asake-wa", kicker:"GLOBAL SMASH", yt:"-vjrBqk-dNo", cat:"Global", date:"Dec 14, 2026", artist:"Asake", title:"Wa",
     head:"Asake Crosses a Million Views With “Wa”", dek:"The Afrobeats star's latest video went global in days." },
+  { id:"young-ma-state-of-mind", kicker:"BROOKLYN STAND UP", yt:"2ANxfkwnfO8", cat:"NY", date:"Dec 4, 2026", artist:"Young M.A", title:"State of Mind",
+    head:"Young M.A Gets Personal on “State of Mind”", dek:"The Brooklyn MC's new video passed 2.4 million views in two weeks." },
+  { id:"kyle-richh-beam-2", kicker:"BROOKLYN DRILL", yt:"o2BYok1WGME", cat:"NY", date:"Dec 5, 2026", artist:"Kyle Richh", title:"Beam 2",
+    head:"Kyle Richh Runs It Back With “Beam 2”", dek:"The Brooklyn drill star's sequel video is closing in on half a million views." },
+  { id:"lil-tjay-public-figure", kicker:"BRONX'S OWN", yt:"jvjHlnKgNGQ", cat:"NY", date:"Dec 15, 2026", artist:"Lil Tjay", title:"Public Figure",
+    head:"Lil Tjay Drops the “Public Figure” Video", dek:"Fresh out the Bronx: 200K views in its first three days." },
+  { id:"ot-dave-east-benny", kicker:"EAST COAST LINKUP", yt:"ziVXkCD_wVc", cat:"NY", date:"Nov 20, 2026", artist:"OT The Real, Dave East & Benny The Butcher", title:"Got It Like That",
+    head:"OT The Real, Dave East and Benny The Butcher Link Up", dek:"A Harlem and Buffalo collab built for the purists." },
+  { id:"mozzy-broken-dreams", kicker:"SACRAMENTO'S FINEST", yt:"ShbaHJJVDb8", cat:"West Coast", date:"Nov 27, 2026", artist:"Mozzy", title:"Broken Dreams",
+    head:"Mozzy Opens Up on “Broken Dreams”", dek:"Over 1.2 million views and counting for the Sacramento storyteller." },
+  { id:"tyga-birkey", kicker:"COMPTON IN THE BUILDING", yt:"M-AB8GEp1Xo", cat:"West Coast", date:"Dec 5, 2026", artist:"Tyga", title:"Birkey",
+    head:"Tyga Crosses a Million With “Birkey”", dek:"The Compton hitmaker's new video cleared a million views in under two weeks." },
+  { id:"az-chike-lamb-truck-keys", kicker:"INGLEWOOD HEAT", yt:"AI__QiOQ3l0", cat:"West Coast", date:"Dec 16, 2026", artist:"AZ Chike", title:"Lamb Truck Keys",
+    head:"AZ Chike Drops “Lamb Truck Keys”", dek:"300K views in two days for one of LA's hottest names." },
+  { id:"larry-june-got-me-singing", kicker:"BAY AREA SMOOTH", yt:"YRxjq2rq8FM", cat:"West Coast", date:"Dec 12, 2026", artist:"Larry June & Jake One", title:"Got Me Singing",
+    head:"Larry June and Jake One Keep It Smooth", dek:"The San Francisco favorite and the veteran producer team up for a feel-good visual." },
+  { id:"babytron-rio-black-smoke", kicker:"MICHIGAN LINKUP", yt:"hnuCQrWJoTQ", cat:"Midwest", date:"Dec 4, 2026", artist:"BabyTron & Rio Da Yung Og", title:"Black Smoke",
+    head:"BabyTron and Rio Da Yung Og Bring the “Black Smoke”", dek:"Two of Michigan's wildest voices on one track, 800K+ views." },
+  { id:"babyface-ray-ok-then", kicker:"DETROIT SMOOTH", yt:"VmxevIZNO4c", cat:"Midwest", date:"Nov 27, 2026", artist:"Babyface Ray", title:"Ok Then",
+    head:"Babyface Ray Keeps It Cool on “Ok Then”", dek:"Detroit's laid-back hitmaker is nearing 600K views." },
+  { id:"sada-baby-skuberto", kicker:"SKUBA SADA", yt:"OlMfoPlMcgY", cat:"Midwest", date:"Dec 4, 2026", artist:"Sada Baby", title:"Skuberto",
+    head:"Sada Baby Goes Off on “Skuberto”", dek:"Another high-energy Detroit visual, past 400K views." },
+  { id:"vonoff1700-or-sum", kicker:"CHICAGO HEAT", yt:"Qj6pFa0LMB8", cat:"Midwest", date:"Dec 4, 2026", artist:"VonOff1700", title:"Or Sum",
+    head:"VonOff1700's “Or Sum” Passes 1.4 Million Views", dek:"The Chicago rapper's latest video is one of the month's biggest from the city." },
+  { id:"quando-rondo-head-gone", kicker:"SAVANNAH SPEAKS", yt:"p8i5SiUrpjg", cat:"South", date:"Nov 20, 2026", artist:"Quando Rondo", title:"Head Gone",
+    head:"Quando Rondo's “Head Gone” Tops 4 Million Views", dek:"The Savannah star's video is one of the biggest street releases of the month." },
+  { id:"yk-niece-shake-sum", kicker:"MIAMI MOVES", yt:"AJzxpIdK5rQ", cat:"South", date:"Dec 12, 2026", artist:"YK Niece", title:"Shake Sum",
+    head:"YK Niece Drops “Shake Sum”", dek:"The Miami rapper's new video is moving fast: 300K+ in under a week." },
+  { id:"yung-bleu-ultra-violet", kicker:"ALABAMA SOUL", yt:"DY-6Zq8fr1A", cat:"South", date:"Nov 20, 2026", artist:"Yung Bleu", title:"Ultra Violet",
+    head:"Yung Bleu Delivers “Ultra Violet”", dek:"The Mobile, Alabama singer-rapper keeps the melodies coming." },
+  { id:"jaybay-deady", kicker:"NO LABEL NEEDED", yt:"-4qPmFPlhFo", cat:"Indie Spotlight", date:"Nov 27, 2026", artist:"JayBay", title:"DEADY",
+    head:"JayBay's “DEADY” Clears a Million Views, Independently", dek:"No major machine behind it, just a record people keep running back." },
+  { id:"lil-dell-tap-the-switch", kicker:"UNDERGROUND HEAT", yt:"3EVYaECf0cE", cat:"Indie Spotlight", date:"Dec 9, 2026", artist:"Lil Dell ft. FullyChop", title:"Tap The Switch",
+    head:"Lil Dell and FullyChop's “Tap The Switch” Is Spreading", dek:"Almost 350K views in nine days on an independent release." },
 ];

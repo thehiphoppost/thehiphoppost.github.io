@@ -99,3 +99,5 @@ footer .brand{font-size:34px}
 .type.retro{background:var(--gold);color:#000}
 .vgrid .card h4{font-size:16.5px}
 @media(max-width:1020px){.top3{grid-template-columns:1fr}.ed{grid-template-columns:1fr}}
+.region .mini{grid-template-columns:96px 1fr}.region .mini h4{font-size:14px}.region .col-h a:hover{color:var(--red)}
+.navbar nav{flex-wrap:wrap;row-gap:0}

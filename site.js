@@ -7,7 +7,7 @@ const thumbHTML = (p, q) => `<div class="thumb"><img src="${thumb(p.yt,q)}" alt=
 const hype = p => p.kicker ? `<span class="hype">${esc(p.kicker)}</span>` : "";
 const kick = p => `<span class="kick${p.cat==="Indie Spotlight"?" gold":""}">${esc(p.cat)}</span>${promo(p)}`;
 
-const NAV = [["index.html","Home"],["category.html?c=New%20Heat","New Heat"],["category.html?c=R%26B","R&B"],["category.html?c=H-Town","H-Town"],["category.html?c=Indie%20Spotlight","Indie Spotlight"],["category.html?c=Global","Global"],["category.html?c=Features","Features"],["category.html?c=Retro","Retro"],["show.html","The Paradigm Shift"],["shop.html","Shop"],["advertise.html","Advertise"]];
+const NAV = [["index.html","Home"],["category.html?c=New%20Heat","New Heat"],["category.html?c=R%26B","R&B"],["category.html?c=NY","NY"],["category.html?c=West%20Coast","West Coast"],["category.html?c=Midwest","Midwest"],["category.html?c=South","South"],["category.html?c=H-Town","H-Town"],["category.html?c=Indie%20Spotlight","Indie Spotlight"],["category.html?c=Global","Global"],["category.html?c=Features","Features"],["category.html?c=Retro","Retro"],["show.html","The Paradigm Shift"],["shop.html","Shop"],["advertise.html","Advertise"]];
 
 function renderChrome(active){
   const today = new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
@@ -31,7 +31,7 @@ function renderChrome(active){
   <footer><div class="wrap">
     <div class="cols">
       <div><a class="brand" href="index.html">The Hip Hop <i>Post</i></a><p style="max-width:340px;margin-top:14px">New hip-hop and R&B, the biggest drops, and the independent artists who deserve the same spotlight. Official videos only.</p></div>
-      <div><h5>Sections</h5>${NAV.slice(1,8).map(([h,t])=>`<a href="${h}">${esc(t)}</a>`).join("")}</div>
+      <div><h5>Sections</h5>${NAV.slice(1,12).map(([h,t])=>`<a href="${h}">${esc(t)}</a>`).join("")}</div>
       <div><h5>Artists</h5><a href="submit.html">Submit Music</a><a href="advertise.html">Get Featured</a><a href="advertise.html#ads">Advertise</a></div>
       <div><h5>The Post</h5><a href="about.html">About</a><a href="show.html">The Paradigm Shift</a><a href="shop.html">Shop</a><a href="about.html#contact">Contact</a></div>
     </div>

@@ -10,7 +10,7 @@
 .lanes{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 0}
 .lanes a{font-family:var(--cond);text-transform:uppercase;letter-spacing:1.3px;font-size:14px;padding:10px 16px;border:1.5px solid #555;color:#fff}
 .lanes a:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
-.prod .art{position:relative;overflow:hidden}
+.prod .art{position:relative;overflow:hidden}.prod .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}.prod .art .tagline{z-index:2}
 .prod .tagline{position:absolute;top:10px;left:10px;font-family:var(--cond);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;background:var(--ink);color:#fff;padding:3px 8px}
 .prod .info{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .prod .info small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
@@ -63,10 +63,14 @@ const PRODUCTS = {
     {name:"Paradigm Shift Tee",note:"Show tee, washed black",price:35,art:"dark",label:"THE PARADIGM<br><i>SHIFT</i>"},
     {name:"H-Town Edition Tee",note:"Houston run",price:35,art:"",label:"H-TOWN<br><i>EDITION</i>"}],
   streetwear:[
-    {name:"Lifeguard Hat",note:"Paint splatter, rivet, bandana tabs",price:55,art:"splat",label:"LIFE<br>GUARD",tag:"Drop 001"},
-    {name:"Splatter Flare Denim",note:"Stacked fit, hand-splattered",price:95,art:"denim",label:"SPLATTER<br>DENIM",tag:"Drop 001"},
-    {name:"Terry Towel Set",note:"Jacket + shorts, old-school Jersey style",price:110,art:"towel",label:"TERRY<br><i>SET</i>",tag:"Coming soon"},
-    {name:"Slashed Art Tee",note:"Classic painting, cut & filtered",price:45,art:"dark",label:"SLASHED<br><i>ART</i>",tag:"Coming soon"}],
+    {name:"Gradient Baggy Denim",note:"Y2K wash, relaxed wide leg",price:55,img:"img/denim-gradient.webp",tag:"Drop 001"},
+    {name:"Splatter Jorts",note:"Paint-splash wash, long baggy cut",price:65,img:"img/denim-splash.webp",tag:"Drop 001"},
+    {name:"Washed Graphic Hoodie",note:"Heavyweight, vintage black wash",price:79,img:"img/hoodie-washed.webp",tag:"Drop 001"},
+    {name:"Vintage Wash Boxy Tee",note:"Heavy cotton, spray-dye mocha",price:39,img:"img/set-spray.webp",tag:"Drop 001"},
+    {name:"Ribbed Knit Polo",note:"Zip collar, tipped sleeves",price:59,img:"img/polo-knit.webp",tag:"Drop 001"},
+    {name:"Pleated Camp Set",note:"Cuban-collar shirt + shorts",price:45,img:"img/set-cuban.webp",tag:"Drop 001"},
+    {name:"Lifeguard Hat",note:"Paint splatter, rivet, bandana tabs",price:55,art:"splat",label:"LIFE<br>GUARD",tag:"Coming soon"},
+    {name:"Terry Towel Set",note:"Jacket + shorts, old-school Jersey style",price:110,art:"towel",label:"TERRY<br><i>SET</i>",tag:"Coming soon"}],
   jewelry:[
     {name:"Moissanite Tennis Chain",note:"4mm, 925 silver, labeled moissanite",price:189,art:"ice",label:"TENNIS",tag:"Moissanite"},
     {name:"Lab Diamond Studs",note:"0.5 ctw, certified lab-grown",price:299,art:"ice",label:"STUDS",tag:"Lab-grown"},
