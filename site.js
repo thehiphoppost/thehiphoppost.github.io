@@ -19,7 +19,7 @@ function renderChrome(active){
   <div class="mast"><div class="wrap top">
     <div class="date">${today}</div>
     <a class="brand" href="index.html">The Hip Hop <i>Post</i></a>
-    <div class="social"><a href="#" aria-label="YouTube">YT</a><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="X">X</a><a href="#" aria-label="TikTok">TT</a></div>
+    <div class="social"></div>
   </div></div>
   <div class="navbar"><div class="wrap">
     <nav>${NAV.filter(([h,t])=>MAIN.includes(t)).map(([h,t])=>`<a href="${h}" class="${t===active?"on":""}">${esc(t)}</a>`).join("")}</nav>

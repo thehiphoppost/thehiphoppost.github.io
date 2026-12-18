@@ -192,3 +192,6 @@ footer .legal{border-color:var(--hair);font-family:var(--mono);font-size:11px;le
 .ep{border-color:var(--hair)!important}
 .ep .num{display:block;margin-bottom:10px;font-family:var(--display);font-weight:800;letter-spacing:-.04em;color:var(--red)!important}
 .ep h4{font-family:var(--display)!important;font-weight:700;letter-spacing:-.025em}
+
+@media(max-width:640px){.navbar .btn.gold{display:inline-flex!important;font-size:12px;padding:8px 13px;flex:none}}
+.mast .social:empty{visibility:hidden}
