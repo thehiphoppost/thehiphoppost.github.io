@@ -5,14 +5,14 @@
 <title>The Hip Hop Post</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;700;900&family=Roboto+Condensed:wght@600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4"><link rel="stylesheet" href="theme.css?v=4">
+<link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="theme.css?v=5">
 </head>
 <body>
 <div id="chrome-top"></div>
 <div class="wrap"><a class="ad leader" href="advertise.html#ads"><div><strong>Your Brand Here</strong><small>Leaderboard 970×90</small></div></a></div>
 <main class="wrap article" id="story"></main>
 <div id="chrome-bottom"></div>
-<script src="posts.js?v=4"></script><script src="articles.js?v=4"></script><script src="site.js?v=4"></script>
+<script src="posts.js?v=5"></script><script src="articles.js?v=5"></script><script src="site.js?v=5"></script>
 <script>
 const id = new URLSearchParams(location.search).get("id");
 const a = ARTICLES.find(x=>x.id===id) || ARTICLES[0];
@@ -25,7 +25,7 @@ document.getElementById("story").innerHTML = `
 <article>
   <span class="type ${a.type.startsWith("Retro")?"retro":""}">${esc(a.type)}</span>
   <h1>${esc(a.head)}</h1>
-  <p class="dek">${esc(a.dek)}</p>
+  <p class="dek">${esc(a.dek)}</p>${a.score?`<div style="font:800 22px Anton,Impact,sans-serif;color:var(--red,#e10600);letter-spacing:2px;margin:8px 0">${"🎤".repeat(+a.score)} ${a.score} MICS</div>`:""}
   <div class="byline"><span class="meta">By The Hip Hop Post Staff · ${esc(a.date)} · ${esc(a.read)} read</span>
     <div class="share"><a class="btn line" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${txt}&url=${share}">Share on X</a><a class="btn line" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${share}">Facebook</a></div></div>
   <div class="player"><iframe src="https://www.youtube.com/embed/${esc(a.yt)}" title="${esc(a.head)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
