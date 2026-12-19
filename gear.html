@@ -18,10 +18,10 @@
 .gx-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 24px}
 .gx-tabs button{background:none;border:1px solid #333;color:#ccc;font-family:var(--cond);font-size:11px;letter-spacing:3px;text-transform:uppercase;padding:9px 16px;cursor:pointer}
 .gx-tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
-.gx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px}
+.gx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px}
 .gx{background:#111;border:1px solid #1f1f1f;display:flex;flex-direction:column}
 .gx .ph{aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,#2a2a2a,#0c0c0c 70%);display:grid;place-items:center;position:relative}
-.gx .ph img{width:100%;height:100%;object-fit:cover}
+.gx .ph img{width:100%;height:100%;object-fit:contain;background:#fff}
 .gx .ph svg{width:44%;height:auto;stroke:#e9e3da;fill:none;stroke-width:1.6;opacity:.9}
 .gx .ph .cat{position:absolute;left:12px;top:12px;font-family:var(--cond);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#fff;background:var(--red);padding:4px 8px}
 .gx .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -58,16 +58,12 @@ renderChrome("Gear");
    price: leave "" until you confirm the real current price (no guessed prices). Shows "Check price" when empty.
    img:  optional photo in img/ (your own photo or the maker's press image, used with permission). */
 const GEAR_PAGE = [
- {cat:"Mic", name:"Shure SM58", for:"Rappers who want one tough mic for the booth and the stage. Forgiving in an untreated room.", link:"https://www.shure.com/en-US/products/microphones/sm58", aff:"", price:"", img:""},
- {cat:"Mic", name:"Audio-Technica AT2020", for:"First condenser for vocals and R&B. More detail than a dynamic, needs a quiet room.", link:"https://www.audio-technica.com/en-us/at2020", aff:"", price:"", img:""},
- {cat:"Mic", name:"Rode PodMic", for:"Podcasts, interviews and talk segments. Built heavy, made for speaking voices.", link:"https://rode.com/en-us/microphones/usb-xlr/podmic", aff:"", price:"", img:""},
- {cat:"Interface", name:"Focusrite Scarlett Solo", for:"Solo artists: one mic plus one instrument into your laptop. The simplest way to start.", link:"https://focusrite.com/products/scarlett-solo", aff:"", price:"", img:""},
- {cat:"Interface", name:"Focusrite Scarlett 2i2", for:"Two mics at once, or a mic and keys. Good for duets, features and interviews.", link:"https://focusrite.com/products/scarlett-2i2", aff:"", price:"", img:""},
- {cat:"Keys", name:"Akai MPK Mini", for:"Beatmakers on the go: 25 mini keys plus MPC-style pads that fit in a backpack.", link:"https://www.akaipro.com/mpk-mini-mk3", aff:"", price:"", img:""},
- {cat:"Keys", name:"Arturia MiniLab 3", for:"Producers who want pads, knobs and faders in a small controller that maps easily.", link:"https://www.arturia.com/products/hybrid-synths/minilab-3/overview", aff:"", price:"", img:""},
- {cat:"Keys", name:"Novation Launchkey Mini", for:"Ableton users: launch clips and play chords straight from the keyboard.", link:"https://novationmusic.com/launchkey-mini", aff:"", price:"", img:""},
- {cat:"Headphones", name:"Audio-Technica ATH-M50x", for:"Closed-back studio cans for tracking vocals without bleed and checking mixes.", link:"https://www.audio-technica.com/en-us/ath-m50x", aff:"", price:"", img:""},
- {cat:"Headphones", name:"Sony MDR-7506", for:"The long-running studio standard. Light, folds up, honest for editing and tracking.", link:"https://electronics.sony.com/audio/headphones/studio-monitor-headphones/p/mdr7506", aff:"", price:"", img:""}
+ {cat:"Mic", name:"FIFINE K669B", for:"First mic for rappers and podcasters on a budget. USB plug-and-play with a desk tripod, no interface needed.", link:"https://fifinemicrophone.com/products/fifine-k669b-microphone", aff:"", price:"", img:"img/gear-k669b.webp"},
+ {cat:"Mic", name:"FIFINE AmpliGame AM8", for:"Dynamic mic that keeps room noise down in an untreated bedroom. USB now, XLR when you add an interface.", link:"https://fifinemicrophone.com/products/fifine-ampligame-am8-microphone", aff:"", price:"", img:"img/gear-am8.webp"},
+ {cat:"Mic", name:"MAONO PD200X", for:"Step-up USB/XLR dynamic mic for vocals and podcast segments, with a fuller, broadcast-style sound.", link:"https://www.maono.com/products/maono-pd200x-dynamic-usb-and-xlr-internet-microphone", aff:"", price:"", img:"img/gear-pd200x.webp"},
+ {cat:"Mic Arm", name:"FIFINE BM88 Boom Arm", for:"Low-profile arm that holds the mic in front of you and stays out of the camera shot.", link:"https://fifinemicrophone.com/products/fifine-bm88-microphone-boom-arm-stand", aff:"", price:"", img:"img/gear-bm88.webp"},
+ {cat:"Mixer", name:"FIFINE AmpliGame SC3", for:"Plug an XLR mic into your computer with hands-on gain, mute and headphone monitoring.", link:"https://fifinemicrophone.com/products/fifine-ampligame-sc3-audio-mixer", aff:"", price:"", img:"img/gear-sc3.webp"},
+ {cat:"Keys", name:"Donner N-25 MIDI Keyboard", for:"25 velocity-sensitive mini keys over USB-C. Small enough for a backpack, simple enough for your first beats.", link:"https://us.donnermusic.com/products/donner-n-25-25-key-pure-midi-keyboard", aff:"", price:"", img:"img/gear-n25.webp"}
 ];
 const ICON = {
  Mic:'<svg viewBox="0 0 64 64"><rect x="22" y="6" width="20" height="32" rx="10"/><path d="M14 30a18 18 0 0 0 36 0M32 48v10M22 58h20"/></svg>',
