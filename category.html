@@ -8,8 +8,8 @@
 <meta name="description" content="Hip-hop and R&B by section and region on The Hip Hop Post.">
 <link rel="alternate" type="application/rss+xml" title="The Hip Hop Post" href="https://thehiphoppost.com/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9"><link rel="stylesheet" href="theme.css?v=9"><link rel="stylesheet" href="brand.css?v=9"><link rel="stylesheet" href="edition.css?v=18">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hhp.css?v=20">
 </head>
 <body>
 <div id="chrome-top"></div>
@@ -20,8 +20,8 @@
   <div class="trend"><h3>Trending Now</h3><ol id="trending"></ol></div></aside>
 </div></main>
 <div id="chrome-bottom"></div>
-<script src="posts.js?v=11"></script><script src="articles.js?v=11"></script>
-<script src="site.js?v=15"></script>
+<script src="posts.js?v=12"></script><script src="articles.js?v=12"></script>
+<script src="site.js?v=17"></script>
 <script>
 const qs = new URLSearchParams(location.search), region = REGIONS[qs.get("region")] ? qs.get("region") : "";
 const c = region || qs.get("c") || "New Heat";
@@ -41,6 +41,5 @@ document.getElementById("list").innerHTML = !items.length ? (document.head.inser
   : `<a class="card" href="${url(p)}">${thumbHTML(p)}<h3>${hype(p)}${esc(p.head)}</h3><p>${esc(p.dek)}</p><span class="meta">${esc(p.date)}</span></a>`).join("");
 document.getElementById("trending").innerHTML = POSTS.slice(0,6).map(p=>`<li><a href="${url(p)}">${esc(p.artist)}: “${esc(p.title)}”</a></li>`).join("");
 </script>
-<script src="motion.js?v=6"></script>
 </body>
 </html>

@@ -12,17 +12,16 @@
 <link rel="alternate" type="application/rss+xml" title="The Hip Hop Post" href="https://thehiphoppost.com/feed.xml">
 <script type="application/ld+json" id="ld" data-static>{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "@id": "https://thehiphoppost.com/v/yung-bleu-ultra-violet/#article", "headline": "Yung Bleu Delivers “Ultra Violet”", "description": "Mobile, Alabama's Yung Bleu leans into alternative and pop production on “Ultra Violet” while keeping his R&B melodies.", "image": ["https://i.ytimg.com/vi/DY-6Zq8fr1A/maxresdefault.jpg"], "datePublished": "2026-11-18T21:53:21-06:00", "dateModified": "2026-11-18T21:53:21-06:00", "author": {"@type": "Organization", "name": "The Hip Hop Post Staff", "url": "https://thehiphoppost.com/writer/the-hip-hop-post-staff/"}, "publisher": {"@type": "NewsMediaOrganization", "name": "The Hip Hop Post", "url": "https://thehiphoppost.com/", "logo": {"@type": "ImageObject", "url": "https://thehiphoppost.com/img/logo.png", "width": 600, "height": 60}, "sameAs": ["https://www.youtube.com/@TheHipHopPost"]}, "mainEntityOfPage": "https://thehiphoppost.com/v/yung-bleu-ultra-violet/", "articleSection": "South", "video": {"@id": "https://thehiphoppost.com/v/yung-bleu-ultra-violet/#video"}, "about": [{"@type": "Person", "name": "Yung Bleu", "url": "https://thehiphoppost.com/artist/yung-bleu/"}]}, {"@type": "VideoObject", "@id": "https://thehiphoppost.com/v/yung-bleu-ultra-violet/#video", "name": "Yung Bleu: Ultra Violet", "description": "Mobile, Alabama's Yung Bleu leans into alternative and pop production on “Ultra Violet” while keeping his R&B melodies.", "thumbnailUrl": ["https://i.ytimg.com/vi/DY-6Zq8fr1A/maxresdefault.jpg", "https://i.ytimg.com/vi/DY-6Zq8fr1A/hqdefault.jpg"], "uploadDate": "2026-11-18T21:53:21-06:00", "contentUrl": "https://www.youtube.com/watch?v=DY-6Zq8fr1A", "embedUrl": "https://www.youtube-nocookie.com/embed/DY-6Zq8fr1A", "duration": "PT3M12S"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thehiphoppost.com/"}, {"@type": "ListItem", "position": 2, "name": "South", "item": "https://thehiphoppost.com/category.html?c=South"}, {"@type": "ListItem", "position": 3, "name": "Yung Bleu Delivers “Ultra Violet”", "item": "https://thehiphoppost.com/v/yung-bleu-ultra-violet/"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9"><link rel="stylesheet" href="theme.css?v=9"><link rel="stylesheet" href="brand.css?v=9"><link rel="stylesheet" href="edition.css?v=18">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hhp.css?v=20">
 </head>
 <body>
 <div id="chrome-top"></div>
-<div class="wrap"><a class="ad leader" href="advertise.html#ads"><div><strong>Reach hip-hop and R&amp;B fans here</strong><small>Book this spot →</small></div></a></div>
 <main class="wrap article" id="article"><article><span class="type">South</span><h1>Yung Bleu Delivers “Ultra Violet”</h1><p class="dek">Mobile, Alabama&#x27;s Yung Bleu leans into alternative and pop production on “Ultra Violet” while keeping his R&amp;B melodies.</p><div class="byline"><span class="meta">By The Hip Hop Post Staff · <time datetime="2026-11-18T21:53:21-06:00">Nov 18, 2026 · 9:53 PM CT</time></span></div><div class="player yt-lite"><img src="https://i.ytimg.com/vi/DY-6Zq8fr1A/hqdefault.jpg" alt="Yung Bleu: Ultra Violet" width="480" height="360"></div><div class="body-copy"><p><strong>Yung Bleu</strong> posted <em>“Ultra Violet”</em> to the artist's official YouTube channel.</p><p><a class="btn" href="https://www.youtube.com/watch?v=DY-6Zq8fr1A">Watch on YouTube</a></p></div></article></main>
 <div id="chrome-bottom"></div>
 <script>window.PAGE_ID="yung-bleu-ultra-violet";</script>
-<script src="posts.js?v=11"></script><script src="articles.js?v=11"></script>
-<script src="site.js?v=15"></script>
+<script src="posts.js?v=12"></script><script src="articles.js?v=12"></script>
+<script src="site.js?v=17"></script>
 <script>
 const id = window.PAGE_ID || new URLSearchParams(location.search).get("id");
 const p = POSTS.find(x=>x.id===id) || POSTS[0];
@@ -32,27 +31,28 @@ renderChrome(p.cat);
 const img = thumb(p.yt,"hqdefault"), path = url(p);
 setMeta({title:p.head, desc:p.dek, path, image:img, type:"article", jsonld:{"@context":"https://schema.org","@type":"NewsArticle","headline":p.head,"description":p.dek,"image":[img],"datePublished":isoDate(p.date),"author":{"@type":"Organization","name":byName(p)},"publisher":PUBLISHER,"mainEntityOfPage":SITE+"/"+path,"video":{"@type":"VideoObject","name":`${p.artist}: ${p.title}`,"description":p.dek,"thumbnailUrl":[img],"uploadDate":isoDate(p.date),"embedUrl":`https://www.youtube.com/embed/${p.yt}`}}});
 const share = encodeURIComponent(location.href), txt = encodeURIComponent(p.head);
-const related = POSTS.filter(x=>x.id!==p.id && x.cat===p.cat).concat(POSTS.filter(x=>x.id!==p.id && x.cat!==p.cat)).slice(0,4);
+const related = POSTS.filter(x=>x.id!==p.id && x.cat===p.cat).concat(POSTS.filter(x=>x.id!==p.id && x.cat!==p.cat)).slice(0,6);
 document.getElementById("article").innerHTML = `
   <article>
     <span class="type">${esc(p.cat)}</span>
     <h1>${hype(p)}${esc(p.head)}</h1>
     <p class="dek">${esc(p.dek)}</p>
-    <div class="byline"><span class="meta">By ${byLink(p)} · <time datetime="${esc(p.published||isoDate(p.date))}">${when(p)}</time>${p.artists&&p.artists.length?` · ${artistLinks(p)}`:""}</span>
-      <div class="share"><a class="btn line" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${txt}&url=${share}">Share on X</a><a class="btn line" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${share}">Facebook</a></div></div>
+    <div class="byline"><span class="meta meta-line"><span class="tag">${esc(p.cat)}</span> By ${byLink(p)} · <time datetime="${esc(p.published||isoDate(p.date))}">${when(p)}</time>${p.artists&&p.artists.length?` · ${artistLinks(p)}`:""}</span>
+      ${shareBar(p.head)}</div>
     ${playerHTML(p.yt, `${p.artist}: ${p.title}`)}
     <div class="body-copy">
       ${p.cat==="Beef" ? `<p>The full video is embedded above from the original channel. The Hip Hop Post reports what was said; the views in the video belong to the people in it.</p>` : `<p><strong>${esc(p.artist)}</strong> posted <em>“${esc(p.title)}”</em> on ${esc(p.date)} to the artist's official YouTube channel.${p.from?` ${esc(p.from)}`:""}</p>${p.credits?`<p class="credits"><span class="meta">Credits</span> ${esc(p.credits)}</p>`:""}`}
       <p><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${esc(p.yt)}">Watch on YouTube</a></p>
     </div>
+    ${featureBox()}
+    ${relatedHTML(related.slice(0,6))}
   </article>
   <aside class="rail">
     <a class="ad mpu" href="advertise.html#ads"><div><strong>Advertise on The Post</strong><small>Book this spot →</small></div></a>
-    <div class="trend"><h3>Read Next</h3><ol>${related.map(r=>`<li><a href="${url(r)}">${esc(r.head)}</a></li>`).join("")}</ol></div>
-    <div class="spot-cta" style="margin:0;flex-direction:column;align-items:flex-start"><div><h3>Get featured.</h3><p>Independent artists: put your video on The Post.</p></div><a class="btn gold" href="submit.html">Submit Music</a></div>
+    ${trendRailHTML()}
   </aside>`;
+fillTrending(document.getElementById("rail-trend"), 8);
 </script>
-<script src="listen.js?v=1"></script>
-<script src="motion.js?v=6"></script>
+<script src="listen.js?v=2"></script>
 </body>
 </html>

@@ -85,50 +85,64 @@ const typeClass = a => isCP(a) ? "cp" : a.type.startsWith("Retro") ? "retro" : "
 const hype = p => p.kicker ? `<span class="hype">${esc(p.kicker)}</span>` : "";
 const kick = p => `<span class="kick${p.cat==="Indie Spotlight"?" gold":""}">${esc(p.cat)}</span>${promo(p)}`;
 
-const NAV = [["index.html","Home"],["category.html?c=New%20Heat","New Heat"],["category.html?c=R%26B","R&B"],["discover/","Discover"],["category.html?c=NY","NY"],["category.html?c=West%20Coast","West Coast"],["category.html?c=Midwest","Midwest"],["category.html?c=South","South"],["category.html?c=H-Town","H-Town"],["category.html?c=Indie%20Spotlight","Indie Spotlight"],["category.html?c=Latino","Latino"],["category.html?c=Global","Global"],["category.html?c=Beef","Beef"],["category.html?c=Uncensored","Uncensored"],["category.html?c=Features","Features"],["category.html?c=Reviews","Reviews"],["category.html?c=Retro","Retro"],["category.html?c=Crime%20%26%20Politics","Crime & Politics"],["show.html","The Paradigm Shift"],["shop.html","Shop"],["gear.html","Gear"],["advertise.html","Advertise"]];
-const MAIN = ["Home","New Heat","R&B","Discover","Reviews","Crime & Politics","Features","Retro","The Paradigm Shift","Shop","Gear"];
+const NAV = [["index.html","Home"],["category.html?c=New%20Heat","New Heat"],["category.html?c=R%26B","R&B"],["discover/","Discover"],["category.html?c=NY","NY"],["category.html?c=West%20Coast","West Coast"],["category.html?c=Midwest","Midwest"],["category.html?c=South","South"],["category.html?c=H-Town","H-Town"],["category.html?c=Indie%20Spotlight","Indie Spotlight"],["category.html?c=Latino","Latino"],["category.html?c=Global","Global"],["category.html?c=Beef","Beef"],["category.html?c=Uncensored","Uncensored"],["category.html?c=Features","Features"],["category.html?c=Reviews","Reviews"],["category.html?c=Retro","Retro"],["category.html?c=Crime%20%26%20Politics","Crime & Politics"],["show.html","The Paradigm Shift"],["chart/","Charts"],["shop.html","Shop"],["gear.html","Gear"],["advertise.html","Advertise"]];
+// Main row: Home, New Heat, R&B, News, Reviews, Regions (dropdown), The Paradigm Shift, Charts, Shop.
+const MAINNAV = [["index.html","Home"],["category.html?c=New%20Heat","New Heat"],["category.html?c=R%26B","R&B"],["category.html?c=Features","News"],["category.html?c=Reviews","Reviews"],["REGIONS","Regions"],["show.html","The Paradigm Shift"],["chart/","Charts"],["shop.html","Shop"]];
 const SUB = ["NY","West Coast","South","Midwest","H-Town","Latino","Global","Indie Spotlight","Beef","Uncensored"];
-
+const MORE = ["Discover","Crime & Politics","Retro","Gear","Advertise"];
+// Which main item lights up for a section that is not on the main row.
+const NAV_ALIAS = {"Features":"News","Crime & Politics":"News","Retro":"Reviews","Discover":"New Heat","Gear":"Shop"};
 const HAS_EXPLICIT = (typeof POSTS!=="undefined" && POSTS.some(p=>p.explicit)) || (typeof ARTICLES!=="undefined" && ARTICLES.some(a=>a.explicit));
+const ICON_SEARCH = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zm5.4-2.1L21 21"/></svg>';
 function renderChrome(active){
-  const today = new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
-  const tick = newestFirst(POSTS.slice()).slice(0,10).map(p=>`<a href="${url(p)}"><span>●</span>${esc(p.artist)}: ${esc(p.title)}</a>`).join("");
+  const subs = NAV.filter(([h,t])=>SUB.includes(t) && (t!=="Uncensored" || HAS_EXPLICIT));
+  const mainOn = NAV_ALIAS[active] || active, regOn = SUB.includes(active);
+  const link = ([h,t], on) => `<a href="${h}"${on?' class="on" aria-current="page"':""}>${esc(t)}</a>`;
+  const latest = newestFirst(POSTS.slice()).slice(0,8).map(p=>`<a href="${url(p)}">${esc(p.artist)}: “${esc(p.title)}”</a>`).join("");
   document.getElementById("chrome-top").innerHTML = `
-  <div class="ticker"><b>Just Dropped</b><div class="track">${tick}${tick}</div></div>
-  <div class="mast"><div class="wrap top">
-    <div class="date">${today}</div>
-    <a class="brand" href="index.html">The Hip Hop <i>Post</i></a>
-    <div class="social"><a class="yt-link" href="${YT_CHANNEL}" target="_blank" rel="noopener" aria-label="The Hip Hop Post on YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg><span>YouTube</span></a></div>
-  </div></div>
-  <div class="navbar"><div class="wrap">
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
-    <nav>${NAV.filter(([h,t])=>MAIN.includes(t)).map(([h,t])=>`<a href="${h}" class="${t===active?"on":""}">${esc(t)}</a>`).join("")}</nav>
-    <div class="nav-end"><form class="nav-search" action="search.html" role="search"><input type="search" name="q" placeholder="Search" aria-label="Search The Hip Hop Post"></form><a class="btn gold" href="submit.html">Submit Music</a></div>
-  </div></div>
-  <div class="subnav"><div class="wrap"><span>Regions</span><nav>${NAV.filter(([h,t])=>SUB.includes(t) && (t!=="Uncensored" || HAS_EXPLICIT)).map(([h,t])=>`<a href="${h}" class="${t===active?"on":""}">${esc(t)}</a>`).join("")}</nav><a class="srch" href="search.html">Search</a><a class="adv" href="advertise.html">Advertise</a></div></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hdr"><div class="wrap hdr-in">
+    <a class="brand" href="index.html" aria-label="The Hip Hop Post, home">The Hip Hop<i>Post</i></a>
+    <nav class="mainnav" aria-label="Main"><ul>${MAINNAV.map(([h,t])=> h==="REGIONS"
+      ? `<li class="dd"><button type="button" class="${regOn?"on":""}" aria-expanded="false" aria-controls="dd-reg">Regions <span aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-reg">${subs.map(n=>link(n, n[1]===active)).join("")}</div></li>`
+      : `<li>${link([h,t], t===mainOn)}</li>`).join("")}</ul></nav>
+    <div class="hdr-end">
+      <form class="nav-search" action="search.html" role="search">${ICON_SEARCH}<input type="search" name="q" placeholder="Search" aria-label="Search The Hip Hop Post"></form>
+      <a class="btn" href="advertise.html">Get Featured</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div></header>
+  <div class="latest"><div class="wrap"><b>Latest</b><div class="latest-items" id="latest-items">${latest}</div></div></div>
   <div class="mnav" id="mnav" hidden>
     <form class="m-search" action="search.html" role="search"><input type="search" name="q" placeholder="Search artists, songs, reviews" aria-label="Search The Hip Hop Post"></form>
     <div class="m-cols">
-      <div><h5>Sections</h5>${NAV.filter(([h,t])=>MAIN.includes(t)).map(([h,t])=>`<a href="${h}" class="${t===active?"on":""}">${esc(t)}</a>`).join("")}</div>
-      <div><h5>Regions</h5>${NAV.filter(([h,t])=>SUB.includes(t) && (t!=="Uncensored" || HAS_EXPLICIT)).map(([h,t])=>`<a href="${h}" class="${t===active?"on":""}">${esc(t)}</a>`).join("")}</div>
+      <div><h2>Sections</h2>${MAINNAV.filter(([h])=>h!=="REGIONS").map(([h,t])=>link([h,t], t===mainOn)).join("")}${NAV.filter(([h,t])=>MORE.includes(t)).map(n=>link(n, n[1]===active)).join("")}</div>
+      <div><h2>Regions</h2>${subs.map(n=>link(n, n[1]===active)).join("")}</div>
     </div>
-    <div class="m-foot"><a class="btn gold" href="submit.html">Submit Music</a><a class="btn line" href="advertise.html">Advertise</a><a class="btn line" href="${YT_CHANNEL}" target="_blank" rel="noopener">YouTube</a></div>
+    <div class="m-foot"><a class="btn" href="submit.html">Submit Music</a><a class="btn line" href="advertise.html">Advertise</a><a class="btn line" href="${YT_CHANNEL}" target="_blank" rel="noopener">YouTube</a></div>
   </div>`;
   const mb = document.querySelector(".menu-btn"), mn = document.getElementById("mnav");
   const setMenu = open => { mn.hidden = !open; mb.setAttribute("aria-expanded", String(open)); mb.setAttribute("aria-label", open ? "Close menu" : "Open menu"); document.documentElement.classList.toggle("menu-open", open); };
   mb.addEventListener("click", () => setMenu(mn.hidden));
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !mn.hidden) { setMenu(false); mb.focus(); } });
+  const dd = document.querySelector(".dd"), ddb = dd.querySelector("button");
+  const setDD = open => { dd.classList.toggle("open", open); ddb.setAttribute("aria-expanded", String(open)); };
+  ddb.addEventListener("click", () => setDD(!dd.classList.contains("open")));
+  dd.addEventListener("focusout", e => { if (!dd.contains(e.relatedTarget)) setDD(false); });
+  document.addEventListener("click", e => { if (!dd.contains(e.target)) setDD(false); });
+  document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (!mn.hidden) { setMenu(false); mb.focus(); } if (dd.classList.contains("open")) { setDD(false); ddb.focus(); } });
+  const main = document.querySelector("main") || document.getElementById("chrome-top").nextElementSibling;
+  if (main && !document.getElementById("main")) { if (main.id) document.querySelector(".skip").href = "#" + main.id; else main.id = "main"; }
   document.getElementById("chrome-bottom").innerHTML = `
-  <section class="news"><div class="wrap">
-    <div><h3>The Post, in your inbox.</h3><p>The week's biggest drops and the artists to watch. Every Friday.</p></div>
+  <section class="nl" aria-labelledby="nlh"><div class="wrap">
+    <div><h2 id="nlh">The Post, in your inbox.</h2><p>The week's biggest drops and the artists to watch. Every Friday.</p></div>
     <form onsubmit="event.preventDefault();const f=this;fetch('https://formspree.io/f/mnpvbvvo',{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}).then(r=>{f.innerHTML=r.ok?'<b>You\\'re in. See you Friday.</b>':'<b>Something went wrong. Try again.</b>'}).catch(()=>{f.innerHTML='<b>Something went wrong. Try again.</b>'})"><input type="hidden" name="_subject" value="Newsletter signup"><input type="email" name="email" placeholder="Your email" aria-label="Your email" required><button class="btn">Subscribe</button></form>
   </div></section>
-  <footer><div class="wrap">
+  <footer class="ftr"><div class="wrap">
     <div class="cols">
-      <div><a class="brand" href="index.html">The Hip Hop <i>Post</i></a><p style="max-width:340px;margin-top:14px">New hip-hop and R&B, the biggest drops, and the independent artists who deserve the same spotlight. Official videos only.</p></div>
-      <div><h5>Sections</h5>${NAV.slice(1,12).map(([h,t])=>`<a href="${h}">${esc(t)}</a>`).join("")}</div>
-      <div><h5>Artists</h5><a href="submit.html">Submit Music</a><a href="free-promo/">Get Featured Free</a><a href="artists/">Artist Directory</a><a href="vote/">Vote: THP Top 10</a><a href="discover/">Discover</a><a href="advertise.html">Get Featured</a><a href="advertise.html#ads">Advertise</a></div>
-      <div><h5>The Post</h5><a href="about.html">About</a><a href="show.html">The Paradigm Shift</a><a href="shop.html">Shop</a><a href="about.html#contact">Contact</a><a href="search.html">Search</a><a href="chart/">The Post 25</a><a href="releases/">Release Friday</a><a href="feed.xml">RSS</a><a href="${YT_CHANNEL}" target="_blank" rel="noopener">YouTube</a></div>
+      <div><a class="brand" href="index.html">The Hip Hop<i>Post</i></a><p class="about">New hip-hop and R&amp;B, the biggest drops, and the independent artists who deserve the same spotlight. Official videos only.</p><div class="social"><a class="btn line" href="${YT_CHANNEL}" target="_blank" rel="noopener" style="color:#fff;border-color:#444">YouTube</a><a class="btn" href="submit.html">Submit Music</a></div></div>
+      <div><h2>Sections</h2>${NAV.slice(1,12).map(([h,t])=>`<a href="${h}">${esc(t)}</a>`).join("")}</div>
+      <div><h2>Artists</h2><a href="submit.html">Submit Music</a><a href="free-promo/">Get Featured Free</a><a href="artists/">Artist Directory</a><a href="vote/">Vote: THP Top 10</a><a href="discover/">Discover</a><a href="advertise.html">Get Featured</a><a href="advertise.html#ads">Advertise</a></div>
+      <div><h2>The Post</h2><a href="about.html">About</a><a href="show.html">The Paradigm Shift</a><a href="shop.html">Shop</a><a href="gear.html">Gear</a><a href="about.html#contact">Contact</a><a href="search.html">Search</a><a href="chart/">The Post 25</a><a href="releases/">Release Friday</a><a href="feed.xml">RSS</a></div>
     </div>
     <div class="legal"><span>© ${new Date().getFullYear()} The Hip Hop Post. All rights reserved.</span><span>All videos are embedded from their official sources. Paid features are labeled "Promoted."</span><span class="legal-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></span></div>
   </div></footer>
@@ -139,3 +153,28 @@ function renderChrome(active){
   const onScroll = () => tt.classList.toggle("show", scrollY > 1200);
   addEventListener("scroll", onScroll, {passive:true}); onScroll();
 }
+// Card family, shared by every page: standard card, list row with thumb, numbered row (trendLI below).
+const postCard = (p, h="h3") => `<a class="card" href="${url(p)}">${thumbHTML(p)}<span class="kick">${esc(p.cat)}</span>${promo(p)}<${h}>${esc(p.head)}</${h}><span class="meta">${esc(p.date)}</span></a>`;
+const storyCard = (a, h="h3", dek=true) => `<a class="card" href="${surl(a)}">${coverHTML(a)}<span class="type ${typeClass(a)}">${esc(a.type)}</span><${h}>${esc(a.head)}</${h}>${scoreBadge(a)}${dek?`<p>${esc(a.dek)}</p>`:""}<span class="meta">${esc(a.date)}${a.read?` · ${esc(a.read)} read`:""}</span></a>`;
+const rowItem = p => `<li class="row-item"><a href="${url(p)}"><img src="${thumb(p.yt,"mqdefault")}" alt="" width="112" height="63" loading="lazy"><span><span class="kick">${esc(p.cat)}</span><b>${esc(p.head)}</b><span class="meta">${esc(p.date)}</span></span></a></li>`;
+// ---- Round 7 helpers: chart-ordered trending, carousels, share bar, related stories, get-featured box ----
+let _chartP;
+// The Post 25 order from chart.json, mapped to posts. Falls back to posts flagged trending, then newest.
+const chartPosts = () => _chartP || (_chartP = fetch("chart.json").then(r=>r.ok?r.json():null).catch(()=>null).then(c=>{
+  const rows = ((c&&c.entries)||[]).map(e=>({p:(typeof POSTS!=="undefined"?POSTS:[]).find(p=>p.id===e.id),last:e.last})).filter(r=>r.p);
+  if (rows.length) return rows;
+  const ps = typeof POSTS!=="undefined" ? POSTS : [];
+  return [...new Set(ps.filter(p=>p.trending).concat(ps))].slice(0,25).map(p=>({p,last:null}));
+}));
+const moveBadge = (last, rank) => last==null ? '<span class="mv new">New</span>' : last>rank ? `<span class="mv up">▲ ${last-rank}</span>` : last<rank ? `<span class="mv dn">▼ ${rank-last}</span>` : '<span class="mv eq">=</span>';
+const trendLI = (r, i, mv) => `<li><a href="${url(r.p)}"><span class="tn">${i+1}</span><img src="${thumb(r.p.yt,"mqdefault")}" alt="" width="88" height="50" loading="lazy"><span><b>${esc(r.p.artist)}</b><i>“${esc(r.p.title)}”</i>${mv?moveBadge(r.last,i+1):""}</span></a></li>`;
+function fillTrending(el, n, mv){ if(!el) return; chartPosts().then(rows=>{ el.innerHTML = rows.slice(0,n).map((r,i)=>trendLI(r,i,mv)).join(""); }); }
+const carouselHTML = (label, html) => `<div class="carousel"><button type="button" class="cz prev" aria-label="Scroll ${esc(label)} back">‹</button><div class="track" role="region" aria-label="${esc(label)}" tabindex="0">${html}</div><button type="button" class="cz next" aria-label="Scroll ${esc(label)} forward">›</button></div>`;
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".cz"); if(!b) return; const t = b.parentElement.querySelector(".track"); t.scrollBy({left:(b.classList.contains("next")?1:-1)*t.clientWidth*.85, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
+const shareBar = title => { const u = encodeURIComponent(location.href), t = encodeURIComponent(title); return `<div class="share"><a class="btn line" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${t}&url=${u}">Share on X</a><a class="btn line" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a><button type="button" class="btn line copy-link">Copy link</button></div>`; };
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".copy-link"); if(!b) return; const done = ok => { b.textContent = ok ? "Link copied" : "Copy failed"; setTimeout(()=>{ b.textContent = "Copy link"; }, 2000); };
+  if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(()=>done(true), ()=>done(false)); else done(false); });
+const relCard = x => `<a class="card" href="${url(x)}">${x.cat ? thumbHTML(x) : coverHTML(x)}<span class="kick">${esc(x.cat||x.type)}</span><h3>${esc(x.head)}</h3><span class="meta">${esc(x.date)}</span></a>`;
+const relatedHTML = items => items.length ? `<section class="related" aria-labelledby="relh"><div class="sec-h"><h2 id="relh">Related Stories</h2></div><div class="grid3 vgrid">${items.map(relCard).join("")}</div></section>` : "";
+const featureBox = () => `<aside class="feat-cta" aria-labelledby="fch"><div><h2 id="fch">Get Featured on The Post</h2><p>Independent rap and R&amp;B artists: send us your official video.</p></div><div class="share"><a class="btn" href="submit.html">Submit Music</a><a class="btn alt" href="free-promo/">Free Promo Guide</a></div></aside>`;
+const trendRailHTML = () => `<section class="fr-trend" aria-labelledby="trh"><h2 class="bar red" id="trh">Trending Now</h2><ol class="tlist" id="rail-trend"></ol></section>`;
