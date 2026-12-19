@@ -13,21 +13,21 @@
 <script type="application/ld+json" id="ld" data-static>{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://thehiphoppost.com/v/retro-scarface-the-diary/#article", "headline": "Retro Review: Scarface's \"The Diary\" Is Hip-Hop's Darkest Classic", "description": "In 1994, Houston's Scarface made an album about death, guilt and the streets that still sounds like no one else.", "image": ["https://i.ytimg.com/vi/cGwUE0V9Gqw/maxresdefault.jpg"], "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "The Hip Hop Post Staff", "url": "https://thehiphoppost.com/writer/the-hip-hop-post-staff/"}, "publisher": {"@type": "NewsMediaOrganization", "name": "The Hip Hop Post", "url": "https://thehiphoppost.com/", "logo": {"@type": "ImageObject", "url": "https://thehiphoppost.com/img/logo.png", "width": 600, "height": 60}, "sameAs": ["https://www.youtube.com/@TheHipHopPost"]}, "mainEntityOfPage": "https://thehiphoppost.com/v/retro-scarface-the-diary/", "articleSection": "Retro Review", "video": {"@id": "https://thehiphoppost.com/v/retro-scarface-the-diary/#video"}}, {"@type": "Review", "name": "Retro Review: Scarface's \"The Diary\" Is Hip-Hop's Darkest Classic", "author": {"@type": "Organization", "name": "The Hip Hop Post Staff", "url": "https://thehiphoppost.com/writer/the-hip-hop-post-staff/"}, "publisher": {"@type": "NewsMediaOrganization", "name": "The Hip Hop Post", "url": "https://thehiphoppost.com/", "logo": {"@type": "ImageObject", "url": "https://thehiphoppost.com/img/logo.png", "width": 600, "height": 60}, "sameAs": ["https://www.youtube.com/@TheHipHopPost"]}, "url": "https://thehiphoppost.com/v/retro-scarface-the-diary/", "datePublished": "2026-12-15", "reviewRating": {"@type": "Rating", "ratingValue": "9", "bestRating": "10", "worstRating": "0"}, "itemReviewed": {"@type": "MusicAlbum", "name": "Retro Review: Scarface's \"The Diary\" Is Hip-Hop's Darkest Classic"}}, {"@type": "VideoObject", "@id": "https://thehiphoppost.com/v/retro-scarface-the-diary/#video", "name": "Retro Review: Scarface's \"The Diary\" Is Hip-Hop's Darkest Classic", "description": "In 1994, Houston's Scarface made an album about death, guilt and the streets that still sounds like no one else.", "thumbnailUrl": ["https://i.ytimg.com/vi/cGwUE0V9Gqw/maxresdefault.jpg", "https://i.ytimg.com/vi/cGwUE0V9Gqw/hqdefault.jpg"], "uploadDate": "2022-06-09T03:07:19-07:00", "contentUrl": "https://www.youtube.com/watch?v=cGwUE0V9Gqw", "embedUrl": "https://www.youtube-nocookie.com/embed/cGwUE0V9Gqw", "duration": "PT4M0S"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thehiphoppost.com/"}, {"@type": "ListItem", "position": 2, "name": "Retro", "item": "https://thehiphoppost.com/category.html?c=Retro"}, {"@type": "ListItem", "position": 3, "name": "Retro Review: Scarface's \"The Diary\" Is Hip-Hop's Darkest Classic", "item": "https://thehiphoppost.com/v/retro-scarface-the-diary/"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hhp.css?v=20">
+<link rel="stylesheet" href="hhp.css?v=21">
 </head>
 <body>
 <div id="chrome-top"></div>
 <main class="wrap article" id="story"><article><span class="type">Retro Review</span><h1>Retro Review: Scarface&#x27;s &quot;The Diary&quot; Is Hip-Hop&#x27;s Darkest Classic</h1><p class="dek">In 1994, Houston&#x27;s Scarface made an album about death, guilt and the streets that still sounds like no one else.</p><div class="byline"><span class="meta">By The Hip Hop Post Staff · Dec 15, 2026 · 4 min read</span></div><div class="body-copy"><p>When people list the greatest rappers ever, Scarface&#x27;s name comes up for one reason: nobody tells the truth about the dark side quite like him. &quot;The Diary,&quot; released in 1994 on Houston&#x27;s Rap-A-Lot Records, is the best proof.</p></div></article></main>
 <div id="chrome-bottom"></div>
 <script>window.PAGE_ID="retro-scarface-the-diary";</script>
-<script src="posts.js?v=12"></script><script src="articles.js?v=12"></script><script src="site.js?v=17"></script>
+<script src="posts.js?v=13"></script><script src="articles.js?v=13"></script><script src="gear.js?v=10"></script><script src="site.js?v=18"></script>
 <script>
 const id = window.PAGE_ID || new URLSearchParams(location.search).get("id");
 const ALIAS = {"retro-ridin-dirty-ugk":"retro-ugk-ridin-dirty"};
 const a = ARTICLES.find(x=>x.id===(ALIAS[id]||id)) || ARTICLES[0];
 // Old ?id= links move to the clean /v/<id>/ page.
 if (!window.PAGE_ID && id) location.replace(surl(a));
-renderChrome(isCP(a)?"Crime & Politics":a.type.startsWith("Retro")?"Retro":/Review/.test(a.type)?"Reviews":"Features");
+renderChrome(artSection(a));
 const img = a.yt && !isCP(a) ? thumb(a.yt,"hqdefault") : undefined, path = surl(a);
 const ld = {"@context":"https://schema.org","@type":isCP(a)?"OpinionNewsArticle":"Article","headline":a.head,"description":a.dek,...(img?{"image":[img]}:{}),"datePublished":isoDate(a.date),"author":{"@type":"Organization","name":byName(a)},"publisher":PUBLISHER,"mainEntityOfPage":SITE+"/"+path};
 if (a.score) { const m = a.head.match(/Retro Review:\s*(.+?),\s*(.+?)\s*\((\d{4})\)/); ld["@type"]="Review"; ld.name=a.head; ld.reviewRating={"@type":"Rating","ratingValue":String(a.score),"bestRating":"10","worstRating":"0"}; ld.itemReviewed={"@type":"MusicAlbum","name":m?m[2]:a.head,...(m?{"byArtist":{"@type":"MusicGroup","name":m[1]}}:{})}; }
@@ -37,19 +37,21 @@ const share = encodeURIComponent(location.href), txt = encodeURIComponent(a.head
 const more = ARTICLES.filter(x=>x.id!==a.id && x.type===a.type).concat(ARTICLES.filter(x=>x.id!==a.id && x.type!==a.type)).slice(0,6);
 document.getElementById("story").innerHTML = `
 <article>
-  <span class="type ${typeClass(a)}">${esc(a.type)}</span>${isCP(a)?'<span class="type op">Editorial · Opinion</span>':""}
+  <span class="type ${typeClass(a)}">${esc(a.type)}</span>${a.type==="Gossip"?'<span class="rumor">Unconfirmed</span>':""}${isCP(a)?'<span class="type op">Editorial · Opinion</span>':""}
   <h1>${esc(a.head)}</h1>
   <p class="dek">${esc(a.dek)}</p>${a.score?`<div>${scoreBadge(a,true)}</div>${a.verdict?`<p class="verdict"><b>Why ${esc(a.score)}:</b> ${esc(a.verdict)}</p>`:""}<p class="score-key">The Post Score runs 0 to 10. 10 Certified Classic · 8+ Essential · 6+ Solid · 4+ Mixed · under 4 Skip.</p>`:""}
   <div class="byline"><span class="meta meta-line"><span class="tag">${esc(a.type)}</span> By ${byLink(a)} · <time datetime="${esc(isoDate(a.date))}">${esc(a.date)}</time> · ${esc(a.read)} read</span>
     ${shareBar(a.head)}</div>
   ${img ? `${playerHTML(a.yt, a.head)}` : `<div class="tcover big" role="img" aria-label="${esc(a.head)}"><span>${esc(a.art||a.type)}</span><small>${esc(a.type)}</small></div>`}
-  <div class="body-copy">${a.body.map(para).join("")}${a.sources?`<div class="sources"><h2>Sources</h2><p class="meta">Every factual claim above is numbered to the reporting it comes from. Sections marked Opinion are the view of The Hip Hop Post.</p><ol>${a.sources.map(([t,u],i)=>`<li id="src-${i+1}"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ol></div>`:""}</div>
+  <div class="body-copy">${a.body.map((t,i)=>para(t)+(i===2&&a.body.length>3?musicPromoHTML():"")).join("")}${a.body.length<=3?musicPromoHTML():""}${a.sources?`<div class="sources"><h2>Sources</h2><p class="meta">Every factual claim above is numbered to the reporting it comes from. Sections marked Opinion are the view of The Hip Hop Post.</p><ol>${a.sources.map(([t,u],i)=>`<li id="src-${i+1}"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ol></div>`:""}</div>
+  ${gearStripHTML(a.id)}
   ${featureBox()}
   ${relatedHTML(more)}
 </article>
 <aside class="rail">
   <a class="ad mpu" href="advertise.html#ads"><div><strong>Advertise on The Post</strong><small>Book this spot →</small></div></a>
   ${trendRailHTML()}
+  ${gearWeekHTML()}
 </aside>`;
 fillTrending(document.getElementById("rail-trend"), 8);
 </script>

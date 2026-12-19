@@ -9,14 +9,14 @@
 <link rel="alternate" type="application/rss+xml" title="The Hip Hop Post" href="https://thehiphoppost.com/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hhp.css?v=20">
+<link rel="stylesheet" href="hhp.css?v=21">
 </head>
 <body>
 <div id="chrome-top"></div>
 <main class="wrap article" id="article"></main>
 <div id="chrome-bottom"></div>
-<script src="posts.js?v=12"></script><script src="articles.js?v=12"></script>
-<script src="site.js?v=17"></script>
+<script src="posts.js?v=13"></script><script src="articles.js?v=13"></script><script src="gear.js?v=10"></script>
+<script src="site.js?v=18"></script>
 <script>
 const id = window.PAGE_ID || new URLSearchParams(location.search).get("id");
 const p = POSTS.find(x=>x.id===id) || POSTS[0];
@@ -37,14 +37,19 @@ document.getElementById("article").innerHTML = `
     ${playerHTML(p.yt, `${p.artist}: ${p.title}`)}
     <div class="body-copy">
       ${p.cat==="Beef" ? `<p>The full video is embedded above from the original channel. The Hip Hop Post reports what was said; the views in the video belong to the people in it.</p>` : `<p><strong>${esc(p.artist)}</strong> posted <em>“${esc(p.title)}”</em> on ${esc(p.date)} to the artist's official YouTube channel.${p.from?` ${esc(p.from)}`:""}</p>${p.credits?`<p class="credits"><span class="meta">Credits</span> ${esc(p.credits)}</p>`:""}`}
-      <p><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${esc(p.yt)}">Watch on YouTube</a></p>
+      ${(p.body||[]).map((t,i)=>`<p>${esc(t).replace(/ ?\[(\d+)\]/g,(m,n)=>`<sup><a href="#src-${n}" aria-label="Source ${n}">${n}</a></sup>`)}</p>`+(i===1?musicPromoHTML():"")).join("")}
+      ${(p.body||[]).length<2?musicPromoHTML():""}
+      <p>${pill(`https://www.youtube.com/watch?v=${esc(p.yt)}`,"Watch on YouTube","",' target="_blank" rel="noopener"')}</p>
+      ${p.sources?`<div class="sources"><h2>Sources</h2><ol>${p.sources.map(([t,u],i)=>`<li id="src-${i+1}"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ol></div>`:""}
     </div>
+    ${gearStripHTML(p.id)}
     ${featureBox()}
     ${relatedHTML(related.slice(0,6))}
   </article>
   <aside class="rail">
     <a class="ad mpu" href="advertise.html#ads"><div><strong>Advertise on The Post</strong><small>Book this spot →</small></div></a>
     ${trendRailHTML()}
+    ${gearWeekHTML()}
   </aside>`;
 fillTrending(document.getElementById("rail-trend"), 8);
 </script>

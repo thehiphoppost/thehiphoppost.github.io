@@ -42,6 +42,14 @@
    }
   },
   {
+   "name": "Babyfxce E",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
    "name": "BabyTron",
    "city": "",
    "independent": false,
@@ -146,6 +154,14 @@
    }
   },
   {
+   "name": "DESTIN CONRAD",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
    "name": "DJ Premier",
    "city": "",
    "independent": false,
@@ -154,6 +170,14 @@
    "links": {
     "youtube": "https://www.youtube.com/@DJPremier"
    }
+  },
+  {
+   "name": "ElCamino",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
   },
   {
    "name": "Evidence",
@@ -280,6 +304,14 @@
    "links": {
     "youtube": "https://www.youtube.com/@JayBayAnimal"
    }
+  },
+  {
+   "name": "Jeezy",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
   },
   {
    "name": "Johnny Slime",
@@ -641,6 +673,14 @@
    }
   },
   {
+   "name": "Stalk Ashley",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
    "name": "Step4Mine",
    "city": "",
    "independent": true,
@@ -669,6 +709,14 @@
    "links": {
     "youtube": "https://www.youtube.com/@TAJI-001"
    }
+  },
+  {
+   "name": "Tee Grizzley",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
   },
   {
    "name": "The Alchemist",

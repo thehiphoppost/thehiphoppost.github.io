@@ -13,15 +13,15 @@
 <script type="application/ld+json" id="ld" data-static>{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "@id": "https://thehiphoppost.com/v/lil-keke-cant-stop-swangin/#article", "headline": "Lil' Keke Keeps Houston Swangin With New Video", "description": "Screwed Up Click veteran Lil' Keke taps Quiet Money Dot and Ronnetta Spencer for “Can't Stop Swangin,” a slab-heavy H-Town video.", "image": ["https://i.ytimg.com/vi/rCwH6Ix83ik/maxresdefault.jpg"], "datePublished": "2026-12-11T18:30:24-06:00", "dateModified": "2026-12-11T18:30:24-06:00", "author": {"@type": "Organization", "name": "The Hip Hop Post Staff", "url": "https://thehiphoppost.com/writer/the-hip-hop-post-staff/"}, "publisher": {"@type": "NewsMediaOrganization", "name": "The Hip Hop Post", "url": "https://thehiphoppost.com/", "logo": {"@type": "ImageObject", "url": "https://thehiphoppost.com/img/logo.png", "width": 600, "height": 60}, "sameAs": ["https://www.youtube.com/@TheHipHopPost"]}, "mainEntityOfPage": "https://thehiphoppost.com/v/lil-keke-cant-stop-swangin/", "articleSection": "H-Town", "video": {"@id": "https://thehiphoppost.com/v/lil-keke-cant-stop-swangin/#video"}, "about": [{"@type": "Person", "name": "Lil' Keke", "url": "https://thehiphoppost.com/artist/lil-keke/"}]}, {"@type": "VideoObject", "@id": "https://thehiphoppost.com/v/lil-keke-cant-stop-swangin/#video", "name": "Lil' Keke: Can't Stop Swangin", "description": "Screwed Up Click veteran Lil' Keke taps Quiet Money Dot and Ronnetta Spencer for “Can't Stop Swangin,” a slab-heavy H-Town video.", "thumbnailUrl": ["https://i.ytimg.com/vi/rCwH6Ix83ik/maxresdefault.jpg", "https://i.ytimg.com/vi/rCwH6Ix83ik/hqdefault.jpg"], "uploadDate": "2026-12-11T18:30:24-06:00", "contentUrl": "https://www.youtube.com/watch?v=rCwH6Ix83ik", "embedUrl": "https://www.youtube-nocookie.com/embed/rCwH6Ix83ik", "duration": "PT4M55S"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thehiphoppost.com/"}, {"@type": "ListItem", "position": 2, "name": "H-Town", "item": "https://thehiphoppost.com/category.html?c=H-Town"}, {"@type": "ListItem", "position": 3, "name": "Lil' Keke Keeps Houston Swangin With New Video", "item": "https://thehiphoppost.com/v/lil-keke-cant-stop-swangin/"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hhp.css?v=20">
+<link rel="stylesheet" href="hhp.css?v=21">
 </head>
 <body>
 <div id="chrome-top"></div>
 <main class="wrap article" id="article"><article><span class="type">H-Town</span><h1>Lil&#x27; Keke Keeps Houston Swangin With New Video</h1><p class="dek">Screwed Up Click veteran Lil&#x27; Keke taps Quiet Money Dot and Ronnetta Spencer for “Can&#x27;t Stop Swangin,” a slab-heavy H-Town video.</p><div class="byline"><span class="meta">By The Hip Hop Post Staff · <time datetime="2026-12-11T18:30:24-06:00">Dec 11, 2026 · 6:30 PM CT</time></span></div><div class="player yt-lite"><img src="https://i.ytimg.com/vi/rCwH6Ix83ik/hqdefault.jpg" alt="Lil&#x27; Keke: Can&#x27;t Stop Swangin" width="480" height="360"></div><div class="body-copy"><p><strong>Lil&#x27; Keke</strong> posted <em>“Can&#x27;t Stop Swangin”</em> to the artist's official YouTube channel.</p><p><a class="btn" href="https://www.youtube.com/watch?v=rCwH6Ix83ik">Watch on YouTube</a></p></div></article></main>
 <div id="chrome-bottom"></div>
 <script>window.PAGE_ID="lil-keke-cant-stop-swangin";</script>
-<script src="posts.js?v=12"></script><script src="articles.js?v=12"></script>
-<script src="site.js?v=17"></script>
+<script src="posts.js?v=13"></script><script src="articles.js?v=13"></script><script src="gear.js?v=10"></script>
+<script src="site.js?v=18"></script>
 <script>
 const id = window.PAGE_ID || new URLSearchParams(location.search).get("id");
 const p = POSTS.find(x=>x.id===id) || POSTS[0];
@@ -42,14 +42,19 @@ document.getElementById("article").innerHTML = `
     ${playerHTML(p.yt, `${p.artist}: ${p.title}`)}
     <div class="body-copy">
       ${p.cat==="Beef" ? `<p>The full video is embedded above from the original channel. The Hip Hop Post reports what was said; the views in the video belong to the people in it.</p>` : `<p><strong>${esc(p.artist)}</strong> posted <em>“${esc(p.title)}”</em> on ${esc(p.date)} to the artist's official YouTube channel.${p.from?` ${esc(p.from)}`:""}</p>${p.credits?`<p class="credits"><span class="meta">Credits</span> ${esc(p.credits)}</p>`:""}`}
-      <p><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${esc(p.yt)}">Watch on YouTube</a></p>
+      ${(p.body||[]).map((t,i)=>`<p>${esc(t).replace(/ ?\[(\d+)\]/g,(m,n)=>`<sup><a href="#src-${n}" aria-label="Source ${n}">${n}</a></sup>`)}</p>`+(i===1?musicPromoHTML():"")).join("")}
+      ${(p.body||[]).length<2?musicPromoHTML():""}
+      <p>${pill(`https://www.youtube.com/watch?v=${esc(p.yt)}`,"Watch on YouTube","",' target="_blank" rel="noopener"')}</p>
+      ${p.sources?`<div class="sources"><h2>Sources</h2><ol>${p.sources.map(([t,u],i)=>`<li id="src-${i+1}"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ol></div>`:""}
     </div>
+    ${gearStripHTML(p.id)}
     ${featureBox()}
     ${relatedHTML(related.slice(0,6))}
   </article>
   <aside class="rail">
     <a class="ad mpu" href="advertise.html#ads"><div><strong>Advertise on The Post</strong><small>Book this spot →</small></div></a>
     ${trendRailHTML()}
+    ${gearWeekHTML()}
   </aside>`;
 fillTrending(document.getElementById("rail-trend"), 8);
 </script>

@@ -85,13 +85,13 @@ const typeClass = a => isCP(a) ? "cp" : a.type.startsWith("Retro") ? "retro" : "
 const hype = p => p.kicker ? `<span class="hype">${esc(p.kicker)}</span>` : "";
 const kick = p => `<span class="kick${p.cat==="Indie Spotlight"?" gold":""}">${esc(p.cat)}</span>${promo(p)}`;
 
-const NAV = [["index.html","Home"],["category.html?c=New%20Heat","New Heat"],["category.html?c=R%26B","R&B"],["discover/","Discover"],["category.html?c=NY","NY"],["category.html?c=West%20Coast","West Coast"],["category.html?c=Midwest","Midwest"],["category.html?c=South","South"],["category.html?c=H-Town","H-Town"],["category.html?c=Indie%20Spotlight","Indie Spotlight"],["category.html?c=Latino","Latino"],["category.html?c=Global","Global"],["category.html?c=Beef","Beef"],["category.html?c=Uncensored","Uncensored"],["category.html?c=Features","Features"],["category.html?c=Reviews","Reviews"],["category.html?c=Retro","Retro"],["category.html?c=Crime%20%26%20Politics","Crime & Politics"],["show.html","The Paradigm Shift"],["chart/","Charts"],["shop.html","Shop"],["gear.html","Gear"],["advertise.html","Advertise"]];
-// Main row: Home, New Heat, R&B, News, Reviews, Regions (dropdown), The Paradigm Shift, Charts, Shop.
-const MAINNAV = [["index.html","Home"],["category.html?c=New%20Heat","New Heat"],["category.html?c=R%26B","R&B"],["category.html?c=Features","News"],["category.html?c=Reviews","Reviews"],["REGIONS","Regions"],["show.html","The Paradigm Shift"],["chart/","Charts"],["shop.html","Shop"]];
+const NAV = [["index.html","Home"],["category.html?c=New%20Heat","New Heat"],["category.html?c=R%26B","R&B"],["discover/","Discover"],["category.html?c=NY","NY"],["category.html?c=West%20Coast","West Coast"],["category.html?c=Midwest","Midwest"],["category.html?c=South","South"],["category.html?c=H-Town","H-Town"],["category.html?c=Indie%20Spotlight","Indie Spotlight"],["category.html?c=Latino","Latino"],["category.html?c=Global","Global"],["category.html?c=Beef","Beef"],["category.html?c=Uncensored","Uncensored"],["category.html?c=News","News"],["category.html?c=Gossip","Gossip"],["category.html?c=Interviews","Interviews"],["category.html?c=Style","Style"],["category.html?c=Features","Features"],["category.html?c=Reviews","Reviews"],["category.html?c=Retro","Retro"],["category.html?c=Crime%20%26%20Politics","Crime & Politics"],["show.html","The Paradigm Shift"],["chart/","Charts"],["shop.html","Shop"],["gear.html","Gear"],["advertise.html","Advertise"]];
+// Main row: Home, News, Gossip, New Music, R&B, Interviews, Style, Reviews, Regions (dropdown), The Paradigm Shift, Charts, Shop.
+const MAINNAV = [["category.html?c=News","News"],["category.html?c=Gossip","Gossip"],["category.html?c=New%20Heat","New Music"],["category.html?c=R%26B","R&B"],["category.html?c=Interviews","Interviews"],["category.html?c=Style","Style"],["category.html?c=Reviews","Reviews"],["REGIONS","Regions"],["show.html","The Show"],["chart/","Charts"]];
 const SUB = ["NY","West Coast","South","Midwest","H-Town","Latino","Global","Indie Spotlight","Beef","Uncensored"];
-const MORE = ["Discover","Crime & Politics","Retro","Gear","Advertise"];
+const MORE = ["Home","Shop","Features","Discover","Crime & Politics","Retro","Gear","Advertise"];
 // Which main item lights up for a section that is not on the main row.
-const NAV_ALIAS = {"Features":"News","Crime & Politics":"News","Retro":"Reviews","Discover":"New Heat","Gear":"Shop"};
+const NAV_ALIAS = {"The Paradigm Shift":"The Show","New Heat":"New Music","Features":"News","Crime & Politics":"News","Retro":"Reviews","Discover":"New Heat","Gear":"Shop"};
 const HAS_EXPLICIT = (typeof POSTS!=="undefined" && POSTS.some(p=>p.explicit)) || (typeof ARTICLES!=="undefined" && ARTICLES.some(a=>a.explicit));
 const ICON_SEARCH = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zm5.4-2.1L21 21"/></svg>';
 function renderChrome(active){
@@ -178,3 +178,25 @@ const relCard = x => `<a class="card" href="${url(x)}">${x.cat ? thumbHTML(x) : 
 const relatedHTML = items => items.length ? `<section class="related" aria-labelledby="relh"><div class="sec-h"><h2 id="relh">Related Stories</h2></div><div class="grid3 vgrid">${items.map(relCard).join("")}</div></section>` : "";
 const featureBox = () => `<aside class="feat-cta" aria-labelledby="fch"><div><h2 id="fch">Get Featured on The Post</h2><p>Independent rap and R&amp;B artists: send us your official video.</p></div><div class="share"><a class="btn" href="submit.html">Submit Music</a><a class="btn alt" href="free-promo/">Free Promo Guide</a></div></aside>`;
 const trendRailHTML = () => `<section class="fr-trend" aria-labelledby="trh"><h2 class="bar red" id="trh">Trending Now</h2><ol class="tlist" id="rail-trend"></ol></section>`;
+
+// ---- Round 8: story sections, signature buttons, shop placements ----
+// Written-story sections: category name -> article type.
+const ART_CATS = {"News":"News","Gossip":"Gossip","Interviews":"Interview","Style":"Style"};
+const artSection = a => ({"News":"News","Gossip":"Gossip","Interview":"Interviews","Style":"Style"})[a.type] || (isCP(a)?"Crime & Politics":a.type.startsWith("Retro")?"Retro":/Review/.test(a.type)?"Reviews":"Features");
+const pill = (href, label, cls="", ext="") => `<a class="pill${cls?" "+cls:""}" href="${href}"${ext}>${esc(label)} <span aria-hidden="true">→</span></a>`;
+// Gear and shop picks. Only real products from gear.js and the shop doors; no prices, no invented items.
+const SHOP_ITEMS = [{kind:"The Shop · Menswear",name:"SHIFT, Winter 2026",img:"img/shop-shift.webp",link:"shop.html"},{kind:"The Shop · Womenswear",name:"PARADIGM, Winter 2026",img:"img/shop-paradigm.webp",link:"shop.html"}];
+const gearAll = () => (typeof GEAR!=="undefined" ? GEAR.flat() : []).filter(g=>g.link);
+const gearWeek = () => { const w = Math.floor((Date.now()-Date.UTC(2026,0,5))/6048e5), all = gearAll(); return all.length ? all[((w%all.length)+all.length)%all.length] : null; };
+const COMMISSION = '<p class="earn">We may earn a commission from some links.</p>';
+const shopItem = (g, own) => `<a class="buy-item" href="${esc(g.link)}"${own?"":' target="_blank" rel="sponsored noopener"'}><span class="buy-ph">${g.img?`<img src="${esc(g.img)}" alt="" width="160" height="160" loading="lazy">`:`<span>${esc(g.kind)}</span>`}</span><span class="buy-t"><small>${esc(g.kind)}</small><b>${esc(g.name)}</b><span class="pill sm">${own?"Shop":"Check price"} <span aria-hidden="true">→</span></span></span></a>`;
+function gearStripHTML(seed){
+  const all = gearAll(); if(!all.length) return "";
+  let h = 0; for (const c of String(seed||"")) h = (h*31 + c.charCodeAt(0)) >>> 0;
+  const picks = [0,1].map(i=>all[(h+i*3)%all.length]).filter((g,i,a)=>a.indexOf(g)===i);
+  const shop = SHOP_ITEMS[h%SHOP_ITEMS.length];
+  // Hook for a future "Courses" item: add {kind:"Course", name, img, link} here once a real course exists.
+  return `<aside class="buy-strip" aria-labelledby="gu-${h}"><div class="buy-h"><h2 id="gu-${h}">Gear Up</h2><a href="gear.html">All gear →</a></div><div class="buy-row">${picks.map(g=>shopItem(g,false)).join("")}${shopItem(shop,true)}</div>${COMMISSION}</aside>`;
+}
+function gearWeekHTML(){ const g = gearWeek(); if(!g) return ""; return `<section class="gotw" aria-labelledby="gotwh"><h2 class="bar" id="gotwh">Gear of the Week</h2>${shopItem(g,false)}<p class="gotw-blurb">${esc(g.blurb)}</p>${COMMISSION}</section>`; }
+const musicPromoHTML = () => `<aside class="music-promo"><div><small>For artists</small><b>Get your music on The Post</b><span>Guaranteed features, premieres and Paradigm Shift spots.</span></div>${pill("advertise.html","See options")}</aside>`;
