@@ -12,7 +12,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://thehiphoppost.com/#org","name":"The Hip Hop Post","url":"https://thehiphoppost.com/","logo":{"@type":"ImageObject","url":"https://thehiphoppost.com/img/logo.png","width":600,"height":60},"description":"Rap, hip-hop and R&B videos, reviews, editorials and culture, plus the weekly show The Paradigm Shift.","sameAs":["https://www.youtube.com/@TheHipHopPost"]},{"@type":"WebSite","@id":"https://thehiphoppost.com/#website","name":"The Hip Hop Post","url":"https://thehiphoppost.com/","publisher":{"@id":"https://thehiphoppost.com/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://thehiphoppost.com/search.html?q={q}"},"query-input":"required name=q"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hhp.css?v=25">
+<link rel="stylesheet" href="hhp.css?v=26">
 </head>
 <body>
 <div id="chrome-top"></div>
@@ -41,6 +41,7 @@
     <div class="home-main">
       <section class="week-box" aria-labelledby="wkh"><h2 id="wkh">Week Ending Dec 19, 2026</h2><span class="meta">The stories that ran the week, in one place.</span><ol id="week"></ol></section>
 
+      <section aria-labelledby="rrh"><div class="sec-h red"><h2 id="rrh">Release Radar: This Week</h2><a class="pill" href="releases/">Full Release Radar <span aria-hidden="true">→</span></a></div><ul class="rr-row" id="rr-week"></ul></section>
       <section aria-labelledby="lnh"><div class="sec-h red"><h2 id="lnh">Latest News</h2><a class="pill" href="category.html?c=News">See all <span aria-hidden="true">→</span></a></div><div class="story-grid" id="news"></div></section>
 
       <section aria-labelledby="gsh"><div class="sec-h red"><h2 id="gsh">Gossip &amp; Rumors</h2><a class="pill" href="category.html?c=Gossip">See all <span aria-hidden="true">→</span></a></div>
@@ -115,10 +116,10 @@
 <div class="wrap">
   <div class="strip sec">
     <section id="shop" aria-labelledby="shh">
-      <div class="sec-h"><h2 id="shh">The Shop</h2><a href="shop.html">Shop all →</a></div>
-      <div class="doors">
-        <a href="shop.html"><img src="img/shop-shift.webp" alt="SHIFT menswear" width="640" height="640" loading="lazy"><div class="t"><small>Menswear · Winter 2026</small><b>SHIFT</b></div></a>
-        <a href="shop.html"><img src="img/shop-paradigm.webp" alt="PARADIGM womenswear" width="434" height="640" loading="lazy"><div class="t"><small>Womenswear · Winter 2026</small><b>PARADIGM</b></div></a>
+      <div class="sec-h"><h2 id="shh">Shop The Post</h2><a href="shop.html">Shop all →</a></div>
+      <div class="stp-row">
+        <a class="stp-card" href="shop.html"><span class="stp-img"><img src="img/shop-shift.webp" alt="SHIFT menswear: red croc strap high-top" width="640" height="640" loading="lazy"></span><small>Menswear · Winter 2026</small><b>SHIFT</b><span class="pill sm">Shop <span aria-hidden="true">→</span></span></a>
+        <a class="stp-card" href="shop.html"><span class="stp-img"><img src="img/shop-paradigm.webp" alt="PARADIGM womenswear: gold sequin train gown" width="434" height="640" loading="lazy"></span><small>Womenswear · Winter 2026</small><b>PARADIGM</b><span class="pill sm">Shop <span aria-hidden="true">→</span></span></a>
       </div>
     </section>
     <section id="gear" aria-labelledby="gwh">
@@ -130,7 +131,7 @@
 </div>
 <div id="chrome-bottom"></div>
 
-<script src="posts.js?v=15"></script><script src="articles.js?v=15"></script><script src="gear.js?v=10"></script><script src="discover.js?v=2"></script><script src="site.js?v=20"></script>
+<script src="posts.js?v=16"></script><script src="articles.js?v=16"></script><script src="gear.js?v=10"></script><script src="discover.js?v=2"></script><script src="site.js?v=21"></script>
 <script>
 renderChrome("Home");
 setMeta({desc:"The newest hip-hop and R&B videos, album reviews with our Post Score, rap from every region, retro classics and the independent artists to watch.", path:"", image:SITE+"/img/shop-shift.webp"});
@@ -139,7 +140,7 @@ const LEAD_TYPES = /^(News|Gossip|Crime & Politics|Interview|Feature|Artists to 
 const sts = x => x.published ? Date.parse(x.published) : _ts(x.date);
 const STORIES = ARTICLES.filter(a=>LEAD_TYPES.test(a.type||"")).sort((a,b)=>sts(b)-sts(a));
 const L = ARTICLES.find(a=>a.lead) || STORIES[0], S = STORIES.filter(a=>a!==L);
-const leadArt = a => a.yt && !isCP(a) ? `<img src="${thumb(a.yt,"maxresdefault")}" alt="${esc(a.head)}" width="1280" height="720" fetchpriority="high">` : fbArt(a, "fb-lead");
+const leadArt = a => artImg(a) ? `<img src="${a.img||thumb(a.yt,"maxresdefault")}" alt="${esc(a.head)}" width="1280" height="720" fetchpriority="high">` : fbArt(a, "fb-lead");
 document.getElementById("fr-lead").innerHTML = L ? `<a href="${surl(L)}"><div class="thumb">${leadArt(L)}</div>
   <div class="cap"><span class="tag">${L.type==="Gossip"?"Rumor · ":""}${esc(L.kicker||L.type)}</span><h2>${esc(L.head)}</h2><p class="dek">${esc(L.dek)}</p><span class="meta">${esc(L.type)} · ${when(L)}</span></div></a>` : "";
 document.getElementById("fr-side").innerHTML = S.slice(0,3).map(a=>`<a href="${surl(a)}">${coverHTML(a)}<span class="kick">${esc(a.type)}</span><h3>${esc(a.head)}</h3><span class="meta">${esc(a.date)}</span></a>`).join("");
@@ -163,7 +164,7 @@ fillTrending(document.getElementById("fr-trend"), 5);
     <ol class="pl-list">${pl.map((p,i)=>`<li><a href="${url(p)}"><span class="pl-n">${String(i+1).padStart(2,"0")}</span><span class="pl-t"><b>${esc(p.title)}</b><span>${esc(p.artist)}</span></span><span class="pl-c">${esc(p.cat)}</span></a></li>`).join("")}</ol></div>`; }
 // Written stories by section.
 const bySec = t => ARTICLES.filter(a=>a.type===t);
-const tcArt = a => a.yt ? `<div class="tc-art"><img src="${thumb(a.yt,"hqdefault")}" alt="" width="480" height="360" loading="lazy"></div>` : `<div class="tc-art" aria-hidden="true">${fbArt(a)}</div>`;
+const tcArt = a => artImg(a) ? `<div class="tc-art"><img src="${artImg(a)}" alt="" width="480" height="360" loading="lazy"></div>` : `<div class="tc-art" aria-hidden="true">${fbArt(a)}</div>`;
 const tcard = (a, dek) => `<a class="tcard" href="${surl(a)}">${tcArt(a)}<span class="kick">${a.type==="Gossip"?'<span class="rumor">Rumor</span>':""}${esc(a.type)}</span><h3>${esc(a.head)}</h3>${dek?`<p>${esc(a.dek)}</p>`:""}<time class="meta" datetime="${esc(isoDate(a.date))}">${esc(a.date)}</time></a>`;
 document.getElementById("news").innerHTML = bySec("News").slice(0,6).map(a=>tcard(a,true)).join("");
 { const [g,...gs] = bySec("Gossip"); document.getElementById("gossip").innerHTML = g ? tcard(g,true) + `<ul class="gossip-list">${gs.slice(0,4).map(x=>`<li><span class="rumor">Rumor</span><a href="${surl(x)}">${esc(x.head)}</a><p>${esc(x.dek)}</p></li>`).join("")}</ul>` : ""; }
@@ -175,7 +176,7 @@ document.getElementById("interviews").innerHTML = carouselHTML("Interviews", byS
 // Music Picks: Songs (newest official videos) or Albums (album stories and reviews).
 { const songs = POSTS.filter(p=>p.cat==="New Heat"||p.cat==="R&B").slice(6,12).map((p,i)=>`<li><a href="${url(p)}"><span class="n">${i+1}</span><span class="pk-art"><img src="${thumb(p.yt,"mqdefault")}" alt="" width="96" height="54" loading="lazy"></span><span class="pk-t"><b>${esc(p.title)}</b><small>${esc(p.artist)}</small></span></a></li>`).join("");
   const ALB = ["jeezy-metro-boomin-abominable","don-toliver-nitrous-no-1-billboard-200","kid-cudi-rager-visions-in-the-night"];
-  const albums = ALB.map(id=>ARTICLES.find(a=>a.id===id)).filter(Boolean).concat(ARTICLES.filter(a=>a.score)).filter((a,i,arr)=>arr.indexOf(a)===i).slice(0,6).map((a,i)=>`<li><a href="${surl(a)}"><span class="n">${i+1}</span><span class="pk-art">${a.yt&&!isCP(a)?`<img src="${thumb(a.yt,"mqdefault")}" alt="" width="96" height="54" loading="lazy">`:fbArt(a)}</span><span class="pk-t"><b>${esc(a.head)}</b><small>${exTag(a)}${esc(a.type)}</small></span>${a.score!=null&&a.score!==""?`<span class="pk-sc" title="Post Score ${esc(a.score)} out of 10"><b>${esc(a.score)}</b><small>/10</small></span>`:""}</a></li>`).join("");
+  const albums = ALB.map(id=>ARTICLES.find(a=>a.id===id)).filter(Boolean).concat(ARTICLES.filter(a=>a.score)).filter((a,i,arr)=>arr.indexOf(a)===i).slice(0,6).map((a,i)=>`<li><a href="${surl(a)}"><span class="n">${i+1}</span><span class="pk-art">${artImg(a)?`<img src="${artImg(a,"mqdefault")}" alt="" width="96" height="54" loading="lazy">`:fbArt(a)}</span><span class="pk-t"><b>${esc(a.head)}</b><small>${exTag(a)}${esc(a.type)}</small></span>${a.score!=null&&a.score!==""?`<span class="pk-sc" title="Post Score ${esc(a.score)} out of 10"><b>${esc(a.score)}</b><small>/10</small></span>`:""}</a></li>`).join("");
   const pk = document.getElementById("picks"), tg = document.querySelector(".toggle");
   const show = k => { pk.innerHTML = k==="albums" ? albums : songs; tg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.k===k))); };
   tg.addEventListener("click", e=>{ const b=e.target.closest("button"); if(b) show(b.dataset.k); }); show("songs"); }
@@ -184,8 +185,11 @@ document.getElementById("side-gear").outerHTML = gearWeekHTML();
 // Band: New Music | Latest News | The Post 25 top 10.
 if (document.getElementById("newmusic")) { const nm = POSTS.filter(p=>p.cat==="New Heat"||p.cat==="R&B").slice(0,5), newest = _ts(POSTS[0]&&POSTS[0].date), wk = p => newest - _ts(p.date) < 7*864e5 ? '<span class="wk">This week</span>' : "";
   if (nm.length) { const [f,...r] = nm; document.getElementById("newmusic").innerHTML = `<a class="nm-top" href="${url(f)}">${thumbHTML(f)}<h3>${esc(f.title)}</h3><span class="meta">${esc(f.artist)} · ${esc(f.cat)}${wk(f)}</span></a><ul class="nm-list">${r.map(p=>`<li><a href="${url(p)}"><img src="${thumb(p.yt,"mqdefault")}" alt="" width="96" height="54" loading="lazy"><span><b>${esc(p.title)}</b><span class="meta">${esc(p.artist)}${wk(p)}</span></span></a></li>`).join("")}</ul>`; } }
-if (document.getElementById("latest")) document.getElementById("latest").innerHTML = ARTICLES.slice(0,5).map(a=>`<li><a href="${surl(a)}">${a.yt&&!isCP(a)?`<img src="${thumb(a.yt,"mqdefault")}" alt="" width="96" height="54" loading="lazy">`:`<div class="tcover" aria-hidden="true"><span>${esc(a.art||a.kicker||a.type)}</span></div>`}<span><span class="cat">${esc(a.type)}</span><time class="meta" datetime="${esc(isoDate(a.date))}">${esc(a.date)}</time><b>${esc(a.head)}</b></span></a></li>`).join("");
+if (document.getElementById("latest")) document.getElementById("latest").innerHTML = ARTICLES.slice(0,5).map(a=>`<li><a href="${surl(a)}">${artImg(a)?`<img src="${artImg(a,"mqdefault")}" alt="" width="96" height="54" loading="lazy">`:`<div class="tcover" aria-hidden="true"><span>${esc(a.art||a.kicker||a.type)}</span></div>`}<span><span class="cat">${esc(a.type)}</span><time class="meta" datetime="${esc(isoDate(a.date))}">${esc(a.date)}</time><b>${esc(a.head)}</b></span></a></li>`).join("");
 fillTrending(document.getElementById("p25"), 5, true);
+// Release Radar: the latest release Friday from releases.json (official YouTube stills as covers).
+fetch("releases.json").then(r=>r.json()).then(j=>{ const rl=(j.releases||[]).filter(r=>r.yt); if(!rl.length) return; const d=rl.map(r=>r.date).sort().pop();
+  document.getElementById("rr-week").innerHTML = rl.filter(r=>r.date===d).map(r=>`<li class="rr-card"><a href="${r.post?"v/"+encodeURIComponent(r.post)+"/":"releases/"}"><div class="rr-art"><img src="${thumb(r.yt,"mqdefault")}" alt="${esc(r.artist)}, ${esc(r.title)}" width="320" height="180" loading="lazy"><span class="rr-type">${esc(r.type)}</span></div><b>${esc(r.artist)}</b> <i>${esc(r.title)}</i></a></li>`).join(""); }).catch(()=>{});
 document.getElementById("cp").innerHTML = ARTICLES.filter(isCP).slice(0,3).map((a,i)=>`<a href="${surl(a)}"><span class="num">${String(i+1).padStart(2,"0")}</span><span class="type cp">Editorial</span><h3>${esc(a.head)}</h3><p>${esc(a.dek)}</p><span class="meta">${esc(a.date)} · ${esc(a.read)} read</span></a>`).join("");
 // Latest bar: everything dated today in Chicago; if nothing yet, the latest day's drops.
 { const all = POSTS.map(p=>({x:p,u:url(p),t:p.artist+": “"+p.title+"”"})).concat(ARTICLES.map(a=>({x:a,u:surl(a),t:a.head})));

@@ -1,5 +1,698 @@
 {
- "updated": "2026-12-18",
- "how": "Add only releases confirmed by the artist, the label or reputable press. Each entry: {\"date\":\"YYYY-MM-DD\",\"artist\":\"...\",\"title\":\"...\",\"type\":\"Album|Mixtape|EP\",\"source\":\"https://...\"}",
- "releases": []
+ "updated": "2026-12-19",
+ "how": "Add only releases confirmed by the artist, the label or reputable press. Each entry: {\"date\":\"YYYY-MM-DD\",\"artist\":\"...\",\"title\":\"...\",\"type\":\"Album|Mixtape|EP\",\"source\":\"https://...\"} Optional: \"yt\" (official video on the artist/label channel, used for cover + Watch link), \"label\", \"coverNote\", \"post\".",
+ "releases": [
+  {
+   "date": "2026-11-20",
+   "artist": "Conway The Machine",
+   "title": "OTIS",
+   "type": "Album",
+   "source": "https://ratingsgamemusic.com/2026/11/19/new-music-friday-example-11-20-2026-gta-vi-yfn-lucci-the-kid-laroi/",
+   "sourceName": "Ratings Game Music"
+  },
+  {
+   "date": "2026-11-20",
+   "artist": "YFN Lucci",
+   "title": "everything i said i am. / everything she said she is.",
+   "type": "Album",
+   "yt": "g7BYwZ3QFKo",
+   "ytChannel": "YFN Lucci",
+   "source": "https://ratingsgamemusic.com/2026/11/19/new-music-friday-example-11-20-2026-gta-vi-yfn-lucci-the-kid-laroi/",
+   "sourceName": "Ratings Game Music"
+  },
+  {
+   "date": "2026-11-20",
+   "artist": "Nine Vicious",
+   "title": "DECARNIN",
+   "type": "Album",
+   "yt": "LoLx5KFzkN0",
+   "ytChannel": "NINEVICIOUS",
+   "coverNote": "Cover is the official thumbnail of the artist's latest official video, not this release.",
+   "source": "https://ratingsgamemusic.com/2026/11/19/new-music-friday-example-11-20-2026-gta-vi-yfn-lucci-the-kid-laroi/",
+   "sourceName": "Ratings Game Music"
+  },
+  {
+   "date": "2026-11-20",
+   "artist": "Rema",
+   "title": "E-Mortal Boy",
+   "type": "Album",
+   "yt": "6qAsO_qBgco",
+   "ytChannel": "Rema",
+   "source": "https://ratingsgamemusic.com/2026/11/19/new-music-friday-example-11-20-2026-gta-vi-yfn-lucci-the-kid-laroi/",
+   "sourceName": "Ratings Game Music"
+  },
+  {
+   "date": "2026-11-20",
+   "artist": "9th Wonder",
+   "title": "Zion XII",
+   "type": "Album",
+   "source": "https://ratingsgamemusic.com/2026/11/19/new-music-friday-example-11-20-2026-gta-vi-yfn-lucci-the-kid-laroi/",
+   "sourceName": "Ratings Game Music"
+  },
+  {
+   "date": "2026-11-20",
+   "artist": "Mez",
+   "title": "Electric Future Gangster",
+   "type": "Album",
+   "yt": "oLXIjSwIsgk",
+   "ytChannel": "Mez",
+   "coverNote": "Cover is the official thumbnail of a video on the artist's own channel, not this release.",
+   "source": "https://ratingsgamemusic.com/2026/11/19/new-music-friday-example-11-20-2026-gta-vi-yfn-lucci-the-kid-laroi/",
+   "sourceName": "Ratings Game Music"
+  },
+  {
+   "date": "2026-11-20",
+   "artist": "Bfb Da Packman",
+   "title": "4th Quarter",
+   "type": "Album",
+   "yt": "W4wFxGsoXfU",
+   "ytChannel": "Bfb Da Packman",
+   "source": "https://ratingsgamemusic.com/2026/11/19/new-music-friday-example-11-20-2026-gta-vi-yfn-lucci-the-kid-laroi/",
+   "sourceName": "Ratings Game Music"
+  },
+  {
+   "date": "2026-11-20",
+   "artist": "Yung Kayo",
+   "title": "BP",
+   "type": "Album",
+   "yt": "dmSbbHTieYg",
+   "ytChannel": "Yung Kayo",
+   "coverNote": "Cover is the official thumbnail of a video on the artist's own channel, not this release.",
+   "source": "https://ratingsgamemusic.com/2026/11/19/new-music-friday-example-11-20-2026-gta-vi-yfn-lucci-the-kid-laroi/",
+   "sourceName": "Ratings Game Music"
+  },
+  {
+   "date": "2026-11-20",
+   "artist": "Summrs",
+   "title": "BADMAN",
+   "type": "Album",
+   "yt": "XXlNKENbceA",
+   "ytChannel": "summrs",
+   "source": "https://ratingsgamemusic.com/2026/11/19/new-music-friday-example-11-20-2026-gta-vi-yfn-lucci-the-kid-laroi/",
+   "sourceName": "Ratings Game Music",
+   "post": "summrs-badman-nov"
+  },
+  {
+   "date": "2026-11-20",
+   "artist": "The Kid LAROI",
+   "title": "A PLACE TO GO",
+   "type": "Single",
+   "yt": "CKNPIRzNAdg",
+   "ytChannel": "The Kid LAROI.",
+   "source": "https://ratingsgamemusic.com/2026/11/19/new-music-friday-example-11-20-2026-gta-vi-yfn-lucci-the-kid-laroi/",
+   "sourceName": "Ratings Game Music",
+   "post": "the-kid-laroi-a-place-to-go-nov"
+  },
+  {
+   "date": "2026-11-20",
+   "artist": "BossMan Dlow",
+   "title": "Left Wrist",
+   "type": "Single",
+   "yt": "gZoR3Lw6kAA",
+   "ytChannel": "BossMan Dlow",
+   "source": "https://ratingsgamemusic.com/2026/11/19/new-music-friday-example-11-20-2026-gta-vi-yfn-lucci-the-kid-laroi/",
+   "sourceName": "Ratings Game Music",
+   "post": "bossman-dlow-left-wrist-nov"
+  },
+  {
+   "date": "2026-11-20",
+   "artist": "Saweetie",
+   "title": "Details",
+   "type": "Single",
+   "yt": "7WuSz05EDjo",
+   "ytChannel": "Official Saweetie",
+   "source": "https://ratingsgamemusic.com/2026/11/19/new-music-friday-example-11-20-2026-gta-vi-yfn-lucci-the-kid-laroi/",
+   "sourceName": "Ratings Game Music",
+   "post": "saweetie-details-nov"
+  },
+  {
+   "date": "2026-11-20",
+   "artist": "Quando Rondo",
+   "title": "HEAD GONE",
+   "type": "Single",
+   "yt": "p8i5SiUrpjg",
+   "ytChannel": "Quando Rondo",
+   "source": "https://ratingsgamemusic.com/2026/11/19/new-music-friday-example-11-20-2026-gta-vi-yfn-lucci-the-kid-laroi/",
+   "sourceName": "Ratings Game Music"
+  },
+  {
+   "date": "2026-11-20",
+   "artist": "Real Boston Richey",
+   "title": "Wadup Wadup",
+   "type": "Single",
+   "yt": "wuGXbFOowqc",
+   "ytChannel": "Real Boston Richey",
+   "source": "https://ratingsgamemusic.com/2026/11/19/new-music-friday-example-11-20-2026-gta-vi-yfn-lucci-the-kid-laroi/",
+   "sourceName": "Ratings Game Music",
+   "post": "real-boston-richey-wadup-wadup-nov"
+  },
+  {
+   "date": "2026-11-20",
+   "artist": "GIVEON",
+   "title": "Fast Asleep",
+   "type": "Single",
+   "source": "https://ratingsgamemusic.com/2026/11/19/new-music-friday-example-11-20-2026-gta-vi-yfn-lucci-the-kid-laroi/",
+   "sourceName": "Ratings Game Music"
+  },
+  {
+   "date": "2026-11-20",
+   "artist": "Tommy Richman & Viuta",
+   "title": "Narcissist",
+   "type": "Single",
+   "yt": "y_kEy8I7_zI",
+   "ytChannel": "Tommy Richman",
+   "source": "https://ratingsgamemusic.com/2026/11/19/new-music-friday-example-11-20-2026-gta-vi-yfn-lucci-the-kid-laroi/",
+   "sourceName": "Ratings Game Music"
+  },
+  {
+   "date": "2026-11-27",
+   "artist": "Ye",
+   "title": "OUT OF MY MIND",
+   "type": "Single",
+   "yt": "mimgWuGJKqE",
+   "ytChannel": "Kanye West",
+   "source": "https://www.hotnewhiphop.com/1017149-hip-hop-albums-songs-dropping-tonight-november-27-2026",
+   "sourceName": "HotNewHipHop",
+   "post": "ye-out-of-my-mind-dec"
+  },
+  {
+   "date": "2026-11-27",
+   "artist": "Pz' & Don Toliver",
+   "title": "Subliminals",
+   "type": "Single",
+   "source": "https://www.hotnewhiphop.com/1017149-hip-hop-albums-songs-dropping-tonight-november-27-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-11-27",
+   "artist": "6LACK",
+   "title": "Vault 6",
+   "type": "EP",
+   "yt": "vv7hgr68ZG4",
+   "ytChannel": "6LACK",
+   "coverNote": "Cover is the official thumbnail of a video on the artist's own channel, not this release.",
+   "source": "https://www.hotnewhiphop.com/1017149-hip-hop-albums-songs-dropping-tonight-november-27-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-11-27",
+   "artist": "The Purist & Freddie Gibbs",
+   "title": "Face Of Death",
+   "type": "Album",
+   "source": "https://www.hotnewhiphop.com/1017149-hip-hop-albums-songs-dropping-tonight-november-27-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-11-27",
+   "artist": "Molly Santana",
+   "title": "BLACKPUNK",
+   "type": "Album",
+   "yt": "nYCpOY9J_QY",
+   "ytChannel": "Molly Santana",
+   "source": "https://www.hotnewhiphop.com/1017149-hip-hop-albums-songs-dropping-tonight-november-27-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-11-27",
+   "artist": "CZARFACE",
+   "title": "Special Presentation",
+   "type": "Album",
+   "yt": "7cpn4TBFuIs",
+   "ytChannel": "CZARFACE",
+   "source": "https://www.hotnewhiphop.com/1017149-hip-hop-albums-songs-dropping-tonight-november-27-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-11-27",
+   "artist": "FattMack & Trippie Redd",
+   "title": "Adlibs",
+   "type": "Album",
+   "yt": "4lJBvvwcnYg",
+   "ytChannel": "FattMack",
+   "source": "https://www.hotnewhiphop.com/1017149-hip-hop-albums-songs-dropping-tonight-november-27-2026",
+   "sourceName": "HotNewHipHop",
+   "post": "fattmack-adlibs-nov"
+  },
+  {
+   "date": "2026-11-27",
+   "artist": "Novelist",
+   "title": "SCENES",
+   "type": "Album",
+   "yt": "jD0RgKdy8h8",
+   "ytChannel": "Novelist Guy",
+   "source": "https://www.hotnewhiphop.com/1017149-hip-hop-albums-songs-dropping-tonight-november-27-2026",
+   "sourceName": "HotNewHipHop",
+   "post": "novelist-place-nov"
+  },
+  {
+   "date": "2026-11-27",
+   "artist": "RodSlime",
+   "title": "ONLY1SLIME",
+   "type": "Mixtape",
+   "yt": "aQgX0oEQiXw",
+   "ytChannel": "RodSlime",
+   "source": "https://www.hotnewhiphop.com/1017149-hip-hop-albums-songs-dropping-tonight-november-27-2026",
+   "sourceName": "HotNewHipHop",
+   "post": "rodslime-only1slime-dec"
+  },
+  {
+   "date": "2026-11-27",
+   "artist": "Tha God Fahim & Action Figure 973",
+   "title": "DUMP LO",
+   "type": "Album",
+   "yt": "yCTorcA56jU",
+   "ytChannel": "THA GOD FAHIM",
+   "source": "https://www.hotnewhiphop.com/1017149-hip-hop-albums-songs-dropping-tonight-november-27-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-11-27",
+   "artist": "JID",
+   "title": "Live From NPR's Tiny Desk",
+   "type": "Album",
+   "yt": "i2IUQSiz2Bk",
+   "ytChannel": "JID",
+   "coverNote": "Cover is the official thumbnail of a video on the artist's own channel, not this release.",
+   "source": "https://www.hotnewhiphop.com/1015363-hip-hop-albums-november-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-12-04",
+   "artist": "Don Toliver",
+   "title": "NITROUS",
+   "type": "Album",
+   "yt": "KghFyyjp8tw",
+   "ytChannel": "Don Toliver",
+   "source": "https://hypebeast.com/2026/12/don-toliver-nitrous-album-stream",
+   "sourceName": "Hypebeast"
+  },
+  {
+   "date": "2026-12-04",
+   "artist": "2 Chainz & Statik Selektah",
+   "title": "Playaz Only Live Once",
+   "type": "Album",
+   "yt": "8U5cfqr7DhA",
+   "ytChannel": "2 Chainz",
+   "source": "https://balleralert.com/6iuf",
+   "sourceName": "Baller Alert"
+  },
+  {
+   "date": "2026-12-04",
+   "artist": "Vory",
+   "title": "Sounds Like A U Problem",
+   "type": "EP",
+   "yt": "EALDGyST_lM",
+   "ytChannel": "Vory",
+   "source": "https://balleralert.com/6iuf",
+   "sourceName": "Baller Alert",
+   "post": "vory-dead-to-me-dec"
+  },
+  {
+   "date": "2026-12-04",
+   "artist": "Druski",
+   "title": "Collect & Praise Soundtrack",
+   "type": "Album",
+   "source": "https://balleralert.com/6iuf",
+   "sourceName": "Baller Alert"
+  },
+  {
+   "date": "2026-12-04",
+   "artist": "Monaleo",
+   "title": "Parking Lot Pimpin",
+   "type": "Video",
+   "yt": "vGvcHgPh5TM",
+   "ytChannel": "Monaleo",
+   "source": "https://balleralert.com/6iuf",
+   "sourceName": "Baller Alert",
+   "post": "monaleo-parking-lot-pimpin-dec"
+  },
+  {
+   "date": "2026-12-04",
+   "artist": "BossMan Dlow",
+   "title": "Verified",
+   "type": "Single",
+   "yt": "Ulrx6WsSwkA",
+   "ytChannel": "BossMan Dlow",
+   "source": "https://balleralert.com/6iuf",
+   "sourceName": "Baller Alert",
+   "post": "bossman-dlow-verified-dec"
+  },
+  {
+   "date": "2026-12-04",
+   "artist": "YG",
+   "title": "Pop It",
+   "type": "Single",
+   "yt": "b7dEuDeJLnM",
+   "ytChannel": "YG",
+   "source": "https://balleralert.com/6iuf",
+   "sourceName": "Baller Alert"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "J. Cole",
+   "title": "4 Your Eyez Only (10 Year Anniversary)",
+   "type": "Deluxe",
+   "yt": "xR3K4koYv_8",
+   "ytChannel": "J. Cole",
+   "source": "https://www.hotnewhiphop.com/1018039-hip-hop-albums-songs-december-11-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "Kid Cudi",
+   "title": "VISIONS IN THE NIGHT",
+   "type": "Album",
+   "yt": "pva5B_65kiQ",
+   "ytChannel": "Kid Cudi",
+   "source": "https://www.hotnewhiphop.com/1018039-hip-hop-albums-songs-december-11-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "Larry June",
+   "title": "A Morning Walk",
+   "type": "Album",
+   "yt": "YRxjq2rq8FM",
+   "ytChannel": "Larry June",
+   "coverNote": "Cover is the official thumbnail of a video on the artist's own channel, not this release.",
+   "source": "https://www.hotnewhiphop.com/1018039-hip-hop-albums-songs-december-11-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "Wale",
+   "title": "everything is a lot. (Still)",
+   "type": "Deluxe",
+   "yt": "QQOv8KJ49x8",
+   "ytChannel": "Wale",
+   "coverNote": "Cover is the official thumbnail of a video on the artist's own channel, not this release.",
+   "source": "https://ratingsgamemusic.com/2026/12/10/new-music-friday-12-11-2026-j-cole-kid-cudi-wale/",
+   "sourceName": "Ratings Game Music"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "Rochelle Jordan",
+   "title": "Disc 5",
+   "type": "Album",
+   "yt": "_m3zqoIoMWA",
+   "ytChannel": "Rochelle Jordan",
+   "coverNote": "Cover is the official thumbnail of a video on the artist's own channel, not this release.",
+   "source": "https://www.hotnewhiphop.com/1018039-hip-hop-albums-songs-december-11-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "sosocamo",
+   "title": "APEX",
+   "type": "Album",
+   "yt": "-fIJzperY6o",
+   "ytChannel": "sosocamo",
+   "source": "https://www.hotnewhiphop.com/1018039-hip-hop-albums-songs-december-11-2026",
+   "sourceName": "HotNewHipHop",
+   "post": "sosocamo-torch-dec"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "xaviersobased",
+   "title": "MO CONTROL AKA MOKEN TROL",
+   "type": "EP",
+   "yt": "mmPBT1dsA2I",
+   "ytChannel": "xaviersobased",
+   "source": "https://www.hotnewhiphop.com/1018039-hip-hop-albums-songs-december-11-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "Cardi B",
+   "title": "Live From NPR's Tiny Desk",
+   "type": "Album",
+   "yt": "5T-1b_cKBgc",
+   "ytChannel": "Cardi B",
+   "source": "https://www.hotnewhiphop.com/1018039-hip-hop-albums-songs-december-11-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "Busta Rhymes & J Dilla",
+   "title": "DILLAGENCE 2 (Deluxe)",
+   "type": "Deluxe",
+   "yt": "_JAlxI0YylI",
+   "ytChannel": "Busta Rhymes",
+   "source": "https://ratingsgamemusic.com/2026/12/10/new-music-friday-12-11-2026-j-cole-kid-cudi-wale/",
+   "sourceName": "Ratings Game Music"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "Murda Beatz",
+   "title": "Keep God First",
+   "type": "Album",
+   "yt": "3N_OiCBd-J4",
+   "ytChannel": "Murda Beatz",
+   "coverNote": "Cover is the official thumbnail of a video on the artist's own channel, not this release.",
+   "source": "https://ratingsgamemusic.com/2026/12/10/new-music-friday-12-11-2026-j-cole-kid-cudi-wale/",
+   "sourceName": "Ratings Game Music"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "Wyclef Jean & 1Panic",
+   "title": "One Night In Kingston - Quantum Leap, Vol. 3",
+   "type": "Album",
+   "yt": "1PHRggMSE94",
+   "ytChannel": "Wyclef Jean",
+   "source": "https://ratingsgamemusic.com/2026/12/10/new-music-friday-12-11-2026-j-cole-kid-cudi-wale/",
+   "sourceName": "Ratings Game Music"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "Jack Harlow & BNYX",
+   "title": "MOTION",
+   "type": "Single",
+   "yt": "GO0SjUbOtd0",
+   "ytChannel": "BNYX® and Jack Harlow",
+   "source": "https://www.hotnewhiphop.com/1018039-hip-hop-albums-songs-december-11-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "Stove God Cooks",
+   "title": "Stained Ceilings",
+   "type": "Single",
+   "yt": "eDD6a4mHJjA",
+   "ytChannel": "StoveGodCooks and 2 more",
+   "source": "https://www.hotnewhiphop.com/1018039-hip-hop-albums-songs-december-11-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "Eem Triplin",
+   "title": "WHAT YA NAME IS?",
+   "type": "Single",
+   "yt": "G_JkbBUqqYA",
+   "ytChannel": "Eem Triplin and Smino",
+   "source": "https://www.hotnewhiphop.com/1018039-hip-hop-albums-songs-december-11-2026",
+   "sourceName": "HotNewHipHop",
+   "post": "eem-triplin-what-ya-name-is-dec"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "OsamaSon",
+   "title": "Too Fast For You!",
+   "type": "Single",
+   "yt": "I-xQjS19YlA",
+   "ytChannel": "OsamaSon",
+   "source": "https://www.hotnewhiphop.com/1018039-hip-hop-albums-songs-december-11-2026",
+   "sourceName": "HotNewHipHop",
+   "post": "osamason-too-fast-4-you-dec"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "Rich The Kid & Rema",
+   "title": "When I Go",
+   "type": "Single",
+   "yt": "302JNG0pKWk",
+   "ytChannel": "Rich The Kid",
+   "source": "https://ratingsgamemusic.com/2026/12/10/new-music-friday-12-11-2026-j-cole-kid-cudi-wale/",
+   "sourceName": "Ratings Game Music"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "MIKE",
+   "title": "Mt. Misery",
+   "type": "Single",
+   "yt": "y4x7_mKqMFw",
+   "ytChannel": "MIKE",
+   "source": "https://www.hotnewhiphop.com/1018039-hip-hop-albums-songs-december-11-2026",
+   "sourceName": "HotNewHipHop",
+   "post": "mike-mt-misery-dec"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "Ray Vaughn",
+   "title": "Who Are You",
+   "type": "Single",
+   "yt": "_K3_UZb49ls",
+   "ytChannel": "Ray Vaughn",
+   "source": "https://www.hotnewhiphop.com/1018039-hip-hop-albums-songs-december-11-2026",
+   "sourceName": "HotNewHipHop",
+   "post": "ray-vaughn-who-are-you-dec"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "Zacari",
+   "title": "Okami",
+   "type": "Single",
+   "yt": "fvwFSoe_Xeo",
+   "ytChannel": "Zacari",
+   "source": "https://www.hotnewhiphop.com/1018039-hip-hop-albums-songs-december-11-2026",
+   "sourceName": "HotNewHipHop",
+   "post": "zacari-okami-dec"
+  },
+  {
+   "date": "2026-12-11",
+   "artist": "Cochise",
+   "title": "OUT DA MUD",
+   "type": "Single",
+   "yt": "BZrkJ5RC4ig",
+   "ytChannel": "COCHISE",
+   "source": "https://www.hotnewhiphop.com/1018039-hip-hop-albums-songs-december-11-2026",
+   "sourceName": "HotNewHipHop",
+   "post": "cochise-out-da-mud-dec"
+  },
+  {
+   "date": "2026-12-18",
+   "artist": "Jeezy & Metro Boomin",
+   "title": "ABOMINABLE",
+   "type": "Mixtape",
+   "yt": "jc8Vi11Pn2E",
+   "ytChannel": "JEEZY",
+   "coverNote": "Cover is the official thumbnail of a video on the artist's own channel, not this release.",
+   "source": "https://www.hotnewhiphop.com/1018481-hip-hop-albums-songs-dropping-tonight-december-18-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-12-18",
+   "artist": "Snoop Dogg",
+   "title": "Oh Christmas Trees",
+   "type": "EP",
+   "yt": "ETPUaDrBvY0",
+   "ytChannel": "SnoopDoggTV",
+   "source": "https://www.hotnewhiphop.com/1018481-hip-hop-albums-songs-dropping-tonight-december-18-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-12-18",
+   "artist": "Baby Keem",
+   "title": "Apple Music Live",
+   "type": "Album",
+   "yt": "VYp1-GVv8jI",
+   "ytChannel": "Baby Keem",
+   "source": "https://www.hotnewhiphop.com/1018481-hip-hop-albums-songs-dropping-tonight-december-18-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-12-18",
+   "artist": "Lloyd Banks",
+   "title": "Money In The Bank, Part 6",
+   "type": "Mixtape",
+   "yt": "qGDywDvP3Gg",
+   "ytChannel": "Lloyd Banks",
+   "source": "https://ratingsgamemusic.com/2026/12/17/new-music-friday-12-18-2026-jeezy-metro-boomin-baby-keem/",
+   "sourceName": "Ratings Game Music"
+  },
+  {
+   "date": "2026-12-18",
+   "artist": "BIG30",
+   "title": "For Entertainment Purposes Only",
+   "type": "Album",
+   "yt": "jjDZksdLb0E",
+   "ytChannel": "The Official Big30",
+   "source": "https://www.hotnewhiphop.com/1018481-hip-hop-albums-songs-dropping-tonight-december-18-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-12-18",
+   "artist": "2slimey",
+   "title": "Straight Edge",
+   "type": "Album",
+   "yt": "eA-5iYuhxcU",
+   "ytChannel": "2Slimey",
+   "source": "https://www.hotnewhiphop.com/1018481-hip-hop-albums-songs-dropping-tonight-december-18-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-12-18",
+   "artist": "Southsidesilhouette & Tezzus",
+   "title": "RØYALTY",
+   "type": "EP",
+   "yt": "c8u68_6tBLI",
+   "ytChannel": "Southsidesilhouette and Tezzus",
+   "source": "https://www.hotnewhiphop.com/1018481-hip-hop-albums-songs-dropping-tonight-december-18-2026",
+   "sourceName": "HotNewHipHop",
+   "post": "southsidesilhouette-die-bout-it-dec"
+  },
+  {
+   "date": "2026-12-18",
+   "artist": "MIKE & Max B",
+   "title": "A Little More",
+   "type": "Single",
+   "yt": "ZPXogDWS1P8",
+   "ytChannel": "MIKE",
+   "source": "https://www.hotnewhiphop.com/1018481-hip-hop-albums-songs-dropping-tonight-december-18-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-12-18",
+   "artist": "Teezo Touchdown",
+   "title": "Let Me Get My One",
+   "type": "Single",
+   "yt": "htTo-ekrCSI",
+   "ytChannel": "Teezo Touchdown",
+   "source": "https://www.hotnewhiphop.com/1018481-hip-hop-albums-songs-dropping-tonight-december-18-2026",
+   "sourceName": "HotNewHipHop",
+   "post": "teezo-touchdown-let-me-get-my-one-dec"
+  },
+  {
+   "date": "2026-12-18",
+   "artist": "KARRAHBOOO",
+   "title": "OUT YO LEAGUE",
+   "type": "Single",
+   "yt": "a_qNbwo2iYo",
+   "ytChannel": "KARRAHBOOO",
+   "source": "https://www.hotnewhiphop.com/1018481-hip-hop-albums-songs-dropping-tonight-december-18-2026",
+   "sourceName": "HotNewHipHop",
+   "post": "karrahbooo-out-yo-league-dec"
+  },
+  {
+   "date": "2026-12-18",
+   "artist": "Fivio Foreign",
+   "title": "Yeshua",
+   "type": "Single",
+   "yt": "FJNJzZA3TtQ",
+   "ytChannel": "Fivio Foreign",
+   "source": "https://www.hotnewhiphop.com/1018481-hip-hop-albums-songs-dropping-tonight-december-18-2026",
+   "sourceName": "HotNewHipHop",
+   "post": "fivio-foreign-yeshua-dec"
+  },
+  {
+   "date": "2026-12-18",
+   "artist": "Cozz",
+   "title": "These days",
+   "type": "Single",
+   "yt": "tkYIkJA6Tzw",
+   "ytChannel": "Cozz",
+   "source": "https://www.hotnewhiphop.com/1018481-hip-hop-albums-songs-dropping-tonight-december-18-2026",
+   "sourceName": "HotNewHipHop"
+  },
+  {
+   "date": "2026-12-18",
+   "artist": "Fetty P Franklin",
+   "title": "Trappin",
+   "type": "Single",
+   "yt": "hPn_MFiavYo",
+   "ytChannel": "FETTY P FRANKLIN",
+   "source": "https://www.hotnewhiphop.com/1018481-hip-hop-albums-songs-dropping-tonight-december-18-2026",
+   "sourceName": "HotNewHipHop",
+   "post": "fetty-p-franklin-trappin-dec"
+  }
+ ]
 }

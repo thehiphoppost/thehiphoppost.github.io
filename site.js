@@ -101,7 +101,9 @@ document.addEventListener("load", e => { const t = e.target; if (t && t.tagName 
 // Site-original reviews and features get the gold Exclusive tag.
 const isOriginal = a => a && /^(Album Review|Retro Review|Feature|Artists to Watch)$/.test(a.type||"");
 const exTag = a => isOriginal(a) ? '<span class="excl">Exclusive</span>' : "";
-const coverHTML = a => a.yt && !isCP(a) ? `<div class="thumb">${xbadge(a)}<img src="${thumb(a.yt)}" alt="${esc(a.head)}" width="480" height="360" loading="lazy"></div>` : `<div class="thumb">${xbadge(a)}${fbArt(a)}</div>`;
+// Story picture: an explicit img (official YouTube still or free-licensed photo), else the video still.
+const artImg = (a, q="hqdefault") => a ? (a.img ? (q!=="hqdefault" && /ytimg\.com/.test(a.img) ? a.img.replace("hqdefault", q) : a.img) : (a.yt && !isCP(a) ? thumb(a.yt, q) : "")) : "";
+const coverHTML = a => artImg(a) ? `<div class="thumb">${xbadge(a)}<img src="${artImg(a)}" alt="${esc(a.head)}" width="480" height="360" loading="lazy"></div>` : `<div class="thumb">${xbadge(a)}${fbArt(a)}</div>`;
 const typeClass = a => isCP(a) ? "cp" : a.type.startsWith("Retro") ? "retro" : "";
 const hype = p => p.kicker ? `<span class="hype">${esc(p.kicker)}</span>` : "";
 const kick = p => `<span class="kick${p.cat==="Indie Spotlight"?" gold":""}">${esc(p.cat)}</span>${promo(p)}`;
