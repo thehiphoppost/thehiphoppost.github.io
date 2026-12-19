@@ -2,6 +2,22 @@
  "how": "One entry per artist. bio: facts only, from the artist's own public pages, listed in bio_sources. links: official profiles only (youtube, soundcloud, instagram, tiktok, spotify, apple_music, website). city: only when confirmed. tools/build.py adds new artists with empty fields.",
  "artists": [
   {
+   "name": "A$AP Rocky",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "Amie Blu",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
    "name": "Anuel AA",
    "city": "",
    "independent": false,
@@ -172,6 +188,22 @@
    }
   },
   {
+   "name": "Doechii",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "Drake",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
    "name": "ElCamino",
    "city": "",
    "independent": false,
@@ -228,6 +260,14 @@
    }
   },
   {
+   "name": "Foogiano",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
    "name": "Fuerza Regida",
    "city": "",
    "independent": false,
@@ -241,6 +281,22 @@
    "name": "FullyChop",
    "city": "",
    "independent": true,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "Future",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "GloRilla",
+   "city": "",
+   "independent": false,
    "bio": "",
    "bio_sources": [],
    "links": {}
@@ -464,6 +520,14 @@
    }
   },
   {
+   "name": "Metro Boomin",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
    "name": "Mozzy",
    "city": "",
    "independent": false,
@@ -646,6 +710,22 @@
    }
   },
   {
+   "name": "serpentwithfeet",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "Sexyy Red",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
    "name": "Shy Glizzy",
    "city": "",
    "independent": false,
@@ -735,6 +815,22 @@
    "links": {}
   },
   {
+   "name": "Tommy Richman",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
+   "name": "Travis Scott",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
    "name": "Tsu Surf",
    "city": "Newark, New Jersey",
    "independent": true,
@@ -773,6 +869,14 @@
    "links": {}
   },
   {
+   "name": "Viuta",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
+  },
+  {
    "name": "VonOff1700",
    "city": "",
    "independent": false,
@@ -801,6 +905,14 @@
    "links": {
     "youtube": "https://www.youtube.com/@youngmamusic"
    }
+  },
+  {
+   "name": "Young Thug",
+   "city": "",
+   "independent": false,
+   "bio": "",
+   "bio_sources": [],
+   "links": {}
   },
   {
    "name": "YoungBoy Never Broke Again",

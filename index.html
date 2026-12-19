@@ -12,17 +12,30 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://thehiphoppost.com/#org","name":"The Hip Hop Post","url":"https://thehiphoppost.com/","logo":{"@type":"ImageObject","url":"https://thehiphoppost.com/img/logo.png","width":600,"height":60},"description":"Rap, hip-hop and R&B videos, reviews, editorials and culture, plus the weekly show The Paradigm Shift.","sameAs":["https://www.youtube.com/@TheHipHopPost"]},{"@type":"WebSite","@id":"https://thehiphoppost.com/#website","name":"The Hip Hop Post","url":"https://thehiphoppost.com/","publisher":{"@id":"https://thehiphoppost.com/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://thehiphoppost.com/search.html?q={q}"},"query-input":"required name=q"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hhp.css?v=21">
+<link rel="stylesheet" href="hhp.css?v=22">
 </head>
 <body>
 <div id="chrome-top"></div>
 <main class="wrap home" id="main">
   <h1 class="sr-only">The Hip Hop Post: hip-hop and R&amp;B videos, reviews and culture</h1>
-  <div class="front">
-    <article class="fr-lead" id="fr-lead" aria-label="Lead story"></article>
-    <div class="fr-side" id="fr-side" aria-label="Top stories"></div>
-    <section class="fr-trend" aria-labelledby="trh"><h2 class="bar red" id="trh">Trending</h2><ol class="tlist" id="fr-trend"></ol></section>
+  <div class="front3">
+    <section class="f3-left" aria-labelledby="lrh"><h2 class="hx" id="lrh"><span class="hx-n" aria-hidden="true">01</span>Latest Headlines</h2><ol class="lrail" id="f3-latest"></ol><a class="pill ol sm" href="category.html?c=News">All news <span aria-hidden="true">→</span></a></section>
+    <div class="f3-mid"><article class="fr-lead" id="fr-lead" aria-label="Lead story"></article><div class="f3-stack" id="fr-side" aria-label="Top stories"></div></div>
+    <div class="f3-right">
+      <section aria-labelledby="trh"><h2 class="hx" id="trh"><span class="hx-n" aria-hidden="true">02</span>Trending</h2><ol class="tlist" id="fr-trend"></ol></section>
+      <section class="p25box" aria-labelledby="p25h"><h2 class="hx gold" id="p25h"><span class="hx-n" aria-hidden="true">25</span>The Post 25 · Top 5</h2><ol class="tlist" id="p25"></ol><a class="pill ol sm" href="chart/">Full chart <span aria-hidden="true">→</span></a></section>
+    </div>
   </div>
+
+  <section class="music-hq" aria-labelledby="mqh">
+    <div class="mq-head"><h2 id="mqh"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>The Music Desk</h2><span class="meta">Official videos only · straight from the artists' channels</span></div>
+    <div class="mq-grid">
+      <section class="nmf" aria-labelledby="nmfh"><div class="mq-sub"><h3 id="nmfh"><span class="hx-n" aria-hidden="true">03</span>New Music Friday</h3><a href="releases/">Release Friday →</a></div><div id="nmf"></div></section>
+      <section class="plc" aria-labelledby="plh"><div id="playlist"></div></section>
+      <section class="mpk" aria-labelledby="nmh"><div class="mq-sub"><h3 id="nmh"><span class="hx-n" aria-hidden="true">04</span>Music Picks</h3><div class="toggle" role="group" aria-label="Music picks"><button type="button" data-k="songs" aria-pressed="true">Songs</button><button type="button" data-k="albums" aria-pressed="false">Albums</button></div></div>
+        <ol class="picks" id="picks"></ol><a class="pill ol sm" href="category.html?c=Reviews">All reviews <span aria-hidden="true">→</span></a></section>
+    </div>
+  </section>
 
   <div class="home-grid">
     <div class="home-main">
@@ -34,9 +47,6 @@
         <div class="story-grid" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)" id="gossip"></div>
         <p class="meta note">Rumors and reports are labeled and credited to the outlet that reported them. Nothing here is confirmed unless we say so.</p></section>
 
-      <section aria-labelledby="nmh"><div class="sec-h red"><h2 id="nmh">New Music &amp; Music Picks</h2><div class="toggle" role="group" aria-label="Music picks"><button type="button" data-k="songs" aria-pressed="true">Songs</button><button type="button" data-k="albums" aria-pressed="false">Albums</button></div></div>
-        <ol class="picks" id="picks"></ol>
-        <p style="margin-top:14px"><a class="pill ol" href="category.html?c=New%20Heat">More new music <span aria-hidden="true">→</span></a></p></section>
 
       <section aria-labelledby="ivh"><div class="sec-h red"><h2 id="ivh">Interviews</h2><a class="pill" href="category.html?c=Interviews">See all <span aria-hidden="true">→</span></a></div><p class="sec-intro">Full sit-downs, embedded from the shows' own YouTube channels.</p><div id="interviews"></div></section>
 
@@ -52,7 +62,6 @@
 
     <aside class="home-side" aria-label="Sidebar">
       <section aria-labelledby="sth"><h2 class="bar red" id="sth">Trending Stories</h2><ol class="tlist" id="side-trend"></ol></section>
-      <section aria-labelledby="p25h"><h2 class="bar" id="p25h">The Post 25 · Top 5</h2><ol class="tlist" id="p25"></ol><p style="margin:12px 0 0"><a class="pill ol sm" href="chart/">Full chart <span aria-hidden="true">→</span></a></p></section>
       <div id="side-gear"></div>
       <section class="side-nl" aria-labelledby="snh"><h2 class="bar" id="snh">The Post, Every Friday</h2><p>The week's biggest drops and the artists to watch.</p>
         <form onsubmit="event.preventDefault();const f=this;fetch('https://formspree.io/f/mnpvbvvo',{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}).then(r=>{f.innerHTML=r.ok?'<b>You\'re in. See you Friday.</b>':'<b>Something went wrong. Try again.</b>'}).catch(()=>{f.innerHTML='<b>Something went wrong. Try again.</b>'})"><input type="hidden" name="_subject" value="Newsletter signup (sidebar)"><input type="email" name="email" placeholder="Your email" aria-label="Your email" required><button class="pill" style="justify-content:center">Subscribe <span aria-hidden="true">→</span></button></form></section>
@@ -121,7 +130,7 @@
 </div>
 <div id="chrome-bottom"></div>
 
-<script src="posts.js?v=13"></script><script src="articles.js?v=13"></script><script src="gear.js?v=10"></script><script src="discover.js?v=2"></script><script src="site.js?v=18"></script>
+<script src="posts.js?v=14"></script><script src="articles.js?v=14"></script><script src="gear.js?v=10"></script><script src="discover.js?v=2"></script><script src="site.js?v=19"></script>
 <script>
 renderChrome("Home");
 setMeta({desc:"The newest hip-hop and R&B videos, album reviews with our Post Score, rap from every region, retro classics and the independent artists to watch.", path:"", image:SITE+"/img/shop-shift.webp"});
@@ -129,11 +138,28 @@ const feat = POSTS.filter(p=>p.featured), [L,...S] = [...new Set(feat.concat(POS
 // Front page: lead story, two side stories, chart-ordered Trending.
 document.getElementById("fr-lead").innerHTML = `<a href="${url(L)}"><div class="thumb"><img src="${thumb(L.yt,"maxresdefault")}" alt="${esc(L.artist)} – ${esc(L.title)}" width="1280" height="720" fetchpriority="high"></div>
   <div class="cap"><span class="tag">${esc(L.cat)}</span><h2>${esc(L.head)}</h2><p class="dek">${esc(L.dek)}</p><span class="meta">${when(L)} · Official video</span></div></a>`;
-document.getElementById("fr-side").innerHTML = S.slice(0,2).map(p=>`<a href="${url(p)}">${thumbHTML(p,"mqdefault")}<span class="kick">${esc(p.cat)}</span><h3>${esc(p.head)}</h3><span class="meta">${esc(p.date)}</span></a>`).join("");
-fillTrending(document.getElementById("fr-trend"), 6);
+document.getElementById("fr-side").innerHTML = S.slice(0,3).map(p=>`<a href="${url(p)}">${thumbHTML(p,"hqdefault")}<span class="kick">${esc(p.cat)}</span><h3>${esc(p.head)}</h3><span class="meta">${esc(p.date)}</span></a>`).join("");
+fillTrending(document.getElementById("fr-trend"), 5);
+// Left rail: newest headlines across videos and stories, with time and tag.
+{ const ts = x => x.published ? Date.parse(x.published) : _ts(x.date);
+  const rows = POSTS.map(p=>({x:p,u:url(p),h:p.head,t:p.cat})).concat(ARTICLES.map(a=>({x:a,u:surl(a),h:a.head,t:a.type}))).filter(r=>r.x!==L).sort((a,b)=>ts(b.x)-ts(a.x)).slice(0,9);
+  document.getElementById("f3-latest").innerHTML = rows.map(r=>`<li><a href="${r.u}"><span class="lr-m"><time datetime="${esc(r.x.published||isoDate(r.x.date)||"")}">${r.x.published?when(r.x).split(" · ").pop():esc(r.x.date)}</time><span class="lr-t">${esc(r.t)}</span></span><b>${esc(r.h)}</b></a></li>`).join(""); }
+// Music Desk: New Music Friday player, the THP playlist, Music Picks.
+{ const nm = POSTS.filter(p=>p.cat==="New Heat"||p.cat==="R&B"), newest = _ts(POSTS[0]&&POSTS[0].date), isNew = p => newest - _ts(p.date) < 7*864e5;
+  const yt = p => `https://www.youtube.com/watch?v=${encodeURIComponent(p.yt)}`;
+  const eq = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+  const [f,...r] = nm.slice(0,6);
+  document.getElementById("nmf").innerHTML = f ? `<div class="np"><a class="np-art" href="${url(f)}"><img src="${thumb(f.yt,"mqdefault")}" alt="${esc(f.artist)} – ${esc(f.title)}" width="320" height="180" loading="lazy">${isNew(f)?'<span class="newb">New</span>':""}</a>
+    <div class="np-info"><small>Now playing</small><a href="${url(f)}"><b>${esc(f.title)}</b></a><span>${esc(f.artist)}</span>
+    <div class="np-bar" aria-hidden="true"><i></i></div><a class="np-play" href="${yt(f)}" target="_blank" rel="noopener" aria-label="Play ${esc(f.artist)}, ${esc(f.title)} on YouTube (opens in new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></a></div></div>
+    <ol class="trks">${r.map(p=>`<li><span class="trk-art"><img src="${thumb(p.yt,"mqdefault")}" alt="" width="96" height="54" loading="lazy">${eq}</span><a class="trk-t" href="${url(p)}"><b>${esc(p.title)}</b><span>${esc(p.artist)}${isNew(p)?' <span class="newb">New</span>':""}</span></a><a class="trk-play" href="${yt(p)}" target="_blank" rel="noopener" aria-label="Play ${esc(p.artist)}, ${esc(p.title)} on YouTube (opens in new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></a></li>`).join("")}</ol>` : "";
+  const pl = POSTS.slice(0,10);
+  document.getElementById("playlist").innerHTML = `<div class="pl-card"><div class="pl-top"><div class="pl-cover" aria-hidden="true"><span class="pl-disc"></span><b>The Hip Hop<i>Post</i></b><small>Playlist · Vol. ${new Date().getMonth()+1}</small></div>
+    <div class="pl-meta"><small>Official playlist</small><h3 id="plh">The Hip Hop Post Playlist</h3><span>${pl.length} official videos · updated ${esc(POSTS[0]?POSTS[0].date:"")}</span><a class="pill sm pl-sub" href="https://www.youtube.com/@TheHipHopPost?sub_confirmation=1" target="_blank" rel="noopener">Subscribe <span aria-hidden="true">→</span></a></div></div>
+    <ol class="pl-list">${pl.map((p,i)=>`<li><a href="${url(p)}"><span class="pl-n">${String(i+1).padStart(2,"0")}</span><span class="pl-t"><b>${esc(p.title)}</b><span>${esc(p.artist)}</span></span><span class="pl-c">${esc(p.cat)}</span></a></li>`).join("")}</ol></div>`; }
 // Written stories by section.
 const bySec = t => ARTICLES.filter(a=>a.type===t);
-const tcArt = a => a.yt ? `<div class="tc-art"><img src="${thumb(a.yt,"hqdefault")}" alt="" width="480" height="360" loading="lazy"></div>` : `<div class="tc-art ${esc(a.type)}" aria-hidden="true"><small>${esc(a.type==="Gossip"?"Rumor Mill":a.kicker||a.type)}</small><b>${esc(a.art||a.kicker)}</b></div>`;
+const tcArt = a => a.yt ? `<div class="tc-art"><img src="${thumb(a.yt,"hqdefault")}" alt="" width="480" height="360" loading="lazy"></div>` : `<div class="tc-art" aria-hidden="true">${fbArt(a)}</div>`;
 const tcard = (a, dek) => `<a class="tcard" href="${surl(a)}">${tcArt(a)}<span class="kick">${a.type==="Gossip"?'<span class="rumor">Rumor</span>':""}${esc(a.type)}</span><h3>${esc(a.head)}</h3>${dek?`<p>${esc(a.dek)}</p>`:""}<time class="meta" datetime="${esc(isoDate(a.date))}">${esc(a.date)}</time></a>`;
 document.getElementById("news").innerHTML = bySec("News").slice(0,6).map(a=>tcard(a,true)).join("");
 { const [g,...gs] = bySec("Gossip"); document.getElementById("gossip").innerHTML = g ? tcard(g,true) + `<ul class="gossip-list">${gs.slice(0,4).map(x=>`<li><span class="rumor">Rumor</span><a href="${surl(x)}">${esc(x.head)}</a><p>${esc(x.dek)}</p></li>`).join("")}</ul>` : ""; }
@@ -143,9 +169,9 @@ document.getElementById("interviews").innerHTML = carouselHTML("Interviews", byS
 { const WEEK = ["don-toliver-nitrous-no-1-billboard-200","jeezy-metro-boomin-abominable","mayweather-sues-50-cent-passport","gotye-sues-doechii-anxiety","fredo-bang-ordered-testify-ynw-melly","kodak-picture-me","ovo-nfl-capsule-eight-teams"];
   const all = POSTS.concat(ARTICLES); document.getElementById("week").innerHTML = WEEK.map(id=>all.find(x=>x.id===id)).filter(Boolean).map(x=>`<li><span><small>${esc(x.type||x.cat)} · ${esc(x.date)}</small><a href="${surl(x)}">${esc(x.head)}</a></span></li>`).join(""); }
 // Music Picks: Songs (newest official videos) or Albums (album stories and reviews).
-{ const songs = POSTS.filter(p=>p.cat==="New Heat"||p.cat==="R&B").slice(0,8).map((p,i)=>`<li><a href="${url(p)}"><span class="n">${i+1}</span><img src="${thumb(p.yt,"mqdefault")}" alt="" width="96" height="54" loading="lazy"><span><b>${esc(p.title)}</b><small>${esc(p.artist)}</small></span></a></li>`).join("");
+{ const songs = POSTS.filter(p=>p.cat==="New Heat"||p.cat==="R&B").slice(6,12).map((p,i)=>`<li><a href="${url(p)}"><span class="n">${i+1}</span><span class="pk-art"><img src="${thumb(p.yt,"mqdefault")}" alt="" width="96" height="54" loading="lazy"></span><span class="pk-t"><b>${esc(p.title)}</b><small>${esc(p.artist)}</small></span></a></li>`).join("");
   const ALB = ["jeezy-metro-boomin-abominable","don-toliver-nitrous-no-1-billboard-200","kid-cudi-rager-visions-in-the-night"];
-  const albums = ALB.map(id=>ARTICLES.find(a=>a.id===id)).filter(Boolean).concat(ARTICLES.filter(a=>a.score)).slice(0,8).map((a,i)=>`<li><a href="${surl(a)}"><span class="n">${i+1}</span>${a.yt?`<img src="${thumb(a.yt,"mqdefault")}" alt="" width="96" height="54" loading="lazy">`:""}<span><b>${esc(a.head)}</b><small>${esc(a.type)}${a.score?` · ${esc(a.score)}/10`:""}</small></span></a></li>`).join("");
+  const albums = ALB.map(id=>ARTICLES.find(a=>a.id===id)).filter(Boolean).concat(ARTICLES.filter(a=>a.score)).filter((a,i,arr)=>arr.indexOf(a)===i).slice(0,6).map((a,i)=>`<li><a href="${surl(a)}"><span class="n">${i+1}</span><span class="pk-art">${a.yt&&!isCP(a)?`<img src="${thumb(a.yt,"mqdefault")}" alt="" width="96" height="54" loading="lazy">`:fbArt(a)}</span><span class="pk-t"><b>${esc(a.head)}</b><small>${exTag(a)}${esc(a.type)}</small></span>${a.score!=null&&a.score!==""?`<span class="pk-sc" title="Post Score ${esc(a.score)} out of 10"><b>${esc(a.score)}</b><small>/10</small></span>`:""}</a></li>`).join("");
   const pk = document.getElementById("picks"), tg = document.querySelector(".toggle");
   const show = k => { pk.innerHTML = k==="albums" ? albums : songs; tg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.k===k))); };
   tg.addEventListener("click", e=>{ const b=e.target.closest("button"); if(b) show(b.dataset.k); }); show("songs"); }

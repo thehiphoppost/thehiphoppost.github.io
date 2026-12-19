@@ -80,7 +80,28 @@ const xbadge = p => p && p.explicit ? '<span class="xbadge" title="Explicit cont
 const thumbHTML = (p, q) => `<div class="thumb">${xbadge(p)}<img src="${thumb(p.yt,q)}" alt="${esc(p.artist)} – ${esc(p.title)}" width="480" height="360" loading="lazy"><span class="play"></span></div>`;
 // Article cover: the YouTube still, or type-led art (Crime & Politics never uses photos).
 const isCP = a => a && a.type === "Crime & Politics";
-const coverHTML = a => a.yt && !isCP(a) ? `<div class="thumb">${xbadge(a)}<img src="${thumb(a.yt)}" alt="${esc(a.head)}" width="480" height="360" loading="lazy"></div>` : `<div class="thumb tcover" role="img" aria-label="${esc(a.head)}">${xbadge(a)}<span>${esc(a.art || a.kicker || a.type)}</span><small>${esc(a.type)}</small></div>`;
+// Designed fallback art: never a blank box. Varies by section (Gossip, Interview, Review, Style, News, C&P, music).
+const fbKey = x => { const t = String((x && (x.type||x.cat)) || ""); return isCP(x) ? "cp" : t==="Gossip" ? "gossip" : /^Interview/.test(t) ? "iv" : /Review/.test(t) ? "review" : t==="Style" ? "style" : t==="News" ? "news" : "music"; };
+const FB_MIC = '<svg class="fb-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg>';
+const FB_NOTE = '<svg class="fb-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3v10.55A4 4 0 1 0 11 17V7h6V3H9z"/></svg>';
+const fbArt = (x, cls="") => { x = x || {}; const k = fbKey(x);
+  const label = k==="gossip" ? "Rumor Mill" : k==="cp" ? "Editorial" : (x.kicker || x.type || x.cat || "The Post");
+  const big = x.art || x.artist || String(x.head||"The Hip Hop Post").split(/\s+/).slice(0,4).join(" ");
+  const sc = k==="review" && x.score!=null && x.score!=="" ? `<span class="fb-score"><b>${esc(x.score)}</b><small>/10</small></span>` : "";
+  return `<span class="fb fb-${k}${cls?" "+cls:""}" role="img" aria-label="${esc(x.head||big)}"><span class="fb-band"></span>${k==="iv"?FB_MIC:k==="music"?FB_NOTE:""}${sc}<span class="fb-mark">THP<i>.</i></span><small class="fb-k">${esc(label)}</small><b class="fb-t">${esc(big)}</b></span>`; };
+// Broken or placeholder YouTube stills (maxres 404s come back as a 120px grey frame): try hq, then swap in fallback art.
+const _fbImg = img => { if (img.dataset.fbd) return; const s = img.currentSrc || img.src || "";
+  if (/\/maxresdefault\.jpg/.test(s)) { img.src = s.replace("maxresdefault","hqdefault"); return; }
+  img.dataset.fbd = "1"; const alt = img.alt || "", parts = alt.split(" – "), host = img.parentElement;
+  const x = {artist: parts[1] ? parts[0] : "", head: parts[1] || alt || "The Hip Hop Post", cat: "Video"};
+  if (host && host.matches(".thumb,.tc-art,.pk-art,.trk-art")) { img.style.visibility = "hidden"; host.insertAdjacentHTML("beforeend", fbArt(x)); }
+  else { const r = img.getBoundingClientRect(), d = document.createElement("span"); d.innerHTML = fbArt(x); const f = d.firstChild; f.style.width = (r.width||img.width||96)+"px"; f.style.height = (r.height||img.height||54)+"px"; f.style.flex = "none"; f.classList.add("fb-sm"); img.replaceWith(f); } };
+document.addEventListener("error", e => { const t = e.target; if (t && t.tagName === "IMG") _fbImg(t); }, true);
+document.addEventListener("load", e => { const t = e.target; if (t && t.tagName === "IMG" && /ytimg\.com/.test(t.src) && t.naturalWidth > 0 && t.naturalWidth <= 120) _fbImg(t); }, true);
+// Site-original reviews and features get the gold Exclusive tag.
+const isOriginal = a => a && /^(Album Review|Retro Review|Feature|Artists to Watch)$/.test(a.type||"");
+const exTag = a => isOriginal(a) ? '<span class="excl">Exclusive</span>' : "";
+const coverHTML = a => a.yt && !isCP(a) ? `<div class="thumb">${xbadge(a)}<img src="${thumb(a.yt)}" alt="${esc(a.head)}" width="480" height="360" loading="lazy"></div>` : `<div class="thumb">${xbadge(a)}${fbArt(a)}</div>`;
 const typeClass = a => isCP(a) ? "cp" : a.type.startsWith("Retro") ? "retro" : "";
 const hype = p => p.kicker ? `<span class="hype">${esc(p.kicker)}</span>` : "";
 const kick = p => `<span class="kick${p.cat==="Indie Spotlight"?" gold":""}">${esc(p.cat)}</span>${promo(p)}`;
@@ -155,7 +176,7 @@ function renderChrome(active){
 }
 // Card family, shared by every page: standard card, list row with thumb, numbered row (trendLI below).
 const postCard = (p, h="h3") => `<a class="card" href="${url(p)}">${thumbHTML(p)}<span class="kick">${esc(p.cat)}</span>${promo(p)}<${h}>${esc(p.head)}</${h}><span class="meta">${esc(p.date)}</span></a>`;
-const storyCard = (a, h="h3", dek=true) => `<a class="card" href="${surl(a)}">${coverHTML(a)}<span class="type ${typeClass(a)}">${esc(a.type)}</span><${h}>${esc(a.head)}</${h}>${scoreBadge(a)}${dek?`<p>${esc(a.dek)}</p>`:""}<span class="meta">${esc(a.date)}${a.read?` · ${esc(a.read)} read`:""}</span></a>`;
+const storyCard = (a, h="h3", dek=true) => `<a class="card" href="${surl(a)}">${coverHTML(a)}${exTag(a)}<span class="type ${typeClass(a)}">${esc(a.type)}</span><${h}>${esc(a.head)}</${h}>${scoreBadge(a)}${dek?`<p>${esc(a.dek)}</p>`:""}<span class="meta">${esc(a.date)}${a.read?` · ${esc(a.read)} read`:""}</span></a>`;
 const rowItem = p => `<li class="row-item"><a href="${url(p)}"><img src="${thumb(p.yt,"mqdefault")}" alt="" width="112" height="63" loading="lazy"><span><span class="kick">${esc(p.cat)}</span><b>${esc(p.head)}</b><span class="meta">${esc(p.date)}</span></span></a></li>`;
 // ---- Round 7 helpers: chart-ordered trending, carousels, share bar, related stories, get-featured box ----
 let _chartP;
