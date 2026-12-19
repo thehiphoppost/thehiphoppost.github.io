@@ -12,7 +12,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://thehiphoppost.com/#org","name":"The Hip Hop Post","url":"https://thehiphoppost.com/","logo":{"@type":"ImageObject","url":"https://thehiphoppost.com/img/logo.png","width":600,"height":60},"description":"Rap, hip-hop and R&B videos, reviews, editorials and culture, plus the weekly show The Paradigm Shift.","sameAs":["https://www.youtube.com/@TheHipHopPost"]},{"@type":"WebSite","@id":"https://thehiphoppost.com/#website","name":"The Hip Hop Post","url":"https://thehiphoppost.com/","publisher":{"@id":"https://thehiphoppost.com/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://thehiphoppost.com/search.html?q={q}"},"query-input":"required name=q"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hhp.css?v=22">
+<link rel="stylesheet" href="hhp.css?v=25">
 </head>
 <body>
 <div id="chrome-top"></div>
@@ -52,7 +52,7 @@
 
       <section aria-labelledby="sth2"><div class="sec-h red"><h2 id="sth2">Style</h2><a class="pill" href="category.html?c=Style">See all <span aria-hidden="true">→</span></a></div><div class="story-grid four" id="style"></div></section>
 
-      <section aria-labelledby="tvh"><div class="sec-h red"><h2 id="tvh">Videos</h2><a class="pill" href="category.html?c=New%20Heat">See all <span aria-hidden="true">→</span></a></div><div id="videos"></div></section>
+      <section aria-labelledby="tvh"><div class="sec-h red"><h2 id="tvh">Videos</h2><a class="pill" href="category.html?c=Videos">See all <span aria-hidden="true">→</span></a></div><div id="videos"></div></section>
 
       <section class="yt-block" aria-labelledby="yth"><span class="yt-logo" aria-hidden="true"></span>
         <div><h2 id="yth">Watch The Hip Hop Post on YouTube</h2><p>The Paradigm Shift, recaps and the week in rap. New episodes Saturdays, 1 PM CT.</p>
@@ -130,19 +130,23 @@
 </div>
 <div id="chrome-bottom"></div>
 
-<script src="posts.js?v=14"></script><script src="articles.js?v=14"></script><script src="gear.js?v=10"></script><script src="discover.js?v=2"></script><script src="site.js?v=19"></script>
+<script src="posts.js?v=15"></script><script src="articles.js?v=15"></script><script src="gear.js?v=10"></script><script src="discover.js?v=2"></script><script src="site.js?v=20"></script>
 <script>
 renderChrome("Home");
 setMeta({desc:"The newest hip-hop and R&B videos, album reviews with our Post Score, rap from every region, retro classics and the independent artists to watch.", path:"", image:SITE+"/img/shop-shift.webp"});
-const feat = POSTS.filter(p=>p.featured), [L,...S] = [...new Set(feat.concat(POSTS))];
-// Front page: lead story, two side stories, chart-ordered Trending.
-document.getElementById("fr-lead").innerHTML = `<a href="${url(L)}"><div class="thumb"><img src="${thumb(L.yt,"maxresdefault")}" alt="${esc(L.artist)} – ${esc(L.title)}" width="1280" height="720" fetchpriority="high"></div>
-  <div class="cap"><span class="tag">${esc(L.cat)}</span><h2>${esc(L.head)}</h2><p class="dek">${esc(L.dek)}</p><span class="meta">${when(L)} · Official video</span></div></a>`;
-document.getElementById("fr-side").innerHTML = S.slice(0,3).map(p=>`<a href="${url(p)}">${thumbHTML(p,"hqdefault")}<span class="kick">${esc(p.cat)}</span><h3>${esc(p.head)}</h3><span class="meta">${esc(p.date)}</span></a>`).join("");
+// Lead: the hottest recent story (never a music-video post). An article with lead:true is pinned; otherwise the newest story.
+const LEAD_TYPES = /^(News|Gossip|Crime & Politics|Interview|Feature|Artists to Watch|Album Review|Style)$/;
+const sts = x => x.published ? Date.parse(x.published) : _ts(x.date);
+const STORIES = ARTICLES.filter(a=>LEAD_TYPES.test(a.type||"")).sort((a,b)=>sts(b)-sts(a));
+const L = ARTICLES.find(a=>a.lead) || STORIES[0], S = STORIES.filter(a=>a!==L);
+const leadArt = a => a.yt && !isCP(a) ? `<img src="${thumb(a.yt,"maxresdefault")}" alt="${esc(a.head)}" width="1280" height="720" fetchpriority="high">` : fbArt(a, "fb-lead");
+document.getElementById("fr-lead").innerHTML = L ? `<a href="${surl(L)}"><div class="thumb">${leadArt(L)}</div>
+  <div class="cap"><span class="tag">${L.type==="Gossip"?"Rumor · ":""}${esc(L.kicker||L.type)}</span><h2>${esc(L.head)}</h2><p class="dek">${esc(L.dek)}</p><span class="meta">${esc(L.type)} · ${when(L)}</span></div></a>` : "";
+document.getElementById("fr-side").innerHTML = S.slice(0,3).map(a=>`<a href="${surl(a)}">${coverHTML(a)}<span class="kick">${esc(a.type)}</span><h3>${esc(a.head)}</h3><span class="meta">${esc(a.date)}</span></a>`).join("");
 fillTrending(document.getElementById("fr-trend"), 5);
 // Left rail: newest headlines across videos and stories, with time and tag.
 { const ts = x => x.published ? Date.parse(x.published) : _ts(x.date);
-  const rows = POSTS.map(p=>({x:p,u:url(p),h:p.head,t:p.cat})).concat(ARTICLES.map(a=>({x:a,u:surl(a),h:a.head,t:a.type}))).filter(r=>r.x!==L).sort((a,b)=>ts(b.x)-ts(a.x)).slice(0,9);
+  const rows = ARTICLES.map(a=>({x:a,u:surl(a),h:a.head,t:a.type})).filter(r=>r.x!==L&&!S.slice(0,3).includes(r.x)).sort((a,b)=>ts(b.x)-ts(a.x)).slice(0,9);
   document.getElementById("f3-latest").innerHTML = rows.map(r=>`<li><a href="${r.u}"><span class="lr-m"><time datetime="${esc(r.x.published||isoDate(r.x.date)||"")}">${r.x.published?when(r.x).split(" · ").pop():esc(r.x.date)}</time><span class="lr-t">${esc(r.t)}</span></span><b>${esc(r.h)}</b></a></li>`).join(""); }
 // Music Desk: New Music Friday player, the THP playlist, Music Picks.
 { const nm = POSTS.filter(p=>p.cat==="New Heat"||p.cat==="R&B"), newest = _ts(POSTS[0]&&POSTS[0].date), isNew = p => newest - _ts(p.date) < 7*864e5;
@@ -195,7 +199,7 @@ if (typeof DISCOVER !== "undefined" && DISCOVER.length) document.getElementById(
 else document.getElementById("discovery").remove();
 const card = p => postCard(p);
 const lists = (id, ps) => { const [f,...r] = ps; document.getElementById(id).innerHTML = f ? card(f) + `<ul class="rows">${r.map(rowItem).join("")}</ul>` : ""; };
-document.getElementById("videos").innerHTML = carouselHTML("Videos", POSTS.filter(p=>!p.featured && p.cat!=="Indie Spotlight").slice(0,12).map(card).join(""));
+document.getElementById("videos").innerHTML = carouselHTML("Videos", POSTS.filter(p=>p.cat!=="Indie Spotlight").slice(0,12).map(card).join(""));
 lists("rnb", POSTS.filter(p=>p.cat==="R&B"||p.cat==="Global").slice(0,4));
 document.getElementById("indie").innerHTML = carouselHTML("Indie Spotlight", POSTS.filter(p=>p.cat==="Indie Spotlight").slice(0,12).map(card).join(""));
 if (document.getElementById("trending")) document.getElementById("trending").innerHTML = POSTS.slice(0,6).map(p=>`<li><a href="${url(p)}">${esc(p.artist)}: “${esc(p.title)}”</a></li>`).join("");

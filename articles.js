@@ -3,6 +3,7 @@
 // score: our own Post Score, 0 to 10 in half points (10 Certified Classic, 8+ Essential, 6+ Solid, 4+ Mixed, below 4 Skip).
 // Crime & Politics: type "Crime & Politics", art = short text for the type-led cover (no photos), sources = [[title,url],...] listed at the bottom.
 // explicit: true = uncensored editorial (strong language). Shows an "Explicit" label and lists it under Uncensored.
+// lead: true pins this story as the homepage lead (otherwise the newest News/Gossip/C&P/Interview/Feature story leads).
 // body: array of paragraphs. Use "## " at the start of a paragraph for a subheading.
 
 const ARTICLES = [

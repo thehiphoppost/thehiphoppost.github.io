@@ -107,37 +107,43 @@ const hype = p => p.kicker ? `<span class="hype">${esc(p.kicker)}</span>` : "";
 const kick = p => `<span class="kick${p.cat==="Indie Spotlight"?" gold":""}">${esc(p.cat)}</span>${promo(p)}`;
 
 const NAV = [["index.html","Home"],["category.html?c=New%20Heat","New Heat"],["category.html?c=R%26B","R&B"],["discover/","Discover"],["category.html?c=NY","NY"],["category.html?c=West%20Coast","West Coast"],["category.html?c=Midwest","Midwest"],["category.html?c=South","South"],["category.html?c=H-Town","H-Town"],["category.html?c=Indie%20Spotlight","Indie Spotlight"],["category.html?c=Latino","Latino"],["category.html?c=Global","Global"],["category.html?c=Beef","Beef"],["category.html?c=Uncensored","Uncensored"],["category.html?c=News","News"],["category.html?c=Gossip","Gossip"],["category.html?c=Interviews","Interviews"],["category.html?c=Style","Style"],["category.html?c=Features","Features"],["category.html?c=Reviews","Reviews"],["category.html?c=Retro","Retro"],["category.html?c=Crime%20%26%20Politics","Crime & Politics"],["show.html","The Paradigm Shift"],["chart/","Charts"],["shop.html","Shop"],["gear.html","Gear"],["advertise.html","Advertise"]];
-// Main row: Home, News, Gossip, New Music, R&B, Interviews, Style, Reviews, Regions (dropdown), The Paradigm Shift, Charts, Shop.
-const MAINNAV = [["category.html?c=News","News"],["category.html?c=Gossip","Gossip"],["category.html?c=New%20Heat","New Music"],["category.html?c=R%26B","R&B"],["category.html?c=Interviews","Interviews"],["category.html?c=Style","Style"],["category.html?c=Reviews","Reviews"],["REGIONS","Regions"],["show.html","The Show"],["chart/","Charts"]];
+// Main row: News, Gossip, Music, Albums, Videos, Charts, Interviews, Reviews, Regions (dropdown), More (dropdown).
+const MAINNAV = [["category.html?c=News","News"],["category.html?c=Gossip","Gossip"],["category.html?c=Music","Music"],["category.html?c=Albums","Albums"],["category.html?c=Videos","Videos"],["chart/","Charts"],["category.html?c=Interviews","Interviews"],["category.html?c=Reviews","Reviews"],["REGIONS","Regions"],["MORE","More"]];
+const MORENAV = [["show.html","The Show"],["category.html?c=New%20Heat","New Heat"],["category.html?c=R%26B","R&B"],["category.html?c=Style","Style"],["category.html?c=Features","Features"],["category.html?c=Crime%20%26%20Politics","Crime & Politics"],["category.html?c=Retro","Retro"],["discover/","Discover"],["shop.html","Shop"],["gear.html","Gear"]];
 const SUB = ["NY","West Coast","South","Midwest","H-Town","Latino","Global","Indie Spotlight","Beef","Uncensored"];
-const MORE = ["Home","Shop","Features","Discover","Crime & Politics","Retro","Gear","Advertise"];
+const MORE = ["Home","Advertise"];
 // Which main item lights up for a section that is not on the main row.
-const NAV_ALIAS = {"The Paradigm Shift":"The Show","New Heat":"New Music","Features":"News","Crime & Politics":"News","Retro":"Reviews","Discover":"New Heat","Gear":"Shop"};
+const NAV_ALIAS = {"The Paradigm Shift":"The Show","New Heat":"Music","R&B":"Music","Features":"News","Crime & Politics":"News","Retro":"Reviews","Album Review":"Albums","Discover":"Music"};
 const HAS_EXPLICIT = (typeof POSTS!=="undefined" && POSTS.some(p=>p.explicit)) || (typeof ARTICLES!=="undefined" && ARTICLES.some(a=>a.explicit));
 const ICON_SEARCH = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zm5.4-2.1L21 21"/></svg>';
 function renderChrome(active){
   const subs = NAV.filter(([h,t])=>SUB.includes(t) && (t!=="Uncensored" || HAS_EXPLICIT));
-  const mainOn = NAV_ALIAS[active] || active, regOn = SUB.includes(active);
+  const mainOn = NAV_ALIAS[active] || active, regOn = SUB.includes(active), moreOn = !MAINNAV.some(n=>n[1]===mainOn) && MORENAV.some(n=>n[1]===active||n[1]===mainOn);
   const link = ([h,t], on) => `<a href="${h}"${on?' class="on" aria-current="page"':""}>${esc(t)}</a>`;
   const latest = newestFirst(POSTS.slice()).slice(0,8).map(p=>`<a href="${url(p)}">${esc(p.artist)}: “${esc(p.title)}”</a>`).join("");
   document.getElementById("chrome-top").innerHTML = `
   <a class="skip" href="#main">Skip to content</a>
   <header class="hdr"><div class="wrap hdr-in">
     <a class="brand" href="index.html" aria-label="The Hip Hop Post, home">The Hip Hop<i>Post</i></a>
-    <nav class="mainnav" aria-label="Main"><ul>${MAINNAV.map(([h,t])=> h==="REGIONS"
-      ? `<li class="dd"><button type="button" class="${regOn?"on":""}" aria-expanded="false" aria-controls="dd-reg">Regions <span aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-reg">${subs.map(n=>link(n, n[1]===active)).join("")}</div></li>`
-      : `<li>${link([h,t], t===mainOn)}</li>`).join("")}</ul></nav>
+    <form class="nav-search" action="search.html" role="search">${ICON_SEARCH}<input type="search" name="q" placeholder="Search artists, songs, stories" aria-label="Search The Hip Hop Post"><button type="submit" class="ns-go">Search</button></form>
     <div class="hdr-end">
-      <form class="nav-search" action="search.html" role="search">${ICON_SEARCH}<input type="search" name="q" placeholder="Search" aria-label="Search The Hip Hop Post"></form>
+      <button class="s-btn" type="button" aria-expanded="false" aria-controls="m-sbar" aria-label="Open search">${ICON_SEARCH}</button>
       <a class="btn" href="advertise.html">Get Featured</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
-  </div></header>
+  </div>
+  <form class="m-sbar" id="m-sbar" action="search.html" role="search" hidden><div class="wrap"><input type="search" name="q" placeholder="Search artists, songs, stories" aria-label="Search The Hip Hop Post"><button class="btn">Go</button></div></form>
+  <nav class="mainnav" aria-label="Main"><div class="wrap"><ul>${MAINNAV.map(([h,t])=> h==="REGIONS"
+      ? `<li class="dd"><button type="button" class="${regOn?"on":""}" aria-expanded="false" aria-controls="dd-reg">Regions <span aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-reg">${subs.map(n=>link(n, n[1]===active)).join("")}</div></li>`
+      : h==="MORE" ? `<li class="dd dd-r"><button type="button" class="${moreOn?"on":""}" aria-expanded="false" aria-controls="dd-more">More <span aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-more">${MORENAV.map(n=>link(n, n[1]===active||n[1]===mainOn)).join("")}</div></li>`
+      : `<li>${link([h,t], t===mainOn)}</li>`).join("")}</ul></div></nav>
+  </header>
+  <div class="p25bar" aria-label="The Post 25 chart"><div class="wrap"><a class="p25-lbl" href="chart/">The Post 25</a><ol class="p25-items" id="p25-items"></ol><a class="p25-all" href="chart/">Full chart <span aria-hidden="true">→</span></a></div></div>
   <div class="latest"><div class="wrap"><b>Latest</b><div class="latest-items" id="latest-items">${latest}</div></div></div>
   <div class="mnav" id="mnav" hidden>
     <form class="m-search" action="search.html" role="search"><input type="search" name="q" placeholder="Search artists, songs, reviews" aria-label="Search The Hip Hop Post"></form>
     <div class="m-cols">
-      <div><h2>Sections</h2>${MAINNAV.filter(([h])=>h!=="REGIONS").map(([h,t])=>link([h,t], t===mainOn)).join("")}${NAV.filter(([h,t])=>MORE.includes(t)).map(n=>link(n, n[1]===active)).join("")}</div>
+      <div><h2>Sections</h2>${MAINNAV.filter(([h])=>h!=="REGIONS"&&h!=="MORE").concat(MORENAV).map(([h,t])=>link([h,t], t===mainOn||t===active)).join("")}${NAV.filter(([h,t])=>MORE.includes(t)).map(n=>link(n, n[1]===active)).join("")}</div>
       <div><h2>Regions</h2>${subs.map(n=>link(n, n[1]===active)).join("")}</div>
     </div>
     <div class="m-foot"><a class="btn" href="submit.html">Submit Music</a><a class="btn line" href="advertise.html">Advertise</a><a class="btn line" href="${YT_CHANNEL}" target="_blank" rel="noopener">YouTube</a></div>
@@ -145,12 +151,19 @@ function renderChrome(active){
   const mb = document.querySelector(".menu-btn"), mn = document.getElementById("mnav");
   const setMenu = open => { mn.hidden = !open; mb.setAttribute("aria-expanded", String(open)); mb.setAttribute("aria-label", open ? "Close menu" : "Open menu"); document.documentElement.classList.toggle("menu-open", open); };
   mb.addEventListener("click", () => setMenu(mn.hidden));
-  const dd = document.querySelector(".dd"), ddb = dd.querySelector("button");
-  const setDD = open => { dd.classList.toggle("open", open); ddb.setAttribute("aria-expanded", String(open)); };
-  ddb.addEventListener("click", () => setDD(!dd.classList.contains("open")));
-  dd.addEventListener("focusout", e => { if (!dd.contains(e.relatedTarget)) setDD(false); });
-  document.addEventListener("click", e => { if (!dd.contains(e.target)) setDD(false); });
-  document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (!mn.hidden) { setMenu(false); mb.focus(); } if (dd.classList.contains("open")) { setDD(false); ddb.focus(); } });
+  const dds = [...document.querySelectorAll(".mainnav .dd")];
+  const setDD = (dd, open) => { dd.classList.toggle("open", open); dd.querySelector("button").setAttribute("aria-expanded", String(open)); };
+  dds.forEach(dd => { const b = dd.querySelector("button");
+    b.addEventListener("click", () => { const o = !dd.classList.contains("open"); dds.forEach(x=>setDD(x,false)); setDD(dd, o); });
+    dd.addEventListener("focusout", e => { if (!dd.contains(e.relatedTarget)) setDD(dd, false); }); });
+  document.addEventListener("click", e => dds.forEach(dd => { if (!dd.contains(e.target)) setDD(dd, false); }));
+  const sb = document.querySelector(".s-btn"), sf = document.getElementById("m-sbar");
+  const setS = open => { sf.hidden = !open; sb.setAttribute("aria-expanded", String(open)); sb.setAttribute("aria-label", open ? "Close search" : "Open search"); if (open) sf.querySelector("input").focus(); };
+  sb.addEventListener("click", () => { if (!mn.hidden) setMenu(false); setS(sf.hidden); });
+  document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (!mn.hidden) { setMenu(false); mb.focus(); } if (!sf.hidden) { setS(false); sb.focus(); } dds.forEach(dd => { if (dd.classList.contains("open")) { setDD(dd, false); dd.querySelector("button").focus(); } }); });
+  // The Post 25 strip: top 10 from chart.json, each to its video page.
+  chartPosts().then(rows => { const el = document.getElementById("p25-items"); if (!el) return;
+    el.innerHTML = rows.slice(0,10).map((r,i)=>`<li><a href="${url(r.p)}"><b>${i+1}</b>${esc(r.p.artist)} – ${esc(r.p.title)} ${r.last==null?'<span class="mv new">New</span>':r.last>i+1?'<span class="mv up" aria-label="up">▲</span>':r.last<i+1?'<span class="mv dn" aria-label="down">▼</span>':'<span class="mv eq">=</span>'}</a></li>`).join(""); });
   const main = document.querySelector("main") || document.getElementById("chrome-top").nextElementSibling;
   if (main && !document.getElementById("main")) { if (main.id) document.querySelector(".skip").href = "#" + main.id; else main.id = "main"; }
   document.getElementById("chrome-bottom").innerHTML = `
