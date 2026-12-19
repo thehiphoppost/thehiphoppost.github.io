@@ -21,11 +21,11 @@
   <div class="front3">
     <div class="f3-left">
       <section class="cs-box" aria-labelledby="cuh"><h2 class="hx" id="cuh"><span class="hx-n" aria-hidden="true">01</span>Culture</h2><ol class="csrail" id="f3-culture"></ol><a class="pill ol sm" href="category.html?c=Culture">More culture <span aria-hidden="true">→</span></a></section>
-      <section class="cs-box" aria-labelledby="sph"><h2 class="hx" id="sph"><span class="hx-n" aria-hidden="true">02</span>Sports</h2><ol class="csrail" id="f3-sports"></ol><a class="pill ol sm" href="category.html?c=Sports">More sports <span aria-hidden="true">→</span></a></section>
     </div>
     <div class="f3-mid"><article class="fr-lead" id="fr-lead" aria-label="Lead story"></article><div class="f3-stack" id="fr-side" aria-label="Top stories"></div></div>
     <div class="f3-right">
-      <section aria-labelledby="trh"><h2 class="hx" id="trh"><span class="hx-n" aria-hidden="true">03</span>Trending</h2><ol class="tlist" id="fr-trend"></ol></section>
+      <section aria-labelledby="trh"><h2 class="hx" id="trh"><span class="hx-n" aria-hidden="true">02</span>Trending</h2><ol class="tlist" id="fr-trend"></ol></section>
+      <section class="cs-box" aria-labelledby="sph"><h2 class="hx" id="sph"><span class="hx-n" aria-hidden="true">03</span>Sports</h2><ol class="csrail" id="f3-sports"></ol><a class="pill ol sm" href="category.html?c=Sports">More sports <span aria-hidden="true">→</span></a></section>
       <section class="p25box" aria-labelledby="p25h"><h2 class="hx gold" id="p25h"><span class="hx-n" aria-hidden="true">25</span>The Post 25 · Top 5</h2><ol class="tlist" id="p25"></ol><a class="pill ol sm" href="chart/">Full chart <span aria-hidden="true">→</span></a></section>
     </div>
   </div>
@@ -157,7 +157,7 @@ fillTrending(document.getElementById("fr-trend"), 5);
 // Left rail: Culture, then Sports. Small thumb, tag, headline, time.
 { const ts = x => x.published ? Date.parse(x.published) : _ts(x.date);
   const li = a => `<li><a href="${surl(a)}"><span class="cs-th">${artImg(a,"mqdefault") ? `<img src="${artImg(a,"mqdefault")}" alt="" width="96" height="54" loading="lazy">` : fbArt(a,"fb-sm")}</span><span class="cs-tx"><span class="lr-m"><span class="lr-t">${esc(a.kicker||a.type)}</span><time datetime="${esc(a.published||isoDate(a.date)||"")}">${esc(a.date)}</time></span><b>${esc(a.head)}</b></span></a></li>`;
-  for (const [t,id] of [["Culture","f3-culture"],["Sports","f3-sports"]]) document.getElementById(id).innerHTML = ARTICLES.filter(a=>a.type===t).sort((a,b)=>ts(b)-ts(a)).slice(0,5).map(li).join(""); }
+  for (const [t,id] of [["Culture","f3-culture"],["Sports","f3-sports"]]) document.getElementById(id).innerHTML = ARTICLES.filter(a=>a.type===t).sort((a,b)=>ts(b)-ts(a)).slice(0,t==="Culture"?8:4).map(li).join(""); }
 // Music Desk: New Music Friday player, the THP playlist, Music Picks.
 { const nm = POSTS.filter(p=>p.cat==="New Heat"||p.cat==="R&B"), newest = _ts(POSTS[0]&&POSTS[0].date), isNew = p => newest - _ts(p.date) < 7*864e5;
   const yt = p => `https://www.youtube.com/watch?v=${encodeURIComponent(p.yt)}`;
