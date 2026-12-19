@@ -717,7 +717,7 @@ a:hover .thumb img{transform:scale(1.03)}
 
 /* 3-column front */
 .front3{display:grid;grid-template-columns:260px minmax(0,1fr) 300px;gap:28px;padding-top:var(--s5);align-items:start}
-.f3-left,.f3-right>section{background:var(--surface);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow)}
+.f3-left>section,.f3-right>section{background:var(--surface);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow)}
 .f3-right{display:flex;flex-direction:column;gap:20px}
 .f3-mid{display:flex;flex-direction:column;gap:20px;min-width:0}
 .f3-mid .fr-lead .thumb{aspect-ratio:16/9}
@@ -848,3 +848,21 @@ a:hover .thumb img{transform:scale(1.03)}
 .stp-img{display:block;aspect-ratio:1/1;overflow:hidden;border-radius:6px;background:#111}.stp-img img{width:100%;height:100%;object-fit:cover;display:block}
 .stp-card small{color:var(--muted,#777);font-size:12px}.stp-card b{font-size:18px}.stp-card .pill{align-self:flex-start;margin-top:4px}
 .rr-row .rr-card a{color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:2px}
+
+/* Culture + Sports left rail */
+.f3-left{display:flex;flex-direction:column;gap:20px;min-width:0}
+.csrail{list-style:none;margin:0 0 12px;padding:0}
+.csrail li{border-bottom:1px solid var(--line)}
+.csrail li:last-child{border-bottom:0}
+.csrail a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:9px 0;align-items:start}
+.cs-th{display:block;width:72px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--line)}
+.cs-th img,.cs-th .fb{width:100%!important;height:100%!important;object-fit:cover;display:block}
+.cs-th .fb-t,.cs-th .fb-k{display:none}
+.csrail b{display:block;font:700 13.5px/1.28 var(--display);overflow-wrap:anywhere}
+.csrail a:hover b{color:var(--red)}
+.latest-full{margin-top:var(--s6)}
+.lr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+.lr-grid li:last-child{border-bottom:1px solid var(--line)}
+@media (max-width:1000px){.lr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.lr-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.f3-mid{order:1}.f3-left{order:2}.f3-right{order:3}}

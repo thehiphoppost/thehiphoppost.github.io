@@ -12,20 +12,25 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://thehiphoppost.com/#org","name":"The Hip Hop Post","url":"https://thehiphoppost.com/","logo":{"@type":"ImageObject","url":"https://thehiphoppost.com/img/logo.png","width":600,"height":60},"description":"Rap, hip-hop and R&B videos, reviews, editorials and culture, plus the weekly show The Paradigm Shift.","sameAs":["https://www.youtube.com/@TheHipHopPost"]},{"@type":"WebSite","@id":"https://thehiphoppost.com/#website","name":"The Hip Hop Post","url":"https://thehiphoppost.com/","publisher":{"@id":"https://thehiphoppost.com/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://thehiphoppost.com/search.html?q={q}"},"query-input":"required name=q"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hhp.css?v=26">
+<link rel="stylesheet" href="hhp.css?v=27">
 </head>
 <body>
 <div id="chrome-top"></div>
 <main class="wrap home" id="main">
   <h1 class="sr-only">The Hip Hop Post: hip-hop and R&amp;B videos, reviews and culture</h1>
   <div class="front3">
-    <section class="f3-left" aria-labelledby="lrh"><h2 class="hx" id="lrh"><span class="hx-n" aria-hidden="true">01</span>Latest Headlines</h2><ol class="lrail" id="f3-latest"></ol><a class="pill ol sm" href="category.html?c=News">All news <span aria-hidden="true">→</span></a></section>
+    <div class="f3-left">
+      <section class="cs-box" aria-labelledby="cuh"><h2 class="hx" id="cuh"><span class="hx-n" aria-hidden="true">01</span>Culture</h2><ol class="csrail" id="f3-culture"></ol><a class="pill ol sm" href="category.html?c=Culture">More culture <span aria-hidden="true">→</span></a></section>
+      <section class="cs-box" aria-labelledby="sph"><h2 class="hx" id="sph"><span class="hx-n" aria-hidden="true">02</span>Sports</h2><ol class="csrail" id="f3-sports"></ol><a class="pill ol sm" href="category.html?c=Sports">More sports <span aria-hidden="true">→</span></a></section>
+    </div>
     <div class="f3-mid"><article class="fr-lead" id="fr-lead" aria-label="Lead story"></article><div class="f3-stack" id="fr-side" aria-label="Top stories"></div></div>
     <div class="f3-right">
-      <section aria-labelledby="trh"><h2 class="hx" id="trh"><span class="hx-n" aria-hidden="true">02</span>Trending</h2><ol class="tlist" id="fr-trend"></ol></section>
+      <section aria-labelledby="trh"><h2 class="hx" id="trh"><span class="hx-n" aria-hidden="true">03</span>Trending</h2><ol class="tlist" id="fr-trend"></ol></section>
       <section class="p25box" aria-labelledby="p25h"><h2 class="hx gold" id="p25h"><span class="hx-n" aria-hidden="true">25</span>The Post 25 · Top 5</h2><ol class="tlist" id="p25"></ol><a class="pill ol sm" href="chart/">Full chart <span aria-hidden="true">→</span></a></section>
     </div>
   </div>
+
+  <section class="latest-full" aria-labelledby="lrh"><div class="sec-h red"><h2 id="lrh">Latest Headlines</h2><a class="pill" href="category.html?c=News">All news <span aria-hidden="true">→</span></a></div><ol class="lrail lr-grid" id="f3-latest"></ol></section>
 
   <section class="music-hq" aria-labelledby="mqh">
     <div class="mq-head"><h2 id="mqh"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>The Music Desk</h2><span class="meta">Official videos only · straight from the artists' channels</span></div>
@@ -131,7 +136,7 @@
 </div>
 <div id="chrome-bottom"></div>
 
-<script src="posts.js?v=16"></script><script src="articles.js?v=16"></script><script src="gear.js?v=10"></script><script src="discover.js?v=2"></script><script src="site.js?v=21"></script>
+<script src="posts.js?v=16"></script><script src="articles.js?v=18"></script><script src="gear.js?v=10"></script><script src="discover.js?v=2"></script><script src="site.js?v=22"></script>
 <script>
 renderChrome("Home");
 setMeta({desc:"The newest hip-hop and R&B videos, album reviews with our Post Score, rap from every region, retro classics and the independent artists to watch.", path:"", image:SITE+"/img/shop-shift.webp"});
@@ -147,8 +152,12 @@ document.getElementById("fr-side").innerHTML = S.slice(0,3).map(a=>`<a href="${s
 fillTrending(document.getElementById("fr-trend"), 5);
 // Left rail: newest headlines across videos and stories, with time and tag.
 { const ts = x => x.published ? Date.parse(x.published) : _ts(x.date);
-  const rows = ARTICLES.map(a=>({x:a,u:surl(a),h:a.head,t:a.type})).filter(r=>r.x!==L&&!S.slice(0,3).includes(r.x)).sort((a,b)=>ts(b.x)-ts(a.x)).slice(0,9);
+  const rows = ARTICLES.map(a=>({x:a,u:surl(a),h:a.head,t:a.type})).filter(r=>r.x!==L&&!S.slice(0,3).includes(r.x)).sort((a,b)=>ts(b.x)-ts(a.x)).slice(0,12);
   document.getElementById("f3-latest").innerHTML = rows.map(r=>`<li><a href="${r.u}"><span class="lr-m"><time datetime="${esc(r.x.published||isoDate(r.x.date)||"")}">${r.x.published?when(r.x).split(" · ").pop():esc(r.x.date)}</time><span class="lr-t">${esc(r.t)}</span></span><b>${esc(r.h)}</b></a></li>`).join(""); }
+// Left rail: Culture, then Sports. Small thumb, tag, headline, time.
+{ const ts = x => x.published ? Date.parse(x.published) : _ts(x.date);
+  const li = a => `<li><a href="${surl(a)}"><span class="cs-th">${artImg(a,"mqdefault") ? `<img src="${artImg(a,"mqdefault")}" alt="" width="96" height="54" loading="lazy">` : fbArt(a,"fb-sm")}</span><span class="cs-tx"><span class="lr-m"><span class="lr-t">${esc(a.kicker||a.type)}</span><time datetime="${esc(a.published||isoDate(a.date)||"")}">${esc(a.date)}</time></span><b>${esc(a.head)}</b></span></a></li>`;
+  for (const [t,id] of [["Culture","f3-culture"],["Sports","f3-sports"]]) document.getElementById(id).innerHTML = ARTICLES.filter(a=>a.type===t).sort((a,b)=>ts(b)-ts(a)).slice(0,5).map(li).join(""); }
 // Music Desk: New Music Friday player, the THP playlist, Music Picks.
 { const nm = POSTS.filter(p=>p.cat==="New Heat"||p.cat==="R&B"), newest = _ts(POSTS[0]&&POSTS[0].date), isNew = p => newest - _ts(p.date) < 7*864e5;
   const yt = p => `https://www.youtube.com/watch?v=${encodeURIComponent(p.yt)}`;
