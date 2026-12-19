@@ -33,7 +33,7 @@
   <script>(()=>{const q=new URLSearchParams(location.search),t=document.getElementById("tier"),y=document.getElementById("yt-link"),n=document.getElementById("claim-note");const sync=()=>{const c=t.value==="claim";y.required=!c;n.hidden=!c;};t.addEventListener("change",sync);if(q.get("claim")){t.value="claim";const a=document.querySelector("[name=artist]");if(a&&!a.value)a.value=q.get("claim").replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase());const s=document.querySelector("[name=title]");if(s){s.required=false;s.placeholder="(not needed for a profile claim)";}}sync();})();</script>
 </div></main>
 <div id="chrome-bottom"></div>
-<script src="posts.js?v=11"></script><script src="articles.js?v=11"></script><script src="site.js?v=13"></script>
+<script src="posts.js?v=11"></script><script src="articles.js?v=11"></script><script src="site.js?v=14"></script>
 <script>renderChrome("");const t=new URLSearchParams(location.search).get("tier");if(t)document.getElementById("tier").value=t;</script>
 <script src="motion.js?v=6"></script>
 </body>
