@@ -121,7 +121,7 @@ function renderChrome(active){
   document.getElementById("chrome-bottom").innerHTML = `
   <section class="news"><div class="wrap">
     <div><h3>The Post, in your inbox.</h3><p>The week's biggest drops and the artists to watch. Every Friday.</p></div>
-    <form onsubmit="event.preventDefault();this.innerHTML='<b>You\\'re in. See you Friday.</b>'"><input type="email" placeholder="Your email" aria-label="Your email" required><button class="btn">Subscribe</button></form>
+    <form onsubmit="event.preventDefault();const f=this;fetch('https://formspree.io/f/mnpvbvvo',{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}).then(r=>{f.innerHTML=r.ok?'<b>You\\'re in. See you Friday.</b>':'<b>Something went wrong. Try again.</b>'}).catch(()=>{f.innerHTML='<b>Something went wrong. Try again.</b>'})"><input type="hidden" name="_subject" value="Newsletter signup"><input type="email" name="email" placeholder="Your email" aria-label="Your email" required><button class="btn">Subscribe</button></form>
   </div></section>
   <footer><div class="wrap">
     <div class="cols">
