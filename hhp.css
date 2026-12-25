@@ -866,3 +866,4 @@ a:hover .thumb img{transform:scale(1.03)}
 @media (max-width:1000px){.lr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.lr-grid{grid-template-columns:1fr}}
 @media (max-width:860px){.f3-mid{order:1}.f3-left{order:2}.f3-right{order:3}}
+.prose .music-promo a.pill,.music-promo a.pill{color:#fff;text-decoration:none}
